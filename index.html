@@ -63,9 +63,9 @@ function toggleTheme(){
 /* =============== অ্যাপের সংস্করণ (আপডেট সিস্টেম) ===============
    এই দুটি মান sw.js-এর SHELL_CACHE-এর সাথে মিলিয়ে বদলাতে হয় — নতুন সংস্করণ
    প্রকাশ হলেই ব্রাউজার নতুন সার্ভিস ওয়ার্কার পেয়ে আপডেট চিনতে পারে। */
-window.APP_VERSION="1.3.34";
-window.APP_VERSION_BN="১.৩.৩৪";
-window.APP_SHELL_VER="quran-app-shell-20261202-update46";
+window.APP_VERSION="1.3.35";
+window.APP_VERSION_BN="১.৩.৩৫";
+window.APP_SHELL_VER="quran-app-shell-20261202-update47";
 window.__updReg=null;        /* সার্ভিস ওয়ার্কার রেজিস্ট্রেশন (আপডেট চেকের জন্য) */
 window.__updWaiting=null;    /* ডাউনলোড হয়ে অপেক্ষমাণ নতুন সংস্করণ থাকলে এখানে থাকে */
 window.__updHadController=false;
@@ -1279,6 +1279,9 @@ html[data-theme="light"] .cal-list-title{color:var(--green-800)}
 .cal-row .cr-num{flex:none;width:56px;height:56px;border-radius:14px;background:var(--card);border:1.5px solid rgba(201,162,39,.65);display:grid;place-items:center;font-size:25px;font-weight:800;color:var(--green-900);line-height:1}
 @media (prefers-color-scheme: dark){.cal-row .cr-num{color:var(--gold-2)}}
 .cal-row .cr-main{flex:1;min-width:0}
+.cal-row .cr-eng{font-size:21px;font-weight:800;color:var(--green-900);line-height:1.3}
+@media (prefers-color-scheme: dark){.cal-row .cr-eng{color:var(--gold-2)}}
+.cal-row.today .cr-eng{color:#fff}
 .cal-row .cr-dow{font-size:17.5px;font-weight:800;color:var(--ink);line-height:1.35}
 .cal-row.fri .cr-dow{color:#b3261e}
 .cal-row .cr-alt{font-size:14.5px;font-weight:600;color:var(--muted);line-height:1.6;margin-top:2px}
@@ -4684,12 +4687,14 @@ function renderMonthList(){
   data.days.forEach(function(it){
     var g=it.g,dow=g.getDay();
     var bp=banglaPartsOf(g),hp=hijriPartsOf(g);
-    var alts=[];
-    if(calType!=="bangla")alts.push("<b>বাংলা:</b> "+bn(bp.d)+" "+esc(CAL_BANGLA_MONTHS[bp.m-1])+" "+bn(bp.y));
-    if(calType!=="hijri"&&hp)alts.push("<b>আরবি:</b> "+bn(hp.d)+" "+esc(CAL_HIJRI_MONTHS[hp.m])+" "+bn(hp.y)+" হিজরি");
-    if(calType!=="greg")alts.push("<b>ইংরেজি:</b> "+bn(g.getDate())+" "+esc(CAL_GREG_MONTHS_BN[g.getMonth()])+" "+bn(g.getFullYear()));
+    /* ইংরেজি (গ্রেগরিয়ান) তারিখই প্রতিটি রো-র প্রধান তারিখ — যে ক্যালেন্ডারই
+       বেছে নেওয়া হোক, ইংরেজি তারিখ প্রথমে বড় করে, তার নিচে আরবি ও বাংলা
+       তারিখ ছোট করে (সেকেন্ডারি লাইনে) দেখানো হয়। */
+    var engFull=bn(g.getDate())+" "+esc(CAL_GREG_MONTHS_BN[g.getMonth()])+" "+bn(g.getFullYear());
+    var arTxt=hp?bn(hp.d)+" "+esc(CAL_HIJRI_MONTHS[hp.m])+" "+bn(hp.y)+" হিজরি":"—";
+    var bnTxt=bn(bp.d)+" "+esc(CAL_BANGLA_MONTHS[bp.m-1])+" "+bn(bp.y);
     var isToday=calDayKey(g)===tKey;
-    html+='<div class="cal-row'+(isToday?" today":"")+(dow===5?" fri":"")+'"><div class="cr-num">'+bn(it.num)+'</div><div class="cr-main"><div class="cr-dow">'+CAL_DOW_FULL[dow]+'</div><div class="cr-alt">'+alts.join(" · ")+'</div></div>'+(isToday?'<span class="cr-badge">আজ</span>':"")+'</div>';
+    html+='<div class="cal-row'+(isToday?" today":"")+(dow===5?" fri":"")+'"><div class="cr-num">'+bn(g.getDate())+'</div><div class="cr-main"><div class="cr-eng">'+engFull+'</div><div class="cr-dow">'+CAL_DOW_FULL[dow]+'</div><div class="cr-alt"><b>আরবি:</b> '+arTxt+'<br><b>বাংলা:</b> '+bnTxt+'</div></div>'+(isToday?'<span class="cr-badge">আজ</span>':"")+'</div>';
   });
   list.innerHTML=html;
 }
