@@ -63,20 +63,26 @@ function toggleTheme(){
 /* =============== অ্যাপের সংস্করণ (আপডেট সিস্টেম) ===============
    এই দুটি মান sw.js-এর SHELL_CACHE-এর সাথে মিলিয়ে বদলাতে হয় — নতুন সংস্করণ
    প্রকাশ হলেই ব্রাউজার নতুন সার্ভিস ওয়ার্কার পেয়ে আপডেট চিনতে পারে। */
-window.APP_VERSION="1.3.28";
-window.APP_VERSION_BN="১.৩.২৮";
-window.APP_SHELL_VER="quran-app-shell-20261202-update40";
+window.APP_VERSION="1.3.29";
+window.APP_VERSION_BN="১.৩.২৯";
+window.APP_SHELL_VER="quran-app-shell-20261202-update41";
 window.__updReg=null;        /* সার্ভিস ওয়ার্কার রেজিস্ট্রেশন (আপডেট চেকের জন্য) */
 window.__updWaiting=null;    /* ডাউনলোড হয়ে অপেক্ষমাণ নতুন সংস্করণ থাকলে এখানে থাকে */
 window.__updHadController=false;
 /* =============== APK অটো-আপডেটের ভিত্তি ===============
    লাইভ (প্রকাশিত) সংস্করণের ঠিকানা — APK-এর ভিতরে চলা কপি এই ঠিকানা থেকেই
    নতুন সংস্করণ যাচাই করে ও আপডেট নেয়। ঠিকানাটি নির্দিষ্ট (pinned): শুধু
-   প্রকাশিত muse.ai ঠিকানাই ব্যবহৃত হয় — বাইরে থেকে দেওয়া কোনো ঠিকানা
+   নিচের প্রকাশিত ঠিকানাটিই ব্যবহৃত হয় — বাইরে থেকে দেওয়া কোনো ঠিকানা
    (লিংকের প্যারামিটার বা সংরক্ষিত মান) কখনোই গ্রহণ করা হয় না, যাতে অন্য
    কারো সার্ভার থেকে স্ক্রিপ্ট চলতে না পারে বা বুকমার্ক/সেটিংস সেখানে
-   যেতে না পারে। */
-window.LIVE_APP_URL="https://muse.ai/s/koraan-ayaap-2";
+   যেতে না পারে।
+   ঠিকানাটি GitHub Pages-এর কারণ: আগের muse.ai শেয়ার লিংকটি এখন মৃত —
+   সেখান থেকে version.js-এর বদলে “This page is no longer shared” লেখা
+   HTML পেজ আসে, তাই APK-এর সংস্করণ-যাচাই প্রতিবারই খালি হাতে ফিরত এবং
+   কোনো আপডেটই কখনো ধরা পড়ত না (আসল গলদ ছিল এটাই)। GitHub Pages-এর
+   এই ঠিকানাটি লগইন ছাড়াই আসল ফাইলগুলো (version.js, index.html, sw.js)
+   সরাসরি দেয় — যাচাই করে দেখা হয়েছে। */
+window.LIVE_APP_URL="https://md-ismail6enam.github.io/muslim-jibon";
 window.__updImport=null;     /* আপডেটের সময় সাথে আসা বুকমার্ক/সেটিংস (থাকলে) */
 (function(){
   try{
@@ -5280,7 +5286,7 @@ window.addEventListener("load",function(){setTimeout(refreshInstallUI,300)});
      বা যাচাই করা না গেলে APK-এর ভিতরের কপিটাই চলতে থাকে।
    আপডেটে শুধু অ্যাপের খোলস (পেজ ও ডেটা ফাইল) বদলায় — অডিও ডাউনলোডের ক্যাশ
    (quran-surah-audio-v1) ও সংরক্ষিত তথ্য অপরিবর্তিত থাকে। */
-var upd={auto:true,apkAuto:true,checking:false,available:false,applying:false,lastCheck:null,reloaded:false,liveVersion:null,liveShell:null};
+var upd={auto:true,apkAuto:true,checking:false,available:false,applying:false,lastCheck:null,reloaded:false,liveVersion:null,liveShell:null,liveBase:null};
 function updEls(){
   return {bar:document.getElementById("updateBar"),barStatus:document.getElementById("updBarStatus"),
     barBtn:document.getElementById("updBarBtn"),barIcon:document.getElementById("updBarIcon"),
@@ -5348,10 +5354,11 @@ function isApkShell(){
   }catch(e){}
   return false;
 }
-/* লাইভ সংস্করণের মূল ঠিকানা (শেষে /সহ) — শুধু প্রকাশিত muse.ai ঠিকানাই
-   বৈধ: অ্যাপটি নিজে সেই হোস্টে চললে তার নিজের ডিরেক্টরি, নইলে নির্দিষ্ট
-   লাইভ লিংকটি। যাচাইয়ে না মিললে খালি ফেরে — তখন কোনো স্ক্রিপ্ট আনা হয়
-   না এবং বুকমার্ক/সেটিংস-সহ কোনো নেভিগেশনও হয় না। */
+/* লাইভ সংস্করণের মূল ঠিকানা (শেষে /সহ) — বৈধ শুধু দুটি নির্দিষ্ট হোস্ট:
+   muse.ai (আগের শেয়ার লিংক) ও md-ismail6enam.github.io (অ্যাপের নিজের
+   GitHub Pages প্রকাশনা)। অ্যাপটি নিজে https-এ চললে তার নিজের ডিরেক্টরি,
+   নইলে নির্দিষ্ট লাইভ লিংকটি। যাচাইয়ে না মিললে খালি ফেরে — তখন কোনো
+   স্ক্রিপ্ট আনা হয় না এবং বুকমার্ক/সেটিংস-সহ কোনো নেভিগেশনও হয় না। */
 function liveBaseUrl(){
   var u=null,own=false;
   /* অ্যাপটি নিজে https-এ চললে তার নিজের ডিরেক্টরিই প্রথম পছন্দ — প্রকাশিত
@@ -5368,7 +5375,7 @@ function liveBaseUrl(){
   try{
     var p=new URL(u);
     if(p.protocol!=="https:")return "";
-    if(!own&&p.hostname!=="muse.ai")return "";
+    if(!own&&p.hostname!=="muse.ai"&&p.hostname!=="md-ismail6enam.github.io")return "";
   }catch(e){return ""}
   if(u.charAt(u.length-1)!=="/")u+="/";
   return u;
@@ -5384,16 +5391,40 @@ function cmpVer(a,b){
 /* লাইভ সংস্করণের নম্বর জানা — ছোট্ট version.js ফাইলটি স্ক্রিপ্ট হিসেবে এনে
    পড়া হয়, তাই আলাদা অনুমতি (CORS) লাগে না। জানা না গেলে null ফেরে। */
 function probeLiveVersion(cb){
-  var base=liveBaseUrl();
-  if(!base){cb(null);return}
-  probeVersionAt(base,function(v){
-    if(v){cb(v);return}
-    /* নিজের ঠিকানায় না মিললে নির্দিষ্ট লাইভ লিংকটি দিয়েও একবার চেষ্টা হয় */
-    var pin="";
-    try{pin=window.LIVE_APP_URL||"";if(pin&&pin.charAt(pin.length-1)!=="/")pin+="/"}catch(e){}
-    if(pin&&pin!==base)probeVersionAt(pin,cb);
-    else cb(null);
-  });
+  /* প্রার্থী ঠিকানাগুলো একে একে চেষ্টা হয় — যেটি থেকে আসল version.js
+     সত্যিই পাওয়া যায়, সেটিই জেতে এবং আপডেট প্রয়োগও সেই ঠিকানাতেই হয়।
+     আগে শুধু একটি ঠিকানাই চেষ্টা হতো: muse.ai শেয়ার লিংকটি মরে যাওয়ার
+     পর সেখান থেকে JavaScript-এর বদলে HTML এরর পেজ আসত, script ট্যাগটি
+     “লোড হয়েছে” বললেও __LIVE_APP_VERSION কখনোই বসত না — ফলে যাচাই
+     প্রতিবার খালি ফিরত এবং আপডেট চিরকাল আটকে থাকত। এখন GitHub Pages-এর
+     কার্যকর ঠিকানাটিও তালিকায় আছে, তাই একটি ঠিকানা মরে গেলেও অন্যটি
+     দিয়ে আপডেট ঠিকই পৌঁছায়। */
+  var cands=[];
+  var own=liveBaseUrl();
+  function addCand(u){
+    if(!u)return;
+    try{
+      if(u.charAt(u.length-1)!=="/")u+="/";
+      var p=new URL(u);
+      if(p.protocol!=="https:")return;
+      if(p.hostname!=="muse.ai"&&p.hostname!=="md-ismail6enam.github.io"&&u!==own)return;
+      if(cands.indexOf(u)<0)cands.push(u);
+    }catch(e){}
+  }
+  addCand(own);
+  try{addCand(window.LIVE_APP_URL||"")}catch(e){}
+  addCand("https://md-ismail6enam.github.io/muslim-jibon/");
+  addCand("https://muse.ai/s/koraan-ayaap-2/");
+  if(!cands.length){cb(null);return}
+  var i=0;
+  (function next(){
+    if(i>=cands.length){cb(null);return}
+    var b=cands[i++];
+    probeVersionAt(b,function(v){
+      if(v){upd.liveBase=b;cb(v);return}
+      next();
+    });
+  })();
 }
 function probeVersionAt(base,cb){
   var done=false;
@@ -5465,7 +5496,9 @@ function importStateBridge(){
 }
 /* APK পথে আপডেট প্রয়োগ — লাইভ সংস্করণে চলে যাওয়া হয়, ডেটা সাথে যায় */
 function applyLiveUpdate(){
-  var url=liveBaseUrl();
+  /* যাচাই যে ঠিকানা থেকে সত্যিই উত্তর এসেছে, আপডেটও সেই ঠিকানাতেই হয় —
+     মরে যাওয়া ঠিকানায় গিয়ে আপডেট আবার আটকে যেত */
+  var url=upd.liveBase||liveBaseUrl();
   /* ঠিকানা যাচাইয়ে না মিললে ডেটা-সহ নেভিগেশন হয় না */
   if(!url){setUpdUI("error","আপডেটের ঠিকানা যাচাই করা যায়নি — আপডেট বন্ধ রাখা হলো");return}
   upd.applying=true;
