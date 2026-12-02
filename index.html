@@ -63,9 +63,9 @@ function toggleTheme(){
 /* =============== অ্যাপের সংস্করণ (আপডেট সিস্টেম) ===============
    এই দুটি মান sw.js-এর SHELL_CACHE-এর সাথে মিলিয়ে বদলাতে হয় — নতুন সংস্করণ
    প্রকাশ হলেই ব্রাউজার নতুন সার্ভিস ওয়ার্কার পেয়ে আপডেট চিনতে পারে। */
-window.APP_VERSION="1.3.25";
-window.APP_VERSION_BN="১.৩.২৫";
-window.APP_SHELL_VER="quran-app-shell-20261202-update37";
+window.APP_VERSION="1.3.28";
+window.APP_VERSION_BN="১.৩.২৮";
+window.APP_SHELL_VER="quran-app-shell-20261202-update40";
 window.__updReg=null;        /* সার্ভিস ওয়ার্কার রেজিস্ট্রেশন (আপডেট চেকের জন্য) */
 window.__updWaiting=null;    /* ডাউনলোড হয়ে অপেক্ষমাণ নতুন সংস্করণ থাকলে এখানে থাকে */
 window.__updHadController=false;
@@ -746,6 +746,8 @@ html[data-theme="light"] .num{color:var(--green-800)}
 html[data-theme="light"] .home-frame{box-shadow:0 0 0 4px rgba(233,196,106,.30),0 0 0 6px rgba(10,77,46,.55),0 18px 42px rgba(4,35,26,.28)}
 html[data-theme="light"] .prayer-strip #homePrayerText b{color:var(--green-800)}
 html[data-theme="light"] .home-prayer-times .hpt b{color:var(--green-800)}
+html[data-theme="light"] .home-prayer-times .hpt.next span{color:#ffe9a8}
+html[data-theme="light"] .home-prayer-times .hpt.next b{color:#fff}
 html[data-theme="light"] .home-si-row .hsi b{color:var(--green-800)}
 html[data-theme="light"] .card h2{color:var(--green-800)}
 html[data-theme="light"] .hg-ic svg{stroke:var(--accent)}
@@ -1251,6 +1253,39 @@ table.cal td,table.cal th{padding:9px 8px;border-bottom:1px solid var(--line);te
 .hol-tag{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:var(--green-700);color:#fff;font-size:11.5px;font-weight:700;vertical-align:middle;white-space:nowrap}
 .hol-tag.spec{background:var(--soft);color:var(--green-800);border:1px solid var(--green-700)}
 @media (prefers-color-scheme: dark){.hol-tag.spec{color:var(--gold-2);border-color:var(--gold-2)}}
+/* ---------- ক্যালেন্ডার: একদম উপরে ধরন/মাস/বছরের ড্রপডাউন সিলেক্টর ---------- */
+.cal-selectors{display:grid;grid-template-columns:1.15fr 1fr .85fr;gap:8px}
+.cal-sel-field{min-width:0}
+.cal-sel-field label{display:block;font-weight:700;font-size:13.5px;margin-bottom:5px;color:var(--green-800)}
+@media (prefers-color-scheme: dark){.cal-sel-field label{color:var(--gold-2)}}
+html[data-theme="dark"] .cal-sel-field label{color:var(--gold-2)}
+html[data-theme="light"] .cal-sel-field label{color:var(--green-800)}
+.cal-sel-field select{width:100%;padding:11px 8px;border:1.5px solid var(--green-700);border-radius:12px;font-size:16px;font-weight:700;font-family:inherit;background:var(--card);color:var(--ink);min-height:48px}
+@media(max-width:380px){.cal-selectors{gap:6px}.cal-sel-field select{font-size:14.5px;padding:10px 5px}}
+/* ---------- ক্যালেন্ডার: মাসের তারিখের বড় তালিকা — একটা একটা করে বড় রো/কার্ডে ---------- */
+.cal-list-title{text-align:center;font-size:20px;font-weight:800;color:var(--green-800);line-height:1.35;margin-bottom:4px}
+@media (prefers-color-scheme: dark){.cal-list-title{color:var(--gold-2)}}
+html[data-theme="dark"] .cal-list-title{color:var(--gold-2)}
+html[data-theme="light"] .cal-list-title{color:var(--green-800)}
+.cal-today-link{display:block;margin:0 auto 12px;background:none;border:none;color:var(--accent);font-family:inherit;font-size:13.5px;font-weight:800;text-decoration:underline;min-height:32px;padding:4px 10px}
+.cal-list{display:flex;flex-direction:column;gap:10px}
+.cal-row{display:flex;align-items:center;gap:13px;background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:13px 14px}
+.cal-row .cr-num{flex:none;width:56px;height:56px;border-radius:14px;background:var(--card);border:1.5px solid rgba(201,162,39,.65);display:grid;place-items:center;font-size:25px;font-weight:800;color:var(--green-900);line-height:1}
+@media (prefers-color-scheme: dark){.cal-row .cr-num{color:var(--gold-2)}}
+.cal-row .cr-main{flex:1;min-width:0}
+.cal-row .cr-dow{font-size:17.5px;font-weight:800;color:var(--ink);line-height:1.35}
+.cal-row.fri .cr-dow{color:#b3261e}
+.cal-row .cr-alt{font-size:14.5px;font-weight:600;color:var(--muted);line-height:1.6;margin-top:2px}
+.cal-row .cr-alt b{color:var(--green-700);font-weight:800}
+@media (prefers-color-scheme: dark){.cal-row .cr-alt b{color:var(--gold-2)}}
+.cal-row .cr-badge{flex:none;background:var(--gold);color:#3a2a00;font-size:12.5px;font-weight:800;border-radius:999px;padding:4px 11px}
+.cal-row.today{background:var(--green-800);border:2px solid var(--gold);box-shadow:0 4px 14px rgba(10,77,46,.3)}
+.cal-row.today .cr-num{background:#fff;color:var(--green-800)}
+.cal-row.today .cr-dow{color:#fff}
+.cal-row.today.fri .cr-dow{color:var(--gold-2)}
+.cal-row.today .cr-alt{color:#eaf5ee}
+.cal-row.today .cr-alt b{color:var(--gold-2)}
+.cal-list-empty{text-align:center;color:var(--muted);padding:18px 8px;font-size:15px}
 .toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%) translateY(20px);background:#073d26;color:#fff;padding:11px 20px;border-radius:999px;font-size:15px;font-weight:600;opacity:0;pointer-events:none;transition:.3s;z-index:99;box-shadow:var(--shadow);max-width:92vw;text-align:center}
 .toast.show{opacity:1;transform:translateX(-50%)}
 #installBtn{position:relative;z-index:5}
@@ -1630,13 +1665,31 @@ body:not(.mushaf-fs) .update-bar{display:flex}
   <div class="wrap">
     <div class="page-head"><button class="back" onclick="goBack('home')">‹</button> <h1 style="display:inline;vertical-align:middle">ইসলামিক ক্যালেন্ডার</h1></div>
     <div class="card cal-picker">
-      <label for="calTypeSelect">📅 কোন ক্যালেন্ডারের তারিখ দেখবেন?</label>
-      <select id="calTypeSelect" onchange="setCalType(this.value)" aria-label="ক্যালেন্ডার বেছে নিন — বাংলা, ইংরেজি না আরবি">
-        <option value="bangla">বাংলা (বঙ্গাব্দ)</option>
-        <option value="greg">ইংরেজি (গ্রেগরিয়ান)</option>
-        <option value="hijri" selected>আরবি (হিজরি)</option>
-      </select>
-      <p class="cal-picker-note">একটি বেছে নিলে আজকের তারিখ ও গুরুত্বপূর্ণ দিনগুলো সেই ক্যালেন্ডারেই বড় করে দেখাবে; বাকি দুটি ক্যালেন্ডারের তারিখ নিচে ছোট করে থাকবে, আর সিলেক্ট থেকে যেকোনো সময় বদলে নেওয়া যাবে।</p>
+      <div class="cal-selectors">
+        <div class="cal-sel-field">
+          <label for="calTypeSelect">ক্যালেন্ডার</label>
+          <select id="calTypeSelect" onchange="setCalType(this.value)" aria-label="ক্যালেন্ডার বেছে নিন — বাংলা, ইংরেজি না আরবি">
+            <option value="bangla">বাংলা</option>
+            <option value="greg">ইংরেজি</option>
+            <option value="hijri" selected>আরবি</option>
+          </select>
+        </div>
+        <div class="cal-sel-field">
+          <label for="calMonthSelect">মাস</label>
+          <select id="calMonthSelect" onchange="calMonthYearChange()" aria-label="মাস বেছে নিন"></select>
+        </div>
+        <div class="cal-sel-field">
+          <label for="calYearSelect">বছর</label>
+          <select id="calYearSelect" onchange="calMonthYearChange()" aria-label="বছর বেছে নিন"></select>
+        </div>
+      </div>
+      <p class="cal-picker-note">ক্যালেন্ডারের ধরন, মাস ও বছর বেছে নিলে নিচে সেই মাসের তারিখগুলো একটা একটা করে বড় করে দেখাবে — প্রতিটা তারিখে কোন বার পড়েছে আর অন্য দুই ক্যালেন্ডারের তারিখও থাকবে।</p>
+    </div>
+    <div class="card" id="calListCard">
+      <div class="cal-list-title" id="calListTitle">লোড হচ্ছে…</div>
+      <button type="button" class="cal-today-link" onclick="calGridToday()">আজকের মাসে ফিরুন</button>
+      <div class="cal-list" id="calMonthList" aria-label="মাসের তারিখের তালিকা — একটা একটা করে বড় করে"></div>
+      <p class="note" style="margin-top:12px">প্রতিটি বড় ঘরে বামে বেছে নেওয়া ক্যালেন্ডারের তারিখের নম্বর, পাশে কোন বার পড়েছে, আর সেই দিনের অন্য দুই ক্যালেন্ডারের তারিখ দেওয়া আছে। সবুজ-সোনালি ঘরটি আজকের তারিখ।</p>
     </div>
     <div class="card" style="text-align:center"><p style="margin:0;color:var(--muted)" id="calTodayLabel">আজকের আরবি (হিজরি) তারিখ</p><p class="result-big" id="hijriBig">লোড হচ্ছে…</p><p id="gregBig" style="margin:0;color:var(--muted)"></p><div class="cal-alt" id="calAltDates"></div></div>
     <div class="card"><h2>গুরুত্বপূর্ণ ইসলামিক দিন</h2>
@@ -4399,6 +4452,7 @@ function buildCalEventMap(hYear){
 function setCalType(v){
   if(v!=="bangla"&&v!=="greg"&&v!=="hijri")v="hijri";
   calType=v;
+  calCursor=new Date();
   renderCalendar();
 }
 function renderCalendar(){
@@ -4473,7 +4527,140 @@ function renderCalFixedLists(){
   }
   fill("calNatBody",CAL_NATIONAL,"সরকারি ছুটি");
   fill("calSpecBody",CAL_SPECIAL,null);
+  renderMonthList();
 }
+/* =============== ক্যালেন্ডার: মাসের তারিখের বড় তালিকা + মাস/বছর ড্রপডাউন ===============
+   একদম উপরে তিনটি ড্রপডাউন: ক্যালেন্ডারের ধরন (বাংলা/আরবি/ইংরেজি), মাস ও বছর —
+   মাস/বছর বদলালে নিচের তালিকা সেই মাসের হয়। ৭ কলামের গ্রিড নেই; মাসের তারিখগুলো
+   একটা একটা করে বড় রো/কার্ডে দেখায়: তারিখের নম্বর, কোন বার পড়েছে, আর সেই দিনের
+   অন্য দুই ক্যালেন্ডারের তারিখ। আজকের তারিখ হাইলাইট থাকে। */
+var calCursor=null;
+var CAL_GREG_MONTHS_BN=["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
+var CAL_GREG_SHORT=["জানু.","ফেব্রু.","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টে.","অক্টো.","নভেম.","ডিসেম."];
+var CAL_BANGLA_MONTHS=["বৈশাখ","জ্যৈষ্ঠ","আষাঢ়","শ্রাবণ","ভাদ্র","আশ্বিন","কার্তিক","অগ্রহায়ণ","পৌষ","মাঘ","ফাল্গুন","চৈত্র"];
+var CAL_BANGLA_SHORT=["বৈশাখ","জ্যৈষ্ঠ","আষাঢ়","শ্রাবণ","ভাদ্র","আশ্বিন","কার্তিক","অগ্রহা.","পৌষ","মাঘ","ফাল্গুন","চৈত্র"];
+var CAL_HIJRI_SHORT=["","মুহাররম","সফর","রবি. আউয়াল","রবি. সানি","জুমা. উলা","জুমা. আখিরা","রজব","শাবান","রমজান","শাওয়াল","জিলকদ","জিলহজ"];
+var CAL_DOW_SHORT=["রবি","সোম","মঙ্গল","বুধ","বৃহ","শুক্র","শনি"];
+var CAL_DOW_FULL=["রবিবার","সোমবার","মঙ্গলবার","বুধবার","বৃহস্পতিবার","শুক্রবার","শনিবার"];
+function calDayKey(d){return d.getFullYear()+"-"+d.getMonth()+"-"+d.getDate()}
+function banglaPartsOf(date){
+  var ML=[31,31,31,31,31,31,30,30,30,30,29,30];
+  var y=date.getFullYear();
+  var dayOnly=new Date(y,date.getMonth(),date.getDate());
+  var start=new Date(y,3,14),base,by;
+  if(dayOnly>=start){by=y-593;base=start}else{by=y-594;base=new Date(y-1,3,14)}
+  var gy=by+594;if(gy%4===0&&(gy%100!==0||gy%400===0))ML[10]=30;
+  var diff=Math.floor((dayOnly-base)/86400000),mi=0;
+  while(diff>=ML[mi]){diff-=ML[mi];mi++}
+  return{d:diff+1,m:mi+1,y:by,len:ML[mi]};
+}
+function gregOfBanglaFirst(by,mi){
+  var ML=[31,31,31,31,31,31,30,30,30,30,29,30];
+  var gy=by+594;if(gy%4===0&&(gy%100!==0||gy%400===0))ML[10]=30;
+  var base=new Date(by+593,3,14,12,0,0,0);
+  var add=0;for(var i=0;i<mi-1;i++)add+=ML[i];
+  base.setDate(base.getDate()+add);
+  return base;
+}
+function calMonthData(){
+  var anchor=calCursor?new Date(calCursor.getTime()):new Date();
+  anchor.setHours(12,0,0,0);
+  var days=[],title="";
+  if(calType==="greg"){
+    var y=anchor.getFullYear(),mo=anchor.getMonth();
+    var dim=new Date(y,mo+1,0).getDate();
+    for(var d=1;d<=dim;d++)days.push({g:new Date(y,mo,d,12,0,0,0),num:d});
+    title=CAL_GREG_MONTHS_BN[mo]+" "+bn(y);
+  }else if(calType==="bangla"){
+    var bp=banglaPartsOf(anchor);
+    var first=gregOfBanglaFirst(bp.y,bp.m);
+    for(var i=0;i<bp.len;i++){var gd=new Date(first.getTime());gd.setDate(gd.getDate()+i);gd.setHours(12,0,0,0);days.push({g:gd,num:i+1})}
+    title=CAL_BANGLA_MONTHS[bp.m-1]+" "+bn(bp.y)+" বঙ্গাব্দ";
+  }else{
+    var hp=hijriPartsOf(anchor);
+    if(!hp)return{title:"",days:[]};
+    var firstG=new Date(anchor.getTime());firstG.setDate(firstG.getDate()-(hp.d-1));firstG.setHours(12,0,0,0);
+    for(var j=1;j<=30;j++){
+      var hd=new Date(firstG.getTime());hd.setDate(hd.getDate()+(j-1));hd.setHours(12,0,0,0);
+      var pp=hijriPartsOf(hd);
+      if(!pp||pp.m!==hp.m||pp.d!==j)break;
+      days.push({g:hd,num:j});
+    }
+    title=CAL_HIJRI_MONTHS[hp.m]+" "+bn(hp.y)+" হিজরি";
+  }
+  return{title:title,days:days};
+}
+/* হিজরি (বছর, মাস)-এর ১ তারিখের গ্রেগরিয়ান দিন বের করা — চলতি হিজরি মাসের
+   ১ তারিখ থেকে মাসের ব্যবধান অনুযায়ী আনুমানিক দিন ধরে আশেপাশে খুঁজে নেওয়া হয় */
+function hijriFirstGreg(hy,hm){
+  var today=new Date();today.setHours(12,0,0,0);
+  var hp=hijriPartsOf(today);if(!hp)return null;
+  var firstCur=new Date(today.getTime());firstCur.setDate(firstCur.getDate()-(hp.d-1));firstCur.setHours(12,0,0,0);
+  var diff=(hy-hp.y)*12+(hm-hp.m);
+  var approx=new Date(firstCur.getTime());approx.setDate(approx.getDate()+Math.round(diff*29.5306));
+  for(var off=-50;off<=50;off++){
+    var dt=new Date(approx.getTime());dt.setDate(dt.getDate()+off);dt.setHours(12,0,0,0);
+    var p=hijriPartsOf(dt);
+    if(p&&p.y===hy&&p.m===hm&&p.d===1)return dt;
+  }
+  return null;
+}
+/* উপরের মাস ও বছরের ড্রপডাউন দুটি বেছে নেওয়া ক্যালেন্ডার ও চলতি মাস অনুযায়ী ভরা হয় */
+function populateCalSelectors(){
+  var ms=document.getElementById("calMonthSelect"),ys=document.getElementById("calYearSelect");
+  if(!ms||!ys)return;
+  var anchor=calCursor?new Date(calCursor.getTime()):new Date();
+  anchor.setHours(12,0,0,0);
+  var cm=0,cy=0,months=null;
+  if(calType==="greg"){cm=anchor.getMonth()+1;cy=anchor.getFullYear();months=CAL_GREG_MONTHS_BN}
+  else if(calType==="bangla"){var bp=banglaPartsOf(anchor);cm=bp.m;cy=bp.y;months=CAL_BANGLA_MONTHS}
+  else{var hp=hijriPartsOf(anchor);if(!hp)return;cm=hp.m;cy=hp.y;months=null}
+  var mhtml="";
+  for(var i=1;i<=12;i++){
+    var name=months?months[i-1]:CAL_HIJRI_MONTHS[i];
+    mhtml+='<option value="'+i+'"'+(i===cm?" selected":"")+">"+esc(name)+"</option>";
+  }
+  ms.innerHTML=mhtml;
+  var yhtml="";
+  for(var y=cy-20;y<=cy+20;y++)yhtml+='<option value="'+y+'"'+(y===cy?" selected":"")+">"+bn(y)+"</option>";
+  ys.innerHTML=yhtml;
+}
+/* মাস বা বছরের ড্রপডাউন বদলালে সেই মাসের ১ তারিখে কার্সর যায়, তালিকা আবার আঁকা হয় */
+function calMonthYearChange(){
+  var ms=document.getElementById("calMonthSelect"),ys=document.getElementById("calYearSelect");
+  if(!ms||!ys)return;
+  var m=parseInt(ms.value,10),y=parseInt(ys.value,10);
+  if(!m||!y)return;
+  var anchor=null;
+  if(calType==="greg")anchor=new Date(y,m-1,1,12,0,0,0);
+  else if(calType==="bangla")anchor=gregOfBanglaFirst(y,m);
+  else anchor=hijriFirstGreg(y,m);
+  if(!anchor)return;
+  calCursor=anchor;
+  renderMonthList();
+}
+function renderMonthList(){
+  populateCalSelectors();
+  var list=document.getElementById("calMonthList");if(!list)return;
+  var titleEl=document.getElementById("calListTitle");
+  var data=calMonthData();
+  if(titleEl)titleEl.textContent=data.title||"—";
+  if(!data.days.length){list.innerHTML='<p class="cal-list-empty">এই মাসের তারিখ বের করা যাচ্ছে না।</p>';return}
+  var tKey=calDayKey(new Date());
+  var html="";
+  data.days.forEach(function(it){
+    var g=it.g,dow=g.getDay();
+    var bp=banglaPartsOf(g),hp=hijriPartsOf(g);
+    var alts=[];
+    if(calType!=="bangla")alts.push("<b>বাংলা:</b> "+bn(bp.d)+" "+esc(CAL_BANGLA_MONTHS[bp.m-1])+" "+bn(bp.y));
+    if(calType!=="hijri"&&hp)alts.push("<b>আরবি:</b> "+bn(hp.d)+" "+esc(CAL_HIJRI_MONTHS[hp.m])+" "+bn(hp.y)+" হিজরি");
+    if(calType!=="greg")alts.push("<b>ইংরেজি:</b> "+bn(g.getDate())+" "+esc(CAL_GREG_MONTHS_BN[g.getMonth()])+" "+bn(g.getFullYear()));
+    var isToday=calDayKey(g)===tKey;
+    html+='<div class="cal-row'+(isToday?" today":"")+(dow===5?" fri":"")+'"><div class="cr-num">'+bn(it.num)+'</div><div class="cr-main"><div class="cr-dow">'+CAL_DOW_FULL[dow]+'</div><div class="cr-alt">'+alts.join(" · ")+'</div></div>'+(isToday?'<span class="cr-badge">আজ</span>':"")+'</div>';
+  });
+  list.innerHTML=html;
+}
+function calGridToday(){calCursor=new Date();renderMonthList()}
 /* হোমের তারিখ ব্লক: ১ম লাইন হিজরি, ২য় লাইন ইংরেজি (গ্রেগরিয়ান), ৩য় লাইন বাংলা */
 function fillDateLines(hijriTxt){
   if(hijriTxt)document.getElementById("hijriChip").textContent=hijriTxt;
