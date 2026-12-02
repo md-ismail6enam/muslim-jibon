@@ -63,9 +63,9 @@ function toggleTheme(){
 /* =============== অ্যাপের সংস্করণ (আপডেট সিস্টেম) ===============
    এই দুটি মান sw.js-এর SHELL_CACHE-এর সাথে মিলিয়ে বদলাতে হয় — নতুন সংস্করণ
    প্রকাশ হলেই ব্রাউজার নতুন সার্ভিস ওয়ার্কার পেয়ে আপডেট চিনতে পারে। */
-window.APP_VERSION="1.3.21";
-window.APP_VERSION_BN="১.৩.২১";
-window.APP_SHELL_VER="quran-app-shell-20261202-update33";
+window.APP_VERSION="1.3.25";
+window.APP_VERSION_BN="১.৩.২৫";
+window.APP_SHELL_VER="quran-app-shell-20261202-update37";
 window.__updReg=null;        /* সার্ভিস ওয়ার্কার রেজিস্ট্রেশন (আপডেট চেকের জন্য) */
 window.__updWaiting=null;    /* ডাউনলোড হয়ে অপেক্ষমাণ নতুন সংস্করণ থাকলে এখানে থাকে */
 window.__updHadController=false;
@@ -132,7 +132,7 @@ if("serviceWorker" in navigator&&(location.protocol==="https:"||location.protoco
   --gold:#e9c46a; --gold-2:#f4d47c; --cream:#fdf8ec; --paper:#fffdf6; --ink:#14231c; --muted:#5c6f65;
   --card:#ffffff; --line:#e5ddc8; --soft:#eef6f0; --accent:#0e6b3e; --danger:#b3261e;
   --shadow:0 6px 22px rgba(4,35,26,.13);
-  --arabic-size:28px; --trans-size:16px; --arabic-ink:#333333;
+  --arabic-size:28px; --trans-size:16px; --arabic-ink:#666666;
 }
 @media (prefers-color-scheme: dark){
   :root{ --cream:#0d1f18; --paper:#10261d; --card:#132c21; --ink:#eef5ef; --arabic-ink:#eef5ef; --muted:#a9bdb2; --line:#274435; --soft:#173527; --shadow:0 6px 22px rgba(0,0,0,.4); }
@@ -704,7 +704,7 @@ html[data-hatch-view="widget"][data-hatch-size="large"] .wg-more .wg-sc img,html
 
 /* ---------- ম্যানুয়াল থিম (কর্নারের চাঁদ বোতাম) — সিস্টেম সেটিং ছাড়াই লাইট/ডার্ক ---------- */
 html[data-theme="dark"]{--cream:#0d1f18;--paper:#10261d;--card:#132c21;--ink:#eef5ef;--arabic-ink:#eef5ef;--muted:#a9bdb2;--line:#274435;--soft:#173527;--shadow:0 6px 22px rgba(0,0,0,.4);color-scheme:dark}
-html[data-theme="light"]{--cream:#fdf8ec;--paper:#fffdf6;--card:#ffffff;--ink:#14231c;--arabic-ink:#333333;--muted:#5c6f65;--line:#e5ddc8;--soft:#eef6f0;--shadow:0 6px 22px rgba(4,35,26,.13);color-scheme:light}
+html[data-theme="light"]{--cream:#fdf8ec;--paper:#fffdf6;--card:#ffffff;--ink:#14231c;--arabic-ink:#666666;--muted:#5c6f65;--line:#e5ddc8;--soft:#eef6f0;--shadow:0 6px 22px rgba(4,35,26,.13);color-scheme:light}
 html[data-theme="dark"] .num{color:var(--gold-2)}
 html[data-theme="dark"] .home-frame{box-shadow:0 0 0 4px rgba(233,196,106,.18),0 0 0 6px rgba(233,196,106,.35),0 18px 42px rgba(0,0,0,.55)}
 html[data-theme="dark"] .prayer-strip #homePrayerText b{color:var(--gold-2)}
@@ -903,7 +903,7 @@ nav.bottom button.on::after{content:"";width:26px;height:3px;border-radius:3px;b
 .loading{text-align:center;padding:34px 10px;color:var(--muted)}
 
 /* ---------- HAFEZI MUSHAF (হাফেজি কোরআন শরীফ — প্রতি পৃষ্ঠায় আর্ট বর্ডার, ঠিক ১৫ লাইন, প্রতি লাইন আলাদা বর্ডারে) ---------- */
-.hf-page{--hf-ink:#333333;--hf-paper:#fffef7;max-width:560px;margin:0 auto}
+.hf-page{--hf-ink:#666666;--hf-paper:#fffef7;max-width:560px;margin:0 auto}
 .hf-head{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;padding:0 4px 6px}
 .hf-head .hf-side{font-size:17px;font-weight:700;line-height:1.3;color:var(--green-800)}
 .hf-head .hf-pagenum{font-size:30px;font-weight:700;line-height:1;color:var(--green-800)}
@@ -957,8 +957,28 @@ body.mushaf-fs #view-reader .wrap{max-width:none;padding:0;height:100vh;height:1
 body.mushaf-fs #mushafWrap{height:100%;padding-bottom:0}
 body.mushaf-fs #mushafPageHost{height:100%}
 body.mushaf-fs .hf-track{height:100%}
-body.mushaf-fs .hf-slide{display:flex;align-items:center;justify-content:center;padding:4px;height:100%}
-body.mushaf-fs .hf-page{width:100%;max-width:484px}
+body.mushaf-fs .hf-slide{display:flex;align-items:center;justify-content:center;padding:2px;height:100%}
+body.mushaf-fs .hf-page{width:100%;max-width:none;padding:10px 6px 8px;height:calc(100% - 12px);display:flex;flex-direction:column}
+/* ---------- ১.৩.২৪ — ফুল-স্ক্রিন মুসহাফের পাতা বড় (শুধু এই পাতার মাপ) ----------
+   পাতা ছোট দেখাত — চওড়া ৪৮৪px-এ আটকানো ছিল, চারপাশে ফাঁকা জায়গা থেকে যেত,
+   আর fitMushafPage() হরফ ছোট করে পাতা স্ক্রিনে আঁটত। এখন পাতা পুরো চওড়া ও
+   পুরো লম্বা নেয় (উচ্চতা ১০০% থেকে ১২px ছাড় — fitMushafPage()-এর উচ্চতার
+   হিসাবের সাথে মিলিয়ে, যাতে সে অযথা হরফ ছোট না করে), ভিতরের ফাঁক (পাতা/
+   ফ্রেম/শিটের প্যাডিং, হেডের ফাঁক, মার্জিন) কমানো হয়েছে, আর লাইনের উচ্চতা
+   ২.১৫em থেকে ১.৯৫em — ফলে একই ১৫ লাইন একই স্ক্রিনে বড় হরফে আঁটে, আর ১৫টি
+   লাইন flex-এ টেনে পুরো উচ্চতা জুড়ে ছড়িয়ে থাকে। কালি (#666666, weight
+   400, স্ট্রোক নেই), বর্ডারের মোটা/রং, কাগজের রং, পৃষ্ঠা নম্বর, রুকু/
+   মানজিল, সোয়াইপ — সব আগের মতোই; fitMushafPage() আগের নিয়মেই প্রয়োজনে
+   হরফ ছোট করে, শুধু এখন বেশি জায়গা পেয়ে বড় সাইজ ধরে রাখে। */
+body.mushaf-fs .hf-frame{padding:8px;flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+body.mushaf-fs .hf-sheet{padding:3px;flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+body.mushaf-fs .hf-lines{flex:1 1 auto;min-height:0}
+body.mushaf-fs .hf-head{padding:0 2px 6px;margin-bottom:6px;flex:none}
+body.mushaf-fs .hf-body{gap:4px;flex:1 1 auto;min-height:0}
+body.mushaf-fs .hf-margin{width:26px}
+body.mushaf-fs .hf-lines .hf-line,body.mushaf-fs .hf-lines .hf-bismillah{line-height:1.95;min-height:1.95em;padding:0 3px}
+body.mushaf-fs .hf-lines .hf-banner{line-height:1.95;min-height:1.95em;padding:5px 8px}
+body.mushaf-fs .hf-manzil{margin-top:5px;flex:none}
 #mushafBack{display:none}
 body.mushaf-fs #mushafBack{display:grid;place-items:center;position:fixed;top:calc(10px + env(safe-area-inset-top));left:10px;z-index:60;width:42px;height:42px;min-height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(6,46,31,.55);color:#fff;font-size:26px;line-height:1;padding:0 0 3px}
 #readerBody{padding-bottom:104px}
@@ -1013,18 +1033,18 @@ body.mushaf-fs #mushafBack{display:grid;place-items:center;position:fixed;top:ca
 .hf-foot .orn{color:#000000}
 
 /* ---------- HAFEZI HD — ছাপা কুরআনের HD ছবির মতো ঝকঝকে পাতা (বিন্যাস একই: ৬১০ পৃষ্ঠা, ১৫ লাইন, ইন্দো-পাক লিপি) ---------- */
-.hf-page{--hf-paper:#fffef8;max-width:484px;padding:16px 13px 12px;border:1px solid #7a651f;border-radius:8px;background-color:#fffdf0;background-image:linear-gradient(168deg,#fffefa 0%,#fffbe7 34%,#fdf3c8 76%,#f9ebba 100%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23c9a227' stroke-width='0.7' opacity='0.16'%3E%3Cpath d='M0 18 Q18 10 36 18 T72 18'/%3E%3Cpath d='M0 54 Q18 46 36 54 T72 54'/%3E%3Ccircle cx='36' cy='36' r='3'/%3E%3C/g%3E%3C/svg%3E");background-size:auto,36px 36px;box-shadow:0 0 0 5px #f6ecc0,0 0 0 6.5px #b9973f,0 1px 0 #ffffff inset,0 26px 50px rgba(2,24,16,.45),0 7px 18px rgba(2,24,16,.30)}
+.hf-page{--hf-paper:#fffef8;max-width:100%;padding:16px 13px 12px;border:1px solid #7a651f;border-radius:8px;background-color:#fffdf0;background-image:linear-gradient(168deg,#fffefa 0%,#fffbe7 34%,#fdf3c8 76%,#f9ebba 100%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23c9a227' stroke-width='0.7' opacity='0.16'%3E%3Cpath d='M0 18 Q18 10 36 18 T72 18'/%3E%3Cpath d='M0 54 Q18 46 36 54 T72 54'/%3E%3Ccircle cx='36' cy='36' r='3'/%3E%3C/g%3E%3C/svg%3E");background-size:auto,36px 36px;box-shadow:0 0 0 5px #f6ecc0,0 0 0 6.5px #b9973f,0 1px 0 #ffffff inset,0 26px 50px rgba(2,24,16,.45),0 7px 18px rgba(2,24,16,.30)}
 .hf-head{padding:0 3px 9px;border-bottom:2.5px solid #000000;box-shadow:0 1.5px 0 rgba(201,162,39,.75);margin-bottom:9px}
 .hf-head .hf-side{color:#000000;text-shadow:0 0 .5px #000000}
 .hf-head .hf-pagenum{color:#000000;font-size:36px;text-shadow:0 0 .6px #000000,0 2px 0 rgba(201,162,39,.55)}
 .hf-frame{border:4.5px solid #050505;border-radius:5px;outline:2px solid #c9a227;outline-offset:3.5px;padding:15px;background-color:#fbf3cf;background-image:radial-gradient(circle at 50% 0%,rgba(255,255,255,.85),transparent 55%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23050505' stroke-width='2.4'%3E%3Ccircle cx='24' cy='24' r='6.5'/%3E%3Ccircle cx='24' cy='13' r='4.8'/%3E%3Ccircle cx='24' cy='35' r='4.8'/%3E%3Ccircle cx='13' cy='24' r='4.8'/%3E%3Ccircle cx='35' cy='24' r='4.8'/%3E%3Ccircle cx='16.2' cy='16.2' r='4.3'/%3E%3Ccircle cx='31.8' cy='16.2' r='4.3'/%3E%3Ccircle cx='16.2' cy='31.8' r='4.3'/%3E%3Ccircle cx='31.8' cy='31.8' r='4.3'/%3E%3Ccircle cx='0' cy='0' r='5.6'/%3E%3Ccircle cx='48' cy='0' r='5.6'/%3E%3Ccircle cx='0' cy='48' r='5.6'/%3E%3Ccircle cx='48' cy='48' r='5.6'/%3E%3Cpath d='M24 0.5c3.4 2.8 3.4 5.7 0 8.5-3.4-2.8-3.4-5.7 0-8.5z'/%3E%3Cpath d='M24 47.5c3.4-2.8 3.4-5.7 0-8.5-3.4 2.8-3.4 5.7 0 8.5z'/%3E%3Cpath d='M0.5 24c2.8-3.4 5.7-3.4 8.5 0-2.8 3.4-5.7 3.4-8.5 0z'/%3E%3Cpath d='M47.5 24c-2.8-3.4-5.7-3.4-8.5 0 2.8 3.4 5.7 3.4 8.5 0z'/%3E%3C/g%3E%3Cg fill='none' stroke='%23b8860b' stroke-width='1.4' opacity='0.9'%3E%3Ccircle cx='24' cy='24' r='10.2'/%3E%3C/g%3E%3Cg fill='%23d4af37' stroke='%23050505' stroke-width='1.5'%3E%3Ccircle cx='24' cy='24' r='3.1'/%3E%3Cpath d='M11.5 8.2l3.3 3.3-3.3 3.3-3.3-3.3z'/%3E%3Cpath d='M36.5 8.2l3.3 3.3-3.3 3.3-3.3-3.3z'/%3E%3Cpath d='M11.5 33.2l3.3 3.3-3.3 3.3-3.3-3.3z'/%3E%3Cpath d='M36.5 33.2l3.3 3.3-3.3 3.3-3.3-3.3z'/%3E%3C/g%3E%3Cg fill='%23d4af37' stroke='%23050505' stroke-width='0.7'%3E%3Ccircle cx='24' cy='13' r='1.6'/%3E%3Ccircle cx='24' cy='35' r='1.6'/%3E%3Ccircle cx='13' cy='24' r='1.6'/%3E%3Ccircle cx='35' cy='24' r='1.6'/%3E%3C/g%3E%3C/svg%3E");background-size:auto,30px 30px;box-shadow:inset 0 0 0 2px #fff6cf,inset 0 0 0 3.5px #050505,0 3px 12px rgba(0,0,0,.22)}
 .hf-sheet{background:linear-gradient(180deg,#fffefa 0%,#fffef4 52%,#fff7d7 100%);border:3px solid #050505;padding:6px;box-shadow:inset 0 0 0 1.5px #ffffff,inset 0 0 0 4px #d4af37,inset 0 0 28px rgba(212,175,55,.16),inset 0 1px 6px rgba(0,0,0,.06)}
 .hf-lines{border:2.5px solid #050505;background:linear-gradient(180deg,#fffefa,#fffef6 60%,#fffdf0);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-.hf-lines .hf-line{border-bottom:2.2px solid #050505;box-shadow:0 1px 0 rgba(212,175,55,.38);color:#333333;text-shadow:0 0 .45px #333333,0 0 .45px #333333}
-.hf-lines .hf-bismillah{color:#333333;text-shadow:0 0 .45px #333333,0 0 .45px #333333;background:linear-gradient(90deg,transparent,rgba(233,196,106,.30) 50%,transparent);border-bottom:2.2px solid #050505}
+.hf-lines .hf-line{border-bottom:2.2px solid #050505;box-shadow:0 1px 0 rgba(212,175,55,.38);color:#666666;text-shadow:0 0 .1px #666666}
+.hf-lines .hf-bismillah{color:#666666;text-shadow:0 0 .1px #666666;background:linear-gradient(90deg,transparent,rgba(233,196,106,.30) 50%,transparent);border-bottom:2.2px solid #050505}
 .hf-line.juz-start{background:linear-gradient(90deg,rgba(233,196,106,.48),rgba(233,196,106,.20) 70%,rgba(233,196,106,.42))}
 .hf-line.tgt-line{background:rgba(233,196,106,.52)}
-.hf-ayah-no{background:radial-gradient(circle at 32% 26%,#fffbe0 0%,#f7dc7d 52%,#d9a514 100%);border:2.3px solid #050505;box-shadow:0 1.5px 4px rgba(0,0,0,.38),inset 0 0 0 1.2px #fff6c8;color:#333333;text-shadow:none}
+.hf-ayah-no{background:radial-gradient(circle at 32% 26%,#fffbe0 0%,#f7dc7d 52%,#d9a514 100%);border:2.3px solid #050505;box-shadow:0 1.5px 4px rgba(0,0,0,.38),inset 0 0 0 1.2px #fff6c8;color:#666666;text-shadow:none}
 .hf-banner{background:linear-gradient(90deg,#073d26 0%,#128a4c 50%,#073d26 100%);border-bottom:3px solid #050505;box-shadow:inset 0 1px 0 rgba(244,212,124,.85),inset 0 -8px 16px rgba(0,0,0,.28)}
 .hf-banner .arch{border:2.5px solid #e9c46a;outline:2px solid #050505;background:linear-gradient(180deg,#fffefa,#fdeeb4);box-shadow:0 4px 10px rgba(0,0,0,.42),inset 0 1px 0 #ffffff;padding:9px 16px 7px}
 .hf-banner .arch span{background:linear-gradient(180deg,#ffe98d 0%,#eec95c 52%,#c9971c 100%);color:#171100;border:1.5px solid #050505;box-shadow:0 2px 5px rgba(0,0,0,.35),inset 0 1px 0 #fffbe0;font-weight:700;text-shadow:0 1px 0 rgba(255,251,224,.8)}
@@ -1034,21 +1054,24 @@ body.mushaf-fs #mushafBack{display:grid;place-items:center;position:fixed;top:ca
 .hf-foot{color:#1c1a10}
 .hf-foot .orn{color:#9a7b12}
 
-/* ---------- HAFEZI BOLD INK — ছবির হাফেজি ছাপার মতো সব আরবি অক্ষর মোটা-ঘন কালো (হরকতসহ) ---------- */
-/* ইন্দো-পাক ফন্টটি শুধু রেগুলার ওজনের, তাই font-weight 700-এর সিন্থেটিক বোল্ডের সঙ্গে
-   হালকা text-stroke ও চারদিকের ছায়া দিয়ে ছাপার কালির মতো ঘন-মোটা দাগ তৈরি করা হয়েছে */
+/* ---------- হালকা পাতলা কালি — ছাপা কুরআনের পাতার মতো পরিষ্কার, পাতলা স্ট্রোক (ফাতিহা থেকে নাস, সব পড়ার পাতা) ---------- */
+/* আগে সিন্থেটিক বোল্ড (font-weight 700) + text-stroke + চারদিকের ছায়া দিয়ে অক্ষর
+   মোটা করা হয়েছিল — তাতে লেখা কড়া ও মোটা মোটা লাগত, চোখে ধরে পড়তে কষ্ট হতো।
+   এখন কালি এক ধাপ হালকা (#666666) আর স্ট্রোক/ছায়া তুলে দেওয়া হয়েছে: অক্ষর
+   পাতলা, আলাদা আলাদা ও পরিষ্কার — ছাপা পাতার মতো। বর্ডারের লাইন, কাগজের রং,
+   সোনালি ফ্রেম, পৃষ্ঠা নম্বর, রুকু-মানজিল চিহ্ন আগের মতোই গাঢ় ও অপরিবর্তিত। */
 .arabic{font-weight:700}
 .dua-ar{font-weight:700}
-.ayah .ar-txt{font-weight:700;-webkit-text-stroke:.35px currentColor;text-shadow:.3px 0 0 currentColor,-.3px 0 0 currentColor,0 .3px 0 currentColor,0 -.3px 0 currentColor,0 0 .7px currentColor}
-.hf-lines{font-weight:700;color:#333333}
-.hf-lines .hf-line,.hf-lines .hf-bismillah{color:#333333;-webkit-text-stroke:.55px #333333;text-shadow:.5px 0 0 #333333,-.5px 0 0 #333333,0 .5px 0 #333333,0 -.5px 0 #333333,.36px .36px 0 #333333,-.36px .36px 0 #333333,.36px -.36px 0 #333333,-.36px -.36px 0 #333333,0 0 1.1px #333333}
+.ayah .ar-txt{font-weight:400;-webkit-text-stroke:0;text-shadow:none}
+.hf-lines{font-weight:400;color:#666666}
+.hf-lines .hf-line,.hf-lines .hf-bismillah{color:#666666;-webkit-text-stroke:0;text-shadow:none}
 .hf-lines .hf-banner .arch span{-webkit-text-stroke:.3px #171100;text-shadow:.3px 0 0 #171100,-.3px 0 0 #171100,0 1px 0 rgba(255,251,224,.8)}
-/* পারা শুরুর লাইন — বাকি সব লাইনের চেয়েও আরেক ধাপ মোটা, যাতে পার্থক্য চোখে পড়ে */
-.hf-lines .hf-line.juz-start{-webkit-text-stroke:.95px #333333;text-shadow:.7px 0 0 #333333,-.7px 0 0 #333333,0 .7px 0 #333333,0 -.7px 0 #333333,.5px .5px 0 #333333,-.5px .5px 0 #333333,.5px -.5px 0 #333333,-.5px -.5px 0 #333333,0 0 1.4px #333333}
+/* পারা শুরুর লাইন — বাকি লাইনের চেয়ে শুধু এক ধাপ সামান্য মোটা, যাতে পার্থক্য চোখে পড়ে (আগের ভারী স্ট্রোক নয়) */
+.hf-lines .hf-line.juz-start{-webkit-text-stroke:.06px #666666;text-shadow:.05px 0 0 #666666,-.05px 0 0 #666666,0 .05px 0 #666666,0 -.05px 0 #666666,0 0 .12px #666666}
 .hf-head .hf-side,.hf-head .hf-pagenum{font-weight:700;-webkit-text-stroke:.5px #000000;text-shadow:.45px 0 0 #000000,-.45px 0 0 #000000,0 .45px 0 #000000,0 0 .9px #000000}
 .hf-manzil,.hf-side-note{font-weight:700;-webkit-text-stroke:.45px #000000;text-shadow:.4px 0 0 #000000,-.4px 0 0 #000000,0 0 .8px #000000}
 .hf-ruku{-webkit-text-stroke:.4px #000000;text-shadow:.3px 0 0 #000000,-.3px 0 0 #000000}
-.hf-ayah-no{font-weight:800;-webkit-text-stroke:.3px #333333}
+.hf-ayah-no{font-weight:700;-webkit-text-stroke:0}
 /* পৃষ্ঠার উপরে দুটি সংখ্যা — বড়টি পুরো কুরআনের পৃষ্ঠা নম্বর (গণনা সূরা বাকারার
    প্রথম পৃষ্ঠা থেকে: ১–৬০৯; ফাতিহার পৃষ্ঠা গণনার বাইরে), তার ঠিক নিচে ছোট লাইনে
    পারার ভিতরের পৃষ্ঠা নম্বর (পারার প্রথম পৃষ্ঠায় ১ থেকে, পারা যত পৃষ্ঠার তত) ও পারা নম্বর */
@@ -1888,8 +1911,8 @@ body:not(.mushaf-fs) .update-bar{display:flex}
     <details class="settings-box" open><summary>📖 পড়ার সেটিংস</summary><div class="body">
       <div class="field"><label>আরবি ফন্ট সাইজ: <span id="arSizeLabel">২৮</span></label>
         <input type="range" min="20" max="44" step="2" value="28" oninput="setArabicSize(this.value)"></div>
-      <div class="field"><label>হাফেজি মুসহাফ পাতার আরবি ফন্ট সাইজ: <span id="mushafSizeLabel">২৮</span></label>
-        <input type="range" min="20" max="40" step="2" value="28" oninput="setMushafSize(this.value)"></div>
+      <div class="field"><label>হাফেজি মুসহাফ পাতার আরবি ফন্ট সাইজ: <span id="mushafSizeLabel">৩০</span></label>
+        <input type="range" min="20" max="40" step="2" value="30" oninput="setMushafSize(this.value)"></div>
       <div class="field"><label>বাংলা অনুবাদের ফন্ট সাইজ: <span id="trSizeLabel">১৬</span></label>
         <input type="range" min="13" max="24" step="1" value="16" oninput="setTransSize(this.value)"></div>
       <div class="switch-row"><label><input type="checkbox" id="setShowTrans" checked onchange="state.reading.showTrans=this.checked"> “অর্থসহ” পেইজে অনুবাদ দেখাও</label></div>
@@ -2936,7 +2959,7 @@ function bn(n){return String(n).replace(/[0-9]/g,function(d){return BN_NUM[+d]})
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 
 /* =============== STATE (in-session) =============== */
-var state={mode:"only",reading:{showTrans:true,defaultMeaning:false,mushafSize:28},audio:{reciter:"ar.alafasy",autoNext:false,ayahRepeat:false,speed:1,currentSurah:null},prayer:{city:"Sylhet",country:"BD",asr:1,showSunrise:true,timings:null,loadFailed:false,source:"live"},tasbih:{count:0,round:0,target:33,vibrate:true},bookmarks:[],lastRead:null,currentSurah:null};
+var state={mode:"only",reading:{showTrans:true,defaultMeaning:false,mushafSize:30},audio:{reciter:"ar.alafasy",autoNext:false,ayahRepeat:false,speed:1,currentSurah:null},prayer:{city:"Sylhet",country:"BD",asr:1,showSunrise:true,timings:null,loadFailed:false,source:"live"},tasbih:{count:0,round:0,target:33,vibrate:true},bookmarks:[],lastRead:null,currentSurah:null};
 var deferredPrompt=null;
 window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferredPrompt=e;if(typeof refreshInstallUI==="function")refreshInstallUI();});
 window.addEventListener("appinstalled",function(){deferredPrompt=null;if(typeof refreshInstallUI==="function")refreshInstallUI();toast("✅ কোরআন অ্যাপ ইনস্টল হয়ে গেছে — হোম স্ক্রিন থেকে খুলুন");});
@@ -3477,7 +3500,7 @@ function buildMushafPageHtml(page){
     :'পারা '+bn(paraNo);
   var html='<div class="hf-page">'
     +'<div class="hf-head"><span class="hf-side arabic">'+esc(headSurah)+'</span><span class="hf-nums"><span class="hf-pagenum arabic">'+numHtml+'</span><span class="hf-parapage">'+paraHtml+'</span></span><span class="hf-side arabic">'+esc(juzName)+' '+arNum(juz)+'</span></div>'
-    +'<div class="hf-body"><div class="hf-frame"><div class="hf-sheet"><div class="hf-lines" style="font-size:'+(state.reading.mushafSize||28)+'px">'
+    +'<div class="hf-body"><div class="hf-frame"><div class="hf-sheet"><div class="hf-lines" style="font-size:'+(state.reading.mushafSize||30)+'px">'
     +rowsHtml
     +'</div></div></div>'
     +'<div class="hf-margin"><div class="hf-side-note arabic">الجزء '+arNum(juz)+' · '+esc(juzName)+'</div>'+rukuHtml+'</div></div>'
@@ -3537,7 +3560,7 @@ function fitMushafPage(){
   if(!pageEls.length)return;
   var host=document.getElementById("mushafPageHost");
   var availH=host&&host.clientHeight?host.clientHeight-10:0;
-  var size=state.reading.mushafSize||28;
+  var size=state.reading.mushafSize||30;
   function apply(){
     for(var k=0;k<pageEls.length;k++){
       var le=pageEls[k].querySelector(".hf-lines");if(le)le.style.fontSize=size+"px";
@@ -3567,7 +3590,7 @@ function mushafMove(dir){
   renderMushafPage(np,dir);
 }
 function mushafFont(d){
-  var v=(state.reading.mushafSize||28)+d;
+  var v=(state.reading.mushafSize||30)+d;
   v=Math.max(18,Math.min(40,v));
   state.reading.mushafSize=v;
   var snEl=document.getElementById("mushafSizeNow");if(snEl)snEl.textContent=bn(v);
@@ -3626,13 +3649,18 @@ function bindMushafSwipe(){
   host.addEventListener("pointermove",function(e){
     if(!drag||!drag.active||e.pointerId!==drag.id)return;
     drag.dx=e.clientX-drag.x;drag.dy=e.clientY-drag.y;
-    if(Math.abs(drag.dx)>Math.abs(drag.dy))mushafSetTrack(drag.dx,false);
+    if(Math.abs(drag.dx)>Math.abs(drag.dy)*0.6)mushafSetTrack(drag.dx,false);
   });
   function dragEnd(e){
     if(!drag||!drag.active||(e.pointerId!==undefined&&e.pointerId!==drag.id))return;
     drag.active=false;
     var dx=drag.dx,dy=drag.dy,x=drag.x,w=host.clientWidth;
-    if(Math.abs(dx)>=48&&Math.abs(dx)>Math.abs(dy)*1.15){
+    /* সোয়াইপের শর্ত (১.৩.২৫-এ শিথিল করা): আগে কমপক্ষে ৪৮px ও প্রায় সোজা
+       আড়াআড়ি টান লাগত — ফোনে স্বাভাবিক ছোট ঝাঁকুনি বা কোণাকুণি (থাম্বের
+       ধনুকের মতো) টানে পৃষ্ঠা বদলাত না, ট্র্যাক ফিরে যেত। এখন ৩০px হলেই
+       চলে এবং আড়াআড়ি নড়াচড়া খাড়া নড়াচড়ার ০.৬ গুণ হলেই পৃষ্ঠা বদলায়;
+       মূলত খাড়া টান (০.৬ গুণের কম) আগের মতোই বাদ থাকে। */
+    if(Math.abs(dx)>=30&&Math.abs(dx)>Math.abs(dy)*0.6){
       /* আরবি নিয়ম: আঙুল ডানে টানলে (dx>0) বাম দিক থেকে পরের পৃষ্ঠা আসে */
       var dir=dx>0?1:-1;
       var total=window.HAFIZI_LINES?window.HAFIZI_LINES.length:610;
@@ -3664,7 +3692,7 @@ function bindMushafSwipe(){
     var t=e.changedTouches[0];
     var dx=t.clientX-touch.x,dy=t.clientY-touch.y;touch=null;
     /* পয়েন্টার পথে ইতিমধ্যে বদলে গেলে লক এটাকে আটকে দেবে */
-    if(Math.abs(dx)>=56&&Math.abs(dx)>Math.abs(dy)*1.3)goPage(dx>0?1:-1);
+    if(Math.abs(dx)>=32&&Math.abs(dx)>Math.abs(dy)*0.6)goPage(dx>0?1:-1);
   },{passive:true});
   host.addEventListener("touchcancel",function(){touch=null},{passive:true});
   /* মাউস-ক্লিক ব্যাকআপ — ট্যাপের বদলে শুধু click পৌঁছালে (ডেস্কটপ/কিছু
