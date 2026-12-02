@@ -3,5 +3,5 @@
    মিলিয়ে দেখে: এখানে বড় সংস্করণ থাকলেই APK অটো-আপডেট কাজ করে।
    নতুন সংস্করণ প্রকাশের সময় এই নম্বরটি index.html-এর APP_VERSION ও
    sw.js-এর SHELL_CACHE-এর সাথে মিলিয়ে বদলাতে হয়। */
-window.__LIVE_APP_VERSION = "1.3.32";
-window.__LIVE_SHELL_VER = "quran-app-shell-20261202-update44";
+window.__LIVE_APP_VERSION = "1.3.33";
+window.__LIVE_SHELL_VER = "quran-app-shell-20261202-update45";
