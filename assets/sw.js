@@ -7,8 +7,8 @@
    আপডেটের নিয়ম: মূল ফাইলগুলোর একটিও ক্যাশ করা না গেলে নতুন সংস্করণটি চালুই
    হয় না — আগের ভালো সংস্করণটাই চলতে থাকে, তাই আপডেটের কারণে অফলাইন ভাঙে না।
    পুরনো ক্যাশও মোছা হয় কেবল তখনই, যখন নতুন ক্যাশে মূল পেজটি সত্যিই আছে। */
-var SHELL_CACHE = "quran-app-shell-20261202-update37";
-var APP_VERSION = "1.3.25";
+var SHELL_CACHE = "quran-app-shell-20261202-update40";
+var APP_VERSION = "1.3.28";
 
 /* অ্যাপের ভিতরের “আপডেট করুন” বোতাম থেকে বার্তা এলে অপেক্ষমাণ নতুন সংস্করণটি
    সাথে সাথে চালু হয় — এভাবেই ডাউনলোড করা অ্যাপের ভিতর থেকেই আপডেট প্রয়োগ হয় */
@@ -112,24 +112,38 @@ self.addEventListener("fetch", function (event) {
      সেগুলোর নিজস্ব অফলাইন ফলব্যাক অ্যাপের ভেতরেই আছে */
   if (url.origin !== self.location.origin) return;
 
+  /* সংস্করণ-যাচাইয়ের ফাইল (version.js) আর নিজে (sw.js) কখনোই ক্যাশ থেকে দেওয়া
+     হয় না — ক্যাশে পড়ে থাকা পুরনো version.js পড়লেই আপডেট যাচাই চিরকাল পুরনো
+     সংস্করণ দেখে “সর্বশেষ সংস্করণে আছে” বলে দিত, ফলে নতুন আপডেট কখনোই ধরা
+     পড়ত না। এই দুটি ফাইল সবসময় সরাসরি নেটওয়ার্ক থেকেই আসে। */
+  if (/\/(version|sw)\.js$/.test(url.pathname)) return;
+
   /* পেজ খোলার অনুরোধ (ন্যাভিগেশন) — ঠিকানা যেভাবেই লেখা হোক (শেষে / থাকুক বা
      index.html থাকুক, সাথে বাড়তি চিহ্ন থাকুক), অফলাইনে ক্যাশের মূল পেজটিই ফেরত
      যায়, যাতে কোনো ঠিকানা থেকেই অ্যাপ খুলতে গিয়ে ব্রাউজারের এরর পেজ না আসে */
   if (req.mode === "navigate") {
     event.respondWith(
       caches.open(SHELL_CACHE).then(function (cache) {
-        return cache.match(req, { ignoreSearch: true }).then(function (hit) {
+        var cached = cache.match(req, { ignoreSearch: true }).then(function (hit) {
           if (hit) return hit;
           return cache.match("../index.html").then(function (h2) {
             return h2 || cache.match("../");
           });
-        }).then(function (hit) {
-          var network = fetch(req).then(function (resp) {
-            if (resp && resp.status === 200 && !resp.redirected) cache.put(req, resp.clone());
-            return resp;
-          }).catch(function () { return hit; });
-          return hit || network;
         });
+        /* আগে নেটওয়ার্ক, পরে ক্যাশ: অনলাইনে অ্যাপ খুললেই সার্ভারের সবচেয়ে নতুন
+           পেজটাই আসে — নতুন সংস্করণ প্রকাশ হলেই তা নিজে থেকে পৌঁছে যায় (আগে
+           ক্যাশের পুরনো পেজটাই আগে দেওয়া হতো, তাই ইনস্টল করা কপিতে আপডেট
+           পৌঁছাত না)। পাওয়া নতুন পেজটি ক্যাশেও রেখে দেওয়া হয়, আর নেটওয়ার্ক
+           ব্যর্থ হলে বা অফলাইনে থাকলে ক্যাশের পেজটাই চলে — অফলাইন আগের মতোই। */
+        return fetch(req).then(function (resp) {
+          if (resp && resp.ok && !resp.redirected) {
+            cache.put(req, resp.clone());
+            cache.put("../index.html", resp.clone());
+            return resp;
+          }
+          if (resp && resp.ok) return resp;
+          return cached.then(function (hit) { return hit || resp; });
+        }).catch(function () { return cached; });
       })
     );
     return;
