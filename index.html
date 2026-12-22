@@ -63,9 +63,9 @@ function toggleTheme(){
 /* =============== অ্যাপের সংস্করণ (আপডেট সিস্টেম) ===============
    এই দুটি মান sw.js-এর SHELL_CACHE-এর সাথে মিলিয়ে বদলাতে হয় — নতুন সংস্করণ
    প্রকাশ হলেই ব্রাউজার নতুন সার্ভিস ওয়ার্কার পেয়ে আপডেট চিনতে পারে। */
-window.APP_VERSION="1.3.46";
-window.APP_VERSION_BN="১.৩.৪৬";
-window.APP_SHELL_VER="quran-app-shell-20261222-update58";
+window.APP_VERSION="1.3.47";
+window.APP_VERSION_BN="১.৩.৪৭";
+window.APP_SHELL_VER="quran-app-shell-20261222-update59";
 window.__updReg=null;        /* সার্ভিস ওয়ার্কার রেজিস্ট্রেশন (আপডেট চেকের জন্য) */
 window.__updWaiting=null;    /* ডাউনলোড হয়ে অপেক্ষমাণ নতুন সংস্করণ থাকলে এখানে থাকে */
 window.__updHadController=false;
@@ -252,138 +252,130 @@ img{max-width:100%}
 .home-full-link:active{opacity:.75}
 @media(max-width:380px){.home-loc{grid-template-columns:1fr}.home-clock .hc-time{font-size:26px}}
 /* ---------- হোম — পুরো হোমপেজ ঠিক এক স্ক্রিনে (উপরে-নিচে স্ক্রল একদম বন্ধ) ----------
-   হোম খোলা থাকলে পুরো পেজটাই স্ক্রিনের উচ্চতায় আটকে থাকে: body-র উচ্চতা 100dvh,
-   হোম নিচের নেভিগেশনের উপর পর্যন্ত পুরো জায়গাটা নেয়, আর আপডেট বার ফ্রেমের ভিতরে
-   একদম উপরে নিজের মাপে বসে — ফলে নামাজের লেখা দুই লাইনে ভাঙলেও পেজ আর
-   স্ক্রল হয় না। ভিতরের জায়গা কম হলে আইকন গ্রিড নিজে ছোট হয়ে জায়গা ছেড়ে দেয়,
-   টাইল আলাদা থাকে, একটা আরেকটার উপর ওঠে না। :has না চলা পুরনো ব্রাউজারের জন্য
-   নিচে নির্দিষ্ট height হিসাবটাও রাখা আছে। */
-body:has(#view-home.active){height:100vh;height:100dvh;height:var(--app-h,100dvh);overflow:hidden;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+   হোম খোলা থাকলে পুরো পেজটাই স্ক্রিনের উচ্চতায় আটকে থাকে (body 100dvh /
+   --app-h), নিচের নেভিগেশনের জন্য ঠিক তার মাপের জায়গা ছাড়া থাকে, আর
+   ফ্রেমের ভিতরের সব অংশ (হিরো, নামাজের বক্স, শেষ পড়া, সেবার টাইল)
+   স্ক্রিনের উচ্চতা অনুযায়ী নিজে নিজে একটু ছোট-বড় হয় (svh-ভিত্তিক clamp) —
+   ফলে কোনো অংশ স্ক্রিনের বাইরে যায় না, ভিতরে স্ক্রলও হয় না, আর একটা
+   আরেকটার উপরে ওঠে না বা কেটে যায় না। জায়গা কম হলে সবার আগে সেবার
+   টাইলের গ্রিডটাই চেপে ছোট হয় (flex-shrink), বাকি অংশ নিজের মাপেই থাকে।
+   :has না চলা পুরনো ব্রাউজারের জন্য নিচে নির্দিষ্ট height হিসাবটাও আছে,
+   আর JS-এর home-lock ক্লাসও একই কাজ করে। */
+body:has(#view-home.active){height:100vh;height:100dvh;height:var(--app-h,100dvh);overflow:hidden;overscroll-behavior:none;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:calc(70px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 body:has(#view-home.active) .update-bar{flex:none}
 body:has(#view-home.active) #view-home{flex:1 1 auto;height:auto}
-#view-home{height:calc(100vh - 86px);height:calc(100dvh - 86px);height:calc(var(--app-h,100dvh) - 86px - env(safe-area-inset-top,0px));min-height:0;overflow:hidden;padding:6px}
+#view-home{height:calc(100vh - 76px);height:calc(100dvh - 76px);height:calc(var(--app-h,100dvh) - 76px - env(safe-area-inset-top,0px));min-height:0;overflow:hidden;padding:5px 6px}
 #view-home.active{display:flex;flex-direction:column}
 #view-home .home-frame{flex:1 1 auto;width:100%;align-self:stretch;min-height:0;display:flex;flex-direction:column}
-#view-home .hero{flex:none;padding:8px 16px 44px;margin-bottom:-40px}
-#view-home .app-logo{flex-direction:row;justify-content:center;align-items:center;gap:10px;margin-bottom:2px}
-#view-home .app-logo img{width:40px;height:40px;border-radius:12px;border-width:2px}
-#view-home .app-logo .logo-name{font-size:17px}
-#view-home .bismillah{font-size:22px;margin:0}
-#view-home .bismillah-line{font-size:10px;letter-spacing:5px;margin:0}
-#view-home .hero h1{font-size:23px}
-#view-home .hero .tag{font-size:12.5px;line-height:1.35;margin-top:2px}
-#view-home .mosque{width:140px;bottom:12px}
-#view-home .date-lines{margin-top:5px;padding:5px 16px;line-height:1.3;min-width:0}
-#view-home .date-lines .d-hijri{font-size:15px}
-#view-home .date-lines .d-greg,#view-home .date-lines .d-bn{font-size:13px}
-#view-home .wrap{flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-between;min-height:0;width:100%;padding:0 11px 9px}
-#view-home .prayer-strip{flex:none;margin-top:0;margin-bottom:5px;padding:6px 12px;font-size:14px;line-height:1.35}
+/* হিরো: লোগো ও বিসমিল্লাহ উপরে মাঝখানে, তার নিচে বামে সালাম ও লেখা,
+   ডানে তিন লাইনের তারিখের বক্স — পাশাপাশি বসায় হিরো খাটো থাকে */
+#view-home .hero{flex:none;padding:6px 14px 34px;margin-bottom:-30px}
+#view-home .hero-inner{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:center}
+#view-home .app-logo{grid-column:1/-1;flex-direction:row;justify-content:center;align-items:center;gap:9px;margin-bottom:1px}
+#view-home .app-logo img{width:clamp(26px,4.2svh,42px);height:clamp(26px,4.2svh,42px);border-radius:11px;border-width:2px}
+#view-home .app-logo .logo-name{font-size:clamp(15px,2.2svh,17px);line-height:1.3}
+#view-home .bismillah{grid-column:1/-1;font-size:clamp(16px,2.8svh,24px);line-height:1.32;margin:0}
+#view-home .bismillah-line{grid-column:1/-1;font-size:9px;letter-spacing:5px;line-height:1.25;margin:0}
+#view-home .hero h1{grid-column:1;font-size:clamp(18px,2.7svh,24px);line-height:1.25;align-self:end}
+#view-home .hero .tag{grid-column:1;font-size:clamp(11px,1.6svh,13px);line-height:1.32;margin-top:2px;align-self:start}
+#view-home .date-lines{grid-column:2;grid-row:4/6;margin-top:3px;padding:4px 10px;line-height:1.26;min-width:0;align-self:center}
+#view-home .date-lines .d-hijri{font-size:clamp(12.5px,1.9svh,15px)}
+#view-home .date-lines .d-greg,#view-home .date-lines .d-bn{font-size:clamp(11px,1.7svh,13px)}
+#view-home .mosque{width:130px;bottom:8px}
+/* ফ্রেমের ভিতরের অংশগুলো: মাঝে সমান ফাঁক, স্ক্রল একদম বন্ধ */
+#view-home .wrap{flex:1 1 auto;min-height:0;width:100%;display:flex;flex-direction:column;justify-content:space-between;gap:clamp(3px,.8svh,8px);padding:0 10px 7px;overflow:hidden}
+#view-home .prayer-strip{flex:none;margin:0;padding:clamp(5px,.8svh,8px) 11px;font-size:14px;line-height:1.3}
+#view-home button,#view-home select{line-height:1.3}
 #view-home .prayer-strip .src-note{display:none}
-#view-home .home-clock{margin-top:3px;padding:4px 10px 5px;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
-#view-home .home-clock .hc-place{font-size:12.5px}
-#view-home .home-clock .hc-time{font-size:24px;line-height:1.1}
+#view-home .home-clock{margin-top:0;padding:3px 10px 4px;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+#view-home .home-clock .hc-place{font-size:12.5px;line-height:1.3}
+#view-home .home-clock .hc-time{font-size:clamp(18px,3svh,26px);line-height:1.12}
 #view-home .home-clock .hc-time .hc-ap{font-size:14px}
-#view-home .home-loc{grid-template-columns:1fr 1fr;margin-top:4px;gap:6px}
-#view-home .home-loc .field label{display:block;font-size:12.5px;font-weight:700;margin-bottom:2px;color:var(--accent)}
-#view-home .home-loc .field select{padding:6px 8px;font-size:14.5px;min-height:34px}
-#view-home .home-full-link{padding:5px 8px;font-size:13.5px;min-height:29px}
+#view-home .home-loc{grid-template-columns:1fr 1fr;margin-top:clamp(3px,.6svh,6px);gap:7px}
+#view-home .home-loc .field{display:flex;align-items:center;gap:6px;min-width:0}
+#view-home .home-loc .field label{display:block;font-size:12px;font-weight:700;line-height:1.25;margin-bottom:0;color:var(--accent);white-space:nowrap;flex:none}
+#view-home .home-loc .field select{padding:4px 7px;font-size:14px;min-height:31px;flex:1 1 auto;min-width:0;width:auto}
+#view-home .home-full-link{padding:3px 8px;font-size:13px;min-height:25px}
 #view-home .home-prayer-times{margin-top:3px;padding-top:3px}
 #view-home .home-other-grid{gap:4px}
-#view-home .home-prayer-times .hpt{padding:3px 1px;border-radius:8px;line-height:1.25}
-#view-home .home-prayer-times .hpt span{font-size:12px}
-#view-home .home-prayer-times .hpt b{font-size:13.5px;margin-top:0}
-#view-home .home-current{margin-top:3px;padding:4px 8px 5px;line-height:1.3;border-radius:9px}
+#view-home .home-prayer-times .hpt{padding:2px 1px;border-radius:8px;line-height:1.22}
+#view-home .home-prayer-times .hpt span{font-size:11.5px;line-height:1.22}
+#view-home .home-prayer-times .hpt b{font-size:13px;line-height:1.22;margin-top:0}
+#view-home .home-current{margin-top:3px;padding:3px 8px 4px;line-height:1.28;border-radius:9px}
 #view-home .home-current .hc-label{display:inline;font-size:13px}
 #view-home .home-current .hc-name{font-size:15.5px}
 #view-home .home-current .hc-times{display:inline;font-size:13.5px;margin-left:4px}
+/* সেহরি ও ইফতার: নাম আর সময় এক লাইনেই পাশাপাশি */
 #view-home .home-si-row{margin-top:3px;gap:4px}
-#view-home .home-si-row .hsi{padding:3px 1px;border-radius:8px;line-height:1.25}
-#view-home .home-si-row .hsi span{display:block;font-size:12px;white-space:nowrap}
-#view-home .home-si-row .hsi b{display:block;font-size:14px;margin:0}
-#view-home .continue-strip{flex:none;padding:7px 12px;margin:0;border-radius:13px;gap:9px}
-#view-home .continue-strip .cs-txt b{font-size:16px;margin-bottom:0}
-#view-home .continue-strip .cs-txt span{font-size:13px;line-height:1.35}
-#view-home .continue-strip .btn{min-height:38px;padding:6px 12px;font-size:14px;border-radius:10px}
-#view-home .sec-title{flex:none;font-size:17px;margin:6px 2px 5px}
-#view-home .hgrid{flex:none;grid-auto-rows:minmax(88px,auto);align-content:start;gap:9px;margin-bottom:4px;width:100%}
-#view-home .hg-tile{min-height:88px;height:100%;padding:10px 3px 9px;gap:7px;font-size:14px;border-radius:14px;justify-content:center;overflow:visible}
-#view-home .hg-tile .hg-label{display:block;line-height:1.35;text-align:center;overflow-wrap:break-word}
-#view-home .hg-ic{width:44px;height:44px;border-radius:13px;flex:none}
-#view-home .hg-ic svg{width:25px;height:25px}
-@media(min-width:640px) and (min-height:700px){
-  #view-home .hg-tile{font-size:14.5px}
-  #view-home .hg-ic{width:44px;height:44px}
-  #view-home .hg-ic svg{width:26px;height:26px}
-}
-@media(max-height:740px){
+#view-home .home-si-row .hsi{display:flex;align-items:center;justify-content:center;gap:7px;padding:4px 2px;border-radius:8px;line-height:1.25}
+#view-home .home-si-row .hsi span{display:inline;font-size:12.5px;white-space:nowrap}
+#view-home .home-si-row .hsi b{display:inline;font-size:14.5px;margin:0}
+#view-home .continue-strip{flex:none;padding:clamp(5px,.9svh,9px) 12px;margin:0;border-radius:13px;gap:9px}
+#view-home .continue-strip .cs-txt b{font-size:clamp(14.5px,2.1svh,16px);margin-bottom:0;line-height:1.3}
+#view-home .continue-strip .cs-txt span{font-size:clamp(12px,1.8svh,13px);line-height:1.3}
+#view-home .continue-strip .btn{min-height:clamp(34px,5svh,40px);padding:6px 12px;font-size:13.5px;border-radius:10px}
+#view-home .sec-title{flex:none;font-size:clamp(14.5px,2.2svh,17px);line-height:1.3;margin:0 2px}
+/* সেবার টাইল: দুই সারি সবসময় ফ্রেমের ভিতরে — জায়গা কম হলে গ্রিড চেপে
+   ছোট হয়, টাইল কেটে যায় না, একটা আরেকটার উপরেও ওঠে না */
+#view-home .hgrid{flex:1 1 188px;min-height:96px;max-height:220px;grid-template-rows:1fr 1fr;align-content:stretch;gap:clamp(6px,1.1svh,9px);margin:0;width:100%}
+#view-home .hg-tile{min-height:0;height:auto;padding:7px 3px 6px;gap:5px;font-size:clamp(11.5px,1.7svh,13.5px);border-radius:14px;justify-content:center;overflow:hidden}
+#view-home .hg-tile .hg-label{display:block;line-height:1.28;text-align:center;overflow-wrap:break-word}
+#view-home .hg-ic{width:clamp(25px,4.3svh,46px);height:clamp(25px,4.3svh,46px);border-radius:12px;flex:none}
+#view-home .hg-ic svg{width:56%;height:56%}
+/* খাটো স্ক্রিনে সাজসজ্জার লাইনটা সরে গিয়ে জায়গা ছেড়ে দেয় */
+@media(max-height:800px){
+  #view-home .bismillah-line{display:none}
+  #view-home .hero{padding-top:4px;padding-bottom:28px;margin-bottom:-24px}
   #view-home .app-logo img{width:30px;height:30px}
-  #view-home .bismillah{font-size:17px}
-  #view-home .hero h1{font-size:18px}
-  #view-home .hero{padding-top:3px;padding-bottom:38px;margin-bottom:-34px}
-  #view-home .home-clock .hc-time{font-size:18px}
-  #view-home .hg-ic{width:28px;height:28px}
-  #view-home .hg-ic svg{width:18px;height:18px}
-  #view-home .hg-tile{font-size:12.5px;gap:3px}
+  #view-home .bismillah{font-size:20px}
+  #view-home .hero h1{font-size:19px}
+  #view-home .hero .tag{font-size:11.5px}
+  #view-home .date-lines{padding:3px 9px}
+  #view-home .home-clock .hc-time{font-size:21px}
+  #view-home .home-loc .field select{min-height:29px}
+  #view-home .home-full-link{min-height:23px;font-size:12.5px}
+  #view-home .home-prayer-times .hpt{padding:1px}
+  #view-home .home-current{padding:2px 8px 3px}
+  #view-home .home-current .hc-label,#view-home .home-current .hc-times{font-size:12.5px}
+  #view-home .home-si-row .hsi{padding:3px 2px}
+  #view-home .continue-strip{padding:5px 12px}
+  #view-home .continue-strip .btn{min-height:32px}
+  #view-home .sec-title{font-size:14.5px}
+  #view-home .hgrid{min-height:92px}
+  #view-home .hg-tile{padding:6px 3px 5px}
 }
+/* তারিখের বক্সের পিছনে মসজিদ/চাঁদ যেন লেখা ঢেকে না দেয় */
+#view-home .date-lines{background:rgba(4,35,26,.62)}
+@media(max-width:560px){#view-home .moon{top:50px;right:14px;width:34px;height:34px;box-shadow:-8px 3px 0 0 #f7d774}#view-home .mosque{width:104px;bottom:4px}}
 @media(max-height:640px){
   #view-home .hero .tag{display:none}
-  #view-home .bismillah-line{display:none}
-  #view-home .app-logo img{width:26px;height:26px}
-  #view-home .bismillah{font-size:16px}
-  #view-home .hero h1{font-size:17px}
-  #view-home .date-lines{padding:2px 10px;line-height:1.18}
-  #view-home .home-clock .hc-time{font-size:17px}
+  #view-home .date-lines{padding:4px 9px;line-height:1.22}
   #view-home .continue-strip .cs-txt span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  #view-home .hg-ic{width:24px;height:24px;border-radius:9px}
-  #view-home .hg-ic svg{width:15px;height:15px}
-  #view-home .hg-tile{font-size:12px}
 }
-@media(max-height:540px){
+@media(max-height:560px){
   #view-home .mosque{display:none}
   #view-home .home-full-link{display:none}
   #view-home .sec-title{display:none}
-  #view-home .hg-ic{display:none}
-  #view-home .hg-tile{font-size:12px;padding:6px 2px;min-height:52px}
-  #view-home .hgrid{grid-auto-rows:minmax(52px,auto)}
+  #view-home .hg-ic{width:24px;height:24px;border-radius:9px}
+  #view-home .hgrid{min-height:92px}
+}
+/* ফোন আড়াআড়ি (ল্যান্ডস্কেপ) ধরলে উচ্চতা এত কম যে এক স্ক্রিনে সব ধরে না —
+   তখনই শুধু ভিতরে স্ক্রল করে সব দেখা যাবে, কিছু কেটে যাবে না */
+@media(max-height:500px) and (orientation:landscape){
+  #view-home .wrap{overflow-y:auto}
+  #view-home .hgrid{flex:none;height:150px}
 }
 /* ---------- হোম-লক (জাভাস্ক্রিপ্টের ক্লাস দিয়ে) ----------
    উপরের :has() নিয়ম পুরনো ওয়েবভিউতে না চললে হোম পেজ লম্বা হয়ে স্ক্রল
    হতো — তাই go() প্রতিবার body-তে এই ক্লাসটি বসায়/তোলে। ক্লাস থাকলে
-   body ঠিক ডিসপ্লের উচ্চতায় (100dvh) আটকে থাকে, হোম তার ভিতরের পুরো
-   জায়গাটুকুই পায় — পেজ কখনো ডিসপ্লের চেয়ে লম্বা হয় না, স্ক্রল হয় না,
-   সবকিছু ডিসপ্লের ভিতরেই থাকে। অন্য পেজে গেলে ক্লাস উঠে যায়, সেখানে
-   আগের মতোই স্বাভাবিক স্ক্রল চলে।
-   উচ্চতা নেওয়া হয় --app-h থেকে (নিচে setAppH দেখুন): APK-র ফুলস্ক্রিন
-   ওয়েবভিউতে 100dvh স্ট্যাটাস বার/নচের জায়গাসহ পুরো স্ক্রিন ধরে ফেলে,
-   তাই হোম লম্বা হয়ে একদম উপরে উঠে যেত; visualViewport-এর আসল visible
-   উচ্চতাই এখন মাপ, আর env(safe-area-inset-top) উপরে ছাড় রাখে — ফলে
-   ফ্রেম স্ট্যাটাস বারের নিচ থেকে শুরু হয়, স্ক্রিনের ভিতরেই থাকে। */
-html.home-lock{overflow:hidden}
-body.home-lock{height:100vh;height:100dvh;height:var(--app-h,100dvh);overflow:hidden;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+   body ঠিক ডিসপ্লের উচ্চতায় (100dvh / --app-h) আটকে থাকে, হোম তার
+   ভিতরের পুরো জায়গাটুকুই পায় — পেজ কখনো ডিসপ্লের চেয়ে লম্বা হয় না,
+   স্ক্রল হয় না, সবকিছু ডিসপ্লের ভিতরেই থাকে। অন্য পেজে গেলে ক্লাস
+   উঠে যায়, সেখানে আগের মতোই স্বাভাবিক স্ক্রল চলে। */
+html.home-lock{overflow:hidden;overscroll-behavior:none}
+body.home-lock{height:100vh;height:100dvh;height:var(--app-h,100dvh);overflow:hidden;overscroll-behavior:none;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:calc(70px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 body.home-lock .update-bar{flex:none}
 body.home-lock #view-home{flex:1 1 auto;height:auto;min-height:0}
-/* ---------- হোম ফ্রেম — পুরো স্ক্রিন জুড়ে বড় ফ্রেম, ফাঁক ছড়িয়ে ভিতরেই ----------
-   কন্টেন্ট-মাপে আটকানো ফ্রেমটি ফোনের স্ক্রিনের মাঝখানে ছোট হয়ে ভাসত —
-   চারপাশে (বিশেষ করে নিচে) বড় ফাঁকা জায়গা থেকে যেত। এখন ফ্রেম স্ক্রিনের
-   পুরো চওড়া ও পুরো উচ্চতা (নিচের নেভিগেশনের উপর পর্যন্ত) নেয়
-   (flex:1, width:100%) — মাঝখানে ভাসে না, ফুল স্ক্রিনে থাকে।
-   আগের লম্বা-হওয়ার সমস্যা যাতে ফিরে না আসে: ফ্রেম একা টেনে লম্বা হয় না —
-   ভিতরের জিনিসপত্র (হিরো, ঘড়ি, ওয়াক্তের বাক্স, শেষ পড়া, টাইল) আগের
-   চেয়ে একটু বড় করা হয়েছে, আর wrap-এর justify-content:space-between
-   বাকি বাড়তি জায়গাটুকু অংশগুলোর মাঝে ছোট ছোট ফাঁকে ভাগ করে দেয় —
-   ফলে টাইলের নিচে একটানা বড় ফাঁকা থাকে না, টাইলও আগের মতো ছোট ও
-   খাটোই থাকে (সারি auto, টান খায় না), স্ক্রলও আগের মতোই বন্ধ।
-   স্ক্রিন ছোট হলে আগের মতোই ভিতরের জিনিস চেপে জায়গা করে নেয়
-   (flex-shrink ও min-height:0 আগের নিয়মেই আছে)। */
-#view-home .home-frame{flex:1 1 auto;height:auto;max-height:none;width:100%;align-self:stretch}
-#view-home .wrap{flex:1 1 auto;overflow-y:auto;overflow-x:hidden}
-#view-home .hgrid{flex:none}
-/* সেবার টাইল সবসময় ছোট ও খাটোই থাকবে — ব্যবহারকারীর পাঠানো নমুনা
-   স্ক্রিনশটের মাপে (চওড়ার তুলনায় খাটো, আইকন+লেবেলের স্বাভাবিক উচ্চতা)।
-   আগে গ্রিডের সারি 1fr হওয়ায় লম্বা ডিসপ্লেতে সারি টেনে লম্বা হতো আর
-   টাইলও সেই সাথে লম্বা হয়ে ডিসপ্লের বাইরে চলে যেত; এখন সারির উচ্চতা
-   স্বয়ংক্রিয় (auto) — টাইল কখনো টানবে না, বাড়তি জায়গা থাকলে তা
-   গ্রিডের নিচে ফ্রেমের ভিতরেই থেকে যাবে, সবকিছু ডিসপ্লেতেই শো করবে। */
 @media(max-width:380px){.loc-selects{grid-template-columns:1fr}.live-clock .lc-time{font-size:33px}}
 @media(max-width:560px){.moon{top:74px;width:42px;height:42px;box-shadow:-10px 4px 0 0 #f7d774}.bismillah{font-size:25px;padding:0 8px}}
 .read-card{background:linear-gradient(135deg,#073d26,#0e6b3e);color:#fff;border:none}
