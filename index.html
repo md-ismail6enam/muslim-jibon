@@ -63,9 +63,9 @@ function toggleTheme(){
 /* =============== অ্যাপের সংস্করণ (আপডেট সিস্টেম) ===============
    এই দুটি মান sw.js-এর SHELL_CACHE-এর সাথে মিলিয়ে বদলাতে হয় — নতুন সংস্করণ
    প্রকাশ হলেই ব্রাউজার নতুন সার্ভিস ওয়ার্কার পেয়ে আপডেট চিনতে পারে। */
-window.APP_VERSION="1.3.38";
-window.APP_VERSION_BN="১.৩.৩৮";
-window.APP_SHELL_VER="quran-app-shell-20261222-update50";
+window.APP_VERSION="1.3.39";
+window.APP_VERSION_BN="১.৩.৩৯";
+window.APP_SHELL_VER="quran-app-shell-20261222-update51";
 window.__updReg=null;        /* সার্ভিস ওয়ার্কার রেজিস্ট্রেশন (আপডেট চেকের জন্য) */
 window.__updWaiting=null;    /* ডাউনলোড হয়ে অপেক্ষমাণ নতুন সংস্করণ থাকলে এখানে থাকে */
 window.__updHadController=false;
@@ -863,6 +863,15 @@ nav.bottom button.on::after{content:"";width:26px;height:3px;border-radius:3px;b
 .mush-para-info{margin:0 0 12px;font-weight:700;font-size:14.5px;color:var(--green-800);line-height:1.55}
 @media (prefers-color-scheme: dark){.mush-para-info{color:var(--gold-2)}}
 .mush-para-open{width:100%;justify-content:center;font-size:16.5px;padding:13px 18px}
+/* ডিরেক্ট আয়াত → পৃষ্ঠা (টিক-মার্কসহ) প্যানেল */
+.mush-direct-card{padding:14px}
+.mush-direct-input{width:100%;box-sizing:border-box;text-align:right;font-size:21px;line-height:1.9;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);margin-bottom:10px;resize:vertical;font-family:inherit}
+.mush-direct-open{width:100%;justify-content:center;font-size:16.5px;padding:13px 18px}
+.mush-direct-info{margin:10px 0 0;font-weight:700;font-size:14.5px;color:var(--green-800);line-height:1.55}
+@media (prefers-color-scheme: dark){.mush-direct-info{color:var(--gold-2)}}
+#mushDirectResults{display:grid;grid-template-columns:1fr;gap:6px;margin-top:8px}
+@media(min-width:620px){#mushDirectResults{grid-template-columns:repeat(2,1fr);gap:8px}}
+.mush-result .mr-meta{display:block;font-size:12.5px;font-weight:700;color:var(--accent);margin-top:5px;line-height:1.5}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
 .chip{border:1.5px solid var(--line);background:var(--card);color:var(--green-800);border-radius:999px;padding:7px 16px;font-size:19px;line-height:1.5;min-height:42px;box-shadow:var(--shadow)}
 @media (prefers-color-scheme: dark){.chip{color:var(--gold-2)}}
@@ -1037,7 +1046,11 @@ body.mushaf-fs #mushafBack{display:grid;place-items:center;position:fixed;top:ca
 .hf-lines .hf-line{line-height:2.15;padding:0 7px}
 .hf-lines .hf-bismillah{line-height:2.15}
 .hf-line.ctr{justify-content:center;gap:.4em}
-.hf-line.tgt-line{background:rgba(233,196,106,.38)}
+.hf-line.tgt-line{background:rgba(233,196,106,.38);position:relative}
+/* ডিরেক্ট আয়াত খুঁজলে পৃষ্ঠার ভিতরে আয়াতের লাইনের ধারে সবুজ ✓ টিক-মার্ক */
+.hf-tick{position:absolute;right:-13px;top:50%;transform:translateY(-50%);z-index:3;width:27px;height:27px;border-radius:50%;background:#0a7a3d;color:#fff;display:grid;place-items:center;font-size:17px;font-weight:800;line-height:1;border:2.5px solid #fff;box-shadow:0 3px 10px rgba(4,35,26,.45);font-family:"SutonnyMJ",system-ui,sans-serif}
+@media (prefers-reduced-motion: no-preference){.hf-tick{animation:hfTickPop .45s ease}}
+@keyframes hfTickPop{from{transform:translateY(-50%) scale(.4)}to{transform:translateY(-50%) scale(1)}}
 /* পারা (জুজ) শুরুর প্রথম লাইনের আয়াত — অন্য আয়াতের তুলনায় মোটা/বোল্ড, যাতে দেখেই বোঝা যায় পারা শুরু হয়েছে */
 .hf-line.juz-start{font-weight:700}
 .hf-ayah-no{font-family:"SutonnyMJ","Hind Siliguri",sans-serif}
@@ -1523,6 +1536,7 @@ img{-webkit-user-drag:none}
       <select id="mushModeSel" onchange="setMushMode(this.value)">
         <option value="ayah" selected>🔍 মুশাব্বাহ আয়াত</option>
         <option value="paraPage">📖 পারা + পৃষ্ঠা</option>
+        <option value="directAyah">✅ ডিরেক্ট আয়াত → পৃষ্ঠা (টিক-মার্কসহ)</option>
       </select></div>
     <div id="mushAyahPanel">
     <div class="mush-search-row">
@@ -1546,6 +1560,15 @@ img{-webkit-user-drag:none}
         </div>
         <p class="mush-para-info" id="mushParaInfo" role="status" aria-live="polite"></p>
         <button class="btn mush-para-open" onclick="openMushParaPage()">📖 পৃষ্ঠাটি খুলুন</button>
+      </div>
+    </div>
+    <div id="mushDirectPanel" style="display:none">
+      <div class="card mush-direct-card">
+        <p class="mush-para-note">পুরো একটি আয়াত আরবিতে লিখুন — <b>মুশাব্বাহ না</b>, সরাসরি সেই আয়াতটি যে <b>পারা ও পৃষ্ঠায়</b> আছে, সেই পৃষ্ঠাটিই সামনে খুলে যাবে। পৃষ্ঠার ভিতরে আয়াতটি ঠিক যেখানে আছে, সেখানে <b>✓ টিক-মার্ক</b> দেওয়া থাকবে। হরকত ছাড়া লিখলেও চলবে।</p>
+        <textarea class="mush-direct-input arabic" id="mushDirectQuery" dir="rtl" lang="ar" rows="3" placeholder="اكتب الآية كاملة هنا…" aria-label="পুরো আয়াতটি আরবিতে লিখুন"></textarea>
+        <button class="btn mush-direct-open" onclick="openDirectAyah()">✅ আয়াতের পৃষ্ঠাটি খুলুন</button>
+        <p class="mush-direct-info" id="mushDirectInfo" role="status" aria-live="polite"></p>
+        <div id="mushDirectResults"></div>
       </div>
     </div>
   </div>
@@ -3462,7 +3485,7 @@ function pageOfGlobal(g){
   while(lo<=hi){var mid=(lo+hi)>>1;if(st[mid]<=g){ans=mid;lo=mid+1}else{hi=mid-1}}
   return ans+1;
 }
-var mushaf={page:1,target:0,bound:false};
+var mushaf={page:1,target:0,tick:0,bound:false};
 function showReaderUI(mushafOn){
   document.getElementById("mushafWrap").style.display=mushafOn?"block":"none";
   document.getElementById("readerBody").style.display=mushafOn?"none":"block";
@@ -3529,7 +3552,7 @@ function openMushaf(globalNo){
       openSurahList(sn,globalNo-SURAH_FIRST_GLOBAL[sn-1]+1);
       return;
     }
-    mushaf.target=globalNo;
+    mushaf.target=globalNo;mushaf.tick=0;
     renderMushafPage(pageOfGlobal(globalNo),0);
   });
 }
@@ -3603,7 +3626,8 @@ function buildMushafPageHtml(page){
       var centered=lines.length<15||nextType==="header"||page===total&&li===lines.length-1;
       var juzCls=(isJuzStart&&!juzBoldUsed)?" juz-start":"";
       if(juzCls)juzBoldUsed=true;
-      rowsHtml+='<div class="hf-line arabic'+(centered?" ctr":"")+(li===tgtLine?" tgt-line":"")+juzCls+'">'+hfLineHtml(line)+'</div>';
+      var tickHtml=(li===tgtLine&&mushaf.tick&&mushaf.tick===mushaf.target)?'<span class="hf-tick" aria-label="আপনার খোঁজা আয়াতটি এই লাইনে আছে">✓</span>':"";
+      rowsHtml+='<div class="hf-line arabic'+(centered?" ctr":"")+(li===tgtLine?" tgt-line":"")+juzCls+'">'+hfLineHtml(line)+tickHtml+'</div>';
     }
   });
   var rukuHtml="";
@@ -3714,7 +3738,7 @@ function mushafMove(dir){
   var total=window.HAFIZI_LINES?window.HAFIZI_LINES.length:610;
   var np=mushaf.page+dir;
   if(np<1||np>total)return;
-  mushaf.target=0;
+  mushaf.target=0;mushaf.tick=0;
   renderMushafPage(np,dir);
 }
 function mushafFont(d){
@@ -4035,7 +4059,7 @@ function openMushResult(s,a){
   },200);
 }
 
-/* =============== মুশাব্বাহর ভিতরের অপশন — মুশাব্বাহ আয়াত / পারা+পৃষ্ঠা ===============
+/* =============== মুশাব্বাহর ভিতরের অপশন — মুশাব্বাহ আয়াত / পারা+পৃষ্ঠা / ডিরেক্ট আয়াত ===============
    তাসবিহ পেজের জিকির বেছে নেওয়ার বক্সের মতোই উপরে একটি অপশন-বক্স: চাপ দিলেই
    অপশনগুলো আসে। "মুশাব্বাহ আয়াত" বেছে নিলে আগের আরবি শব্দের সার্চই থাকে;
    "পারা + পৃষ্ঠা" বেছে নিলে পারা ও সেই পারার পৃষ্ঠা বেছে সরাসরি হাফেজি
@@ -4060,12 +4084,17 @@ function mushParaInternalPage(para,page){
   return MUSH_PARA_START[para-1]+page-1;
 }
 function setMushMode(mode){
-  var para=mode==="paraPage";
-  document.getElementById("mushAyahPanel").style.display=para?"none":"block";
-  document.getElementById("mushParaPanel").style.display=para?"block":"none";
-  if(para){
+  document.getElementById("mushAyahPanel").style.display=mode==="ayah"?"block":"none";
+  document.getElementById("mushParaPanel").style.display=mode==="paraPage"?"block":"none";
+  document.getElementById("mushDirectPanel").style.display=mode==="directAyah"?"block":"none";
+  if(mode==="paraPage"){
     fillMushParaSelects();
     /* হাফেজি পাতা আগেভাগে তৈরি করে রাখা — "পৃষ্ঠাটি খুলুন" চাপলেই যেন সরাসরি আসে */
+    loadDataFile("assets/quran-hafizi.js","HAFIZI_LINES",function(){});
+  }
+  if(mode==="directAyah"){
+    /* কুরআনের লেখা ও হাফেজি পাতা আগেভাগে তৈরি করে রাখা — আয়াত লিখলেই যেন সরাসরি পৃষ্ঠা আসে */
+    ensureMushIndex(function(){});
     loadDataFile("assets/quran-hafizi.js","HAFIZI_LINES",function(){});
   }
 }
@@ -4112,8 +4141,138 @@ function openMushParaPage(){
       goBack("mushabbah");
       return;
     }
-    mushaf.target=0;
+    mushaf.target=0;mushaf.tick=0;
     renderMushafPage(internal,0);
+  });
+}
+
+
+/* =============== ডিরেক্ট আয়াত → পৃষ্ঠা (টিক-মার্কসহ) ===============
+   মুশাব্বাহ না — পুরো একটি আয়াত লিখলেই সেই আয়াতটি যে পারা ও পৃষ্ঠায় আছে,
+   হাফেজি মুসহাফের সেই পৃষ্ঠাটিই সরাসরি সামনে খুলে যায়, আর পৃষ্ঠার ভিতরে
+   আয়াতটি ঠিক যে লাইনে আছে সেখানে সবুজ ✓ টিক-মার্ক বসে (লাইনটিও সোনালি
+   হাইলাইট হয়)। মেলানো হয় মুশাব্বাহর একই হরকত-মুক্ত নিয়মে, তাই হরকত
+   ছাড়া লিখলেও চলে। একই আয়াত একাধিক জায়গায় থাকলে (যেমন আর-রাহমানের
+   পুনরাবৃত্ত আয়াত) সবগুলো পারা-পৃষ্ঠাসহ তালিকায় আসে — যেটিতে চাপ দেওয়া
+   হবে সেই পৃষ্ঠাটি খুলবে। হুবহু মিল না পেলে কাছাকাছি আয়াত দেখানো হয়,
+   নিজে থেকে ভুল পৃষ্ঠা খোলা হয় না। */
+function directNorm(raw){
+  return normalizeArabic(raw).replace(/[0-9٠-٩۝﴿﴾()]/g," ").replace(/\s+/g," ").trim();
+}
+/* সাধারণ বানানে লিখলেও যেন মিলে: মুসহাফে দাগার আলিফওয়ালা শব্দ (ٱلْعَٰلَمِينَ,
+   مَٰلِكِ) হরকত বাদ দিলে "العلمين/ملك" হয়, অথচ সবাই লেখে "العالمين/مالك" —
+   তাই দ্বিতীয় ধাপে আলিফ ও একক হামজা (ء) বাদ দিয়ে, তৃতীয় ধাপে ফাঁকও বাদ
+   দিয়ে (يٰأيها বনাম يا أيها) আবার মেলানো হয়। */
+function directLoose(raw){
+  return directNorm(raw).replace(/[اء]/g,"").replace(/وو/g,"و").replace(/يي/g,"ي").replace(/\s+/g," ").trim();
+}
+function findDirectExact(q,normFn){
+  var nq=normFn(q);
+  return mushIndex.filter(function(e){return normFn(e.ar)===nq});
+}
+function findDirectContains(q,normFn){
+  var nq=normFn(q);
+  return mushIndex.filter(function(e){
+    var n=normFn(e.ar);
+    return n.indexOf(nq)>-1||(n.length>=12&&nq.indexOf(n)>-1);
+  });
+}
+function directPageInfo(g){
+  if(!window.HAFIZI_PAGE_META||!window.HAFIZI_PAGE_STARTS)return null;
+  var page=pageOfGlobal(g);
+  var juz=window.HAFIZI_PAGE_META[page-1][0];
+  var pn=hfPageNumbers(page,juz);
+  return {page:page,para:juz,paraPage:pn.paraPage,paraCount:pn.paraCount,dispPage:pn.disp};
+}
+function directInfoText(e){
+  var s=SURAHS[e.s-1];
+  var t="সূরা "+s[2]+" · আয়াত "+bn(e.a);
+  var pi=directPageInfo(e.g);
+  if(pi){
+    t+=" · পারা "+bn(pi.para);
+    if(pi.dispPage>0)t+=" · পৃষ্ঠা "+bn(pi.dispPage)+" (পারার পৃষ্ঠা "+bn(pi.paraPage)+"/"+bn(pi.paraCount)+")";
+  }
+  return t;
+}
+function openDirectAyah(){
+  var raw=(document.getElementById("mushDirectQuery").value||"").trim();
+  var info=document.getElementById("mushDirectInfo"),box=document.getElementById("mushDirectResults");
+  box.innerHTML="";
+  if(!raw){info.textContent="আগে উপরের বক্সে পুরো আয়াতটি আরবিতে লিখুন।";return}
+  var q=directNorm(raw);
+  if(q.replace(/ /g,"").length<4){info.textContent="আয়াতটি আরেকটু পুরো করে লিখুন — অন্তত কয়েকটি শব্দ লিখলে ঠিক পৃষ্ঠাটি পাওয়া যাবে।";return}
+  info.textContent="আয়াতটি খুঁজছি…";
+  ensureMushIndex(function(ok){
+    if(!ok){info.textContent="কুরআনের লেখা লোড করা যায়নি — আবার চেষ্টা করুন।";return}
+    loadDataFile("assets/quran-hafizi.js","HAFIZI_LINES",function(){
+      doDirectAyahSearch(q,info,box);
+    });
+  });
+}
+function doDirectAyahSearch(q,info,box){
+  /* আগে হুবহু পুরো আয়াতের মিল (সব ধাপে), তারপর আংশিক মিল — নইলে পুরো
+     আয়াতুল কুরসি লিখলেও তার শুরুর অংশটুকুই যে আয়াত (আলে ইমরান ২) সেটি
+     আগে এসে ভুল পৃষ্ঠা খুলে যেত */
+  var spaceless=function(s){return directLoose(s).replace(/ /g,"")};
+  var hits=findDirectExact(q,directNorm);
+  if(!hits.length)hits=findDirectExact(q,directLoose);
+  if(!hits.length)hits=findDirectExact(q,spaceless);
+  if(!hits.length)hits=findDirectContains(q,directNorm);
+  if(!hits.length)hits=findDirectContains(q,directLoose);
+  if(!hits.length)hits=findDirectContains(q,spaceless);
+  if(hits.length===1){info.textContent="";openDirectAyahPage(hits[0]);return}
+  if(hits.length>1){
+    info.textContent="এই আয়াতটি কুরআনে "+bn(hits.length)+" জায়গায় আছে — কোনটির পৃষ্ঠা খুলবেন, বেছে নিন:";
+    renderDirectResults(hits.slice(0,60),box);
+    return;
+  }
+  /* হুবহু মিল না পেলে কাছাকাছি আয়াতগুলো দেখানো — ভুল পৃষ্ঠা নিজে থেকে খোলা হয় না */
+  var qw=directLoose(q).split(" "),scored=[];
+  mushIndex.forEach(function(e){
+    var ew=directLoose(e.ar).split(" ");
+    var set={};ew.forEach(function(w){set[w]=1});
+    var hit=0;qw.forEach(function(w){if(set[w])hit++});
+    var score=hit/Math.max(qw.length,ew.length);
+    if(score>=0.55)scored.push({e:e,score:score});
+  });
+  scored.sort(function(x,y){return y.score-x.score});
+  if(scored.length){
+    info.textContent="হুবহু এই আয়াতটি পাওয়া যায়নি — বানান মিলিয়ে দেখুন। কাছাকাছি আয়াতগুলো থেকে বেছে নিলে সেই পৃষ্ঠাটি টিক-মার্কসহ খুলবে:";
+    renderDirectResults(scored.slice(0,12).map(function(x){return x.e}),box);
+  }else{
+    info.textContent="এই আয়াতটি পাওয়া যায়নি — বানান ঠিক করে পুরো আয়াতটি আবার লিখুন। হরকত ছাড়া লিখলেও চলবে।";
+  }
+}
+function renderDirectResults(list,box){
+  box.innerHTML=list.map(function(e){
+    var s=SURAHS[e.s-1];
+    return '<button class="mush-result" onclick="openDirectAyahByGlobal('+e.g+')" aria-label="'+esc(directInfoText(e))+'">'
+      +'<span class="mr-head"><b>'+bn(e.s)+". "+esc(s[2])+'</b><span class="mr-ayah">আয়াত '+bn(e.a)+'</span></span>'
+      +'<span class="mr-ar arabic">'+esc(e.ar)+'</span>'
+      +'<span class="mr-meta">✓ '+esc(directInfoText(e))+'</span>'
+      +'</button>';
+  }).join("");
+}
+function openDirectAyahByGlobal(g){
+  for(var i=0;i<mushIndex.length;i++){
+    if(mushIndex[i].g===g){openDirectAyahPage(mushIndex[i]);return}
+  }
+}
+function openDirectAyahPage(e){
+  go("reader");
+  showReaderUI(true);
+  document.getElementById("mushafPageHost").innerHTML='<div class="loading">হাফেজি মুসহাফের পাতা তৈরি হচ্ছে…</div>';
+  bindMushafSwipe();
+  loadDataFile("assets/quran-hafizi.js","HAFIZI_LINES",function(){
+    if(!window.HAFIZI_LINES||!window.HAFIZI_PAGE_STARTS){
+      toast("পৃষ্ঠাটি খোলা যায়নি — আবার চেষ্টা করুন");
+      goBack("mushabbah");
+      return;
+    }
+    mushaf.target=e.g;
+    mushaf.tick=e.g;
+    renderMushafPage(pageOfGlobal(e.g),0);
+    toast("✓ "+directInfoText(e));
   });
 }
 
