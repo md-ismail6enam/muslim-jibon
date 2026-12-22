@@ -63,9 +63,9 @@ function toggleTheme(){
 /* =============== অ্যাপের সংস্করণ (আপডেট সিস্টেম) ===============
    এই দুটি মান sw.js-এর SHELL_CACHE-এর সাথে মিলিয়ে বদলাতে হয় — নতুন সংস্করণ
    প্রকাশ হলেই ব্রাউজার নতুন সার্ভিস ওয়ার্কার পেয়ে আপডেট চিনতে পারে। */
-window.APP_VERSION="1.3.48";
-window.APP_VERSION_BN="১.৩.৪৮";
-window.APP_SHELL_VER="quran-app-shell-20261222-update60";
+window.APP_VERSION="1.3.49";
+window.APP_VERSION_BN="১.৩.৪৯";
+window.APP_SHELL_VER="quran-app-shell-20261222-update61";
 window.__updReg=null;        /* সার্ভিস ওয়ার্কার রেজিস্ট্রেশন (আপডেট চেকের জন্য) */
 window.__updWaiting=null;    /* ডাউনলোড হয়ে অপেক্ষমাণ নতুন সংস্করণ থাকলে এখানে থাকে */
 window.__updHadController=false;
@@ -6653,6 +6653,39 @@ window.addEventListener("load",function(){setTimeout(refreshInstallUI,300)});
    আপডেটে শুধু অ্যাপের খোলস (পেজ ও ডেটা ফাইল) বদলায় — অডিও ডাউনলোডের ক্যাশ
    (quran-surah-audio-v1) ও সংরক্ষিত তথ্য অপরিবর্তিত থাকে। */
 var upd={auto:true,apkAuto:true,checking:false,available:false,applying:false,lastCheck:null,reloaded:false,liveVersion:null,liveShell:null,liveBase:null};
+/* =============== আপডেট লুপ-রোধ (অ্যাপ থেকে বেরিয়ে যাওয়া বন্ধ) ===============
+   আগে আপডেট প্রয়োগের কোনো সীমা ছিল না: লাইভ সংস্করণের তথ্য আর চলতি পেজের
+   তথ্য কোনো কারণে না মিললে (সার্ভারে ফাইল আংশিক হালনাগাদ, ক্যাশে পুরনো পেজ)
+   অ্যাপ খুললেই “আপডেট হচ্ছে” দেখিয়ে নিজে থেকে আবার লাইভ ঠিকানায় যেত /
+   রিলোড হতো, ফিরে এসে আবার একই ঘটনা — এভাবে বারবার চলতে চলতে অ্যাপ
+   বন্ধ হয়ে ফোনের হোম স্ক্রিনে বেরিয়ে যেত।
+   এখন একই আপডেটের জন্য অটো-প্রয়োগ সর্বোচ্চ ২ বার (৩০ মিনিটের মধ্যে) —
+   তারপর অ্যাপ আর নিজে থেকে কোথাও যাবে না, অ্যাপের ভিতরেই থেকে যাবে এবং
+   “এখনই আপডেট করুন” বোতামে চাপ দিলেই কেবল আবার চেষ্টা হবে। আপডেট সফল
+   হয়ে সর্বশেষ সংস্করণ মিলে গেলেই এই হিসাব মুছে যায়। */
+var UPD_GUARD_KEY="quranAppUpdGuardV1";
+function updTargetKey(){return (upd.liveVersion||window.APP_VERSION||"")+"|"+(upd.liveShell||window.APP_SHELL_VER||"")}
+function updGuardRead(){try{return JSON.parse(localStorage.getItem(UPD_GUARD_KEY)||"null")}catch(e){return null}}
+function updGuardRecord(){
+  try{
+    var t=updTargetKey(),g=updGuardRead(),now=Date.now();
+    var n=(g&&g.t===t&&(now-(g.ts||0))<30*60*1000)?(g.n||0)+1:1;
+    localStorage.setItem(UPD_GUARD_KEY,JSON.stringify({t:t,n:n,ts:now}));
+    return n;
+  }catch(e){return 1}
+}
+function updGuardBlocked(){
+  var g=updGuardRead();
+  if(!g||g.t!==updTargetKey())return false;
+  if((Date.now()-(g.ts||0))>=30*60*1000)return false;
+  return (g.n||0)>=2;
+}
+function updGuardClear(){try{localStorage.removeItem(UPD_GUARD_KEY)}catch(e){}}
+/* একই খোলা অবস্থায় (সেশনে) আপডেটের কারণে একবারের বেশি রিলোড নয় */
+function updSessionReloaded(){
+  try{var t=parseInt(sessionStorage.getItem("quranAppUpdReloadV1")||"0",10)||0;return (Date.now()-t)<90000}catch(e){return false}
+}
+function updMarkSessionReload(){try{sessionStorage.setItem("quranAppUpdReloadV1",String(Date.now()))}catch(e){}}
 function updEls(){
   return {bar:document.getElementById("updateBar"),barStatus:document.getElementById("updBarStatus"),
     barBtn:document.getElementById("updBarBtn"),barIcon:document.getElementById("updBarIcon"),
@@ -6667,6 +6700,8 @@ function updTimeStr(d){
   }catch(e){return ""}
 }
 function setUpdUI(state,msg){
+  /* সর্বশেষ সংস্করণ মিলে গেছে মানেই আপডেট সম্পন্ন — লুপ-রোধের হিসাব মুছে যায় */
+  if(state==="ok")updGuardClear();
   var e=updEls();if(!e.barStatus)return;
   /* সংস্করণ লেবেল দুটি সবসময় আসল APP_VERSION থেকে বসে — HTML-এ হাতে লেখা সংখ্যা
      পুরনো হয়ে থাকলেও (আগে বার ১.৩.৩ ও সেটিংস ১.২.৪ দেখাত) এখন আর ভুল দেখাবে না */
@@ -6867,10 +6902,26 @@ function applyLiveUpdate(){
   var url=upd.liveBase||liveBaseUrl();
   /* ঠিকানা যাচাইয়ে না মিললে ডেটা-সহ নেভিগেশন হয় না */
   if(!url){setUpdUI("error","আপডেটের ঠিকানা যাচাই করা যায়নি — আপডেট বন্ধ রাখা হলো");return}
+  /* ইন্টারনেট না থাকলে লাইভ ঠিকানায় যাওয়া হয় না — গেলে এরর পেজ এসে অ্যাপ
+     থেকে বেরিয়ে যেতে হতো; অ্যাপের ভিতরেই থেকে যাওয়া হয় */
+  if(navigator.onLine===false){
+    upd.applying=false;
+    setUpdUI("available","📴 এখন ইন্টারনেট নেই — ইন্টারনেট চালু করে “এখনই আপডেট করুন” চাপুন, অ্যাপ এখানেই চলবে");
+    toast("এখন অফলাইন — আপডেট পরে হবে, অ্যাপ চলতে থাকবে");
+    return;
+  }
   upd.applying=true;
+  updGuardRecord();
   setUpdUI("applying","⬆️ নতুন সংস্করণে আপডেট হচ্ছে — এক মুহূর্ত অপেক্ষা করুন…");
   var frag=buildStateBridge();
-  setTimeout(function(){location.href=url+(frag?("#upd="+frag):"")},500);
+  /* ইতিমধ্যে লাইভ ঠিকানাতেই থাকলে একই ঠিকানায় আবার গেলে ক্যাশের পুরনো
+     পেজই ফিরে এসে আপডেটের লুপ হতো — তাই ক্যাশ-পাশ-কাটানো চিহ্নসহ
+     নতুন করে লোড করা হয়, যাতে সত্যিই নতুন পেজটাই আসে */
+  var dest=url;
+  try{
+    if(new URL(url).origin===location.origin)dest=url+(url.indexOf("?")>=0?"&":"?")+"upd_t="+Date.now();
+  }catch(e){}
+  setTimeout(function(){location.href=dest+(frag?("#upd="+frag):"")},500);
 }
 /* APK-এর ভিতরে আপডেট চেক — লাইভ সংস্করণের নম্বর মিলিয়ে দেখা হয় */
 function checkApkUpdate(manual){
@@ -6912,7 +6963,17 @@ function markUpdateAvailable(msg){
   if(upd.available){setUpdUI("available",msg||"🎉 নতুন আপডেট পাওয়া গেছে! “এখনই আপডেট করুন” চাপলেই নতুন ফিচার যোগ হয়ে যাবে — আবার ডাউনলোড লাগবে না");return}
   upd.available=true;
   setUpdUI("available",msg||"🎉 নতুন আপডেট পাওয়া গেছে! “এখনই আপডেট করুন” চাপলেই নতুন ফিচার যোগ হয়ে যাবে — আবার ডাউনলোড লাগবে না");
-  if(upd.auto&&(!isApkShell()||upd.apkAuto)){toast("🎉 নতুন আপডেট এসেছে — অটো-আপডেট চালু থাকায় নিজে থেকেই আপডেট হচ্ছে…");setTimeout(function(){applyUpdate()},900)}
+  if(upd.auto&&(!isApkShell()||upd.apkAuto)){
+    if(updGuardBlocked()){
+      /* একই আপডেট অটো-ভাবে দুইবার চেষ্টা হয়েও মেলেনি — আর নিজে থেকে
+         কোথাও যাওয়া হবে না, অ্যাপের ভিতরেই থাকা হবে (বেরিয়ে যাওয়া বন্ধ) */
+      setUpdUI("available","🎉 নতুন আপডেট তৈরি আছে — আপডেট করতে “এখনই আপডেট করুন” বোতামে চাপ দিন");
+      toast("নতুন আপডেট তৈরি — বোতামে চাপ দিলেই আপডেট হবে");
+    }else{
+      toast("🎉 নতুন আপডেট এসেছে — অটো-আপডেট চালু থাকায় নিজে থেকেই আপডেট হচ্ছে…");
+      setTimeout(function(){applyUpdate()},900);
+    }
+  }
   else if(isApkShell()&&upd.auto&&!upd.apkAuto)toast("🎉 নতুন আপডেট পাওয়া গেছে — APK অটো-আপডেট বন্ধ থাকায় “এখনই আপডেট করুন” বোতামে চাপ দিন");
   else toast("🎉 নতুন আপডেট পাওয়া গেছে — উপরের “এখনই আপডেট করুন” বোতামে চাপ দিন");
 }
@@ -6923,12 +6984,21 @@ function applyUpdate(){
   /* APK পথে পাওয়া আপডেট — লাইভ সংস্করণে গিয়ে প্রয়োগ হয় */
   if(upd.liveVersion&&isApkShell()){applyLiveUpdate();return}
   var w=window.__updWaiting||(window.__updReg&&window.__updReg.waiting);
+  /* অপেক্ষমাণ ওয়ার্কার নেই আর ইন্টারনেটও নেই — ক্যাশ মুছে রিলোড করলে
+     অফলাইন অ্যাপটাই ভেঙে এরর পেজ আসত; অ্যাপের ভিতরেই থেকে যাওয়া হয় */
+  if(!w&&navigator.onLine===false){
+    upd.applying=false;
+    setUpdUI("available","📴 এখন ইন্টারনেট নেই — ইন্টারনেট চালু করে “এখনই আপডেট করুন” চাপুন, অ্যাপ এখানেই চলবে");
+    toast("এখন অফলাইন — আপডেট পরে হবে, অ্যাপ চলতে থাকবে");
+    return;
+  }
   upd.applying=true;upd.available=true;
+  updGuardRecord();
   setUpdUI("applying","⬆️ নতুন সংস্করণ প্রয়োগ হচ্ছে — অ্যাপটি একবার নতুন করে চালু হবে…");
   if(w){
     try{w.postMessage({type:"SKIP_WAITING"})}catch(e){}
     /* SKIP_WAITING না চললে (পুরনো ওয়ার্কার) নির্দিষ্ট সময় পর সরাসরি রিলোড */
-    setTimeout(function(){if(!upd.reloaded){upd.reloaded=true;location.reload()}},3500);
+    setTimeout(function(){if(!upd.reloaded){upd.reloaded=true;updMarkSessionReload();location.reload()}},3500);
   }else{
     /* অপেক্ষমাণ ওয়ার্কার নেই, কিন্তু সার্ভারে নতুন সংস্করণ আছে — পুরনো
        খোলসের ক্যাশ মুছে ক্যাশ-পাশ-কাটানো ঠিকানায় নতুন করে লোড করা হয়।
@@ -6936,7 +7006,7 @@ function applyUpdate(){
        থাকলে) এতে আপডেট সত্যিই পৌঁছায় — শুধু সাধারণ রিলোডে আগে এখানেই
        আপডেট আটকে যেত */
     setTimeout(function(){
-      if(upd.reloaded)return;upd.reloaded=true;
+      if(upd.reloaded)return;upd.reloaded=true;updMarkSessionReload();
       var go=function(){
         try{
           var q=location.search?(location.search+"&"):"?";
@@ -6956,17 +7026,29 @@ if("serviceWorker" in navigator){
   navigator.serviceWorker.addEventListener("controllerchange",function(){
     if(!window.__updHadController)return; /* প্রথম ইনস্টলে রিলোড নয় */
     if(upd.reloaded)return;
-    if(upd.applying||upd.auto){upd.reloaded=true;location.reload()}
+    /* একই সেশনে আপডেটের রিলোড একবারই — বারবার রিলোড হয়ে অ্যাপ থেকে
+       বেরিয়ে যাওয়া বন্ধ; লুপ-রোধ আটকে থাকলেও নিজে থেকে রিলোড নয় */
+    if(updSessionReloaded())return;
+    if(upd.applying||(upd.auto&&!updGuardBlocked())){upd.reloaded=true;updMarkSessionReload();location.reload()}
   });
 }
 function onUpdateBarBtn(){
   if(upd.available)applyUpdate();else checkForUpdate(true);
 }
 function checkForUpdate(manual){
+  /* আপডেট প্রয়োগ চলাকালে আবার চেক নয় — চেক থেকে আবার প্রয়োগের লুপ হতো */
+  if(upd.applying)return;
   /* APK-এর খোলসে চললে লাইভ-সংস্করণ যাচাইয়ের পথে চেক হয়, নইলে সার্ভিস
      ওয়ার্কারের পথে — দুই পথই একই বার ও কার্ডে ফল দেখায় */
   if(isApkShell()){checkApkUpdate(manual);return}
   checkSwUpdate(manual);
+}
+/* অ্যাপে ফিরে এলে / অনলাইনে ফিরলে অটো-চেক — ঘন ঘন নয়, আর আপডেট
+   ইতিমধ্যে তৈরি থাকলে বা প্রয়োগ চললে আবার চেক করে লুপ বানানো হয় না */
+function autoRecheckUpdate(){
+  if(!upd.auto||upd.checking||upd.applying||upd.available)return;
+  if(upd.lastCheck&&(Date.now()-upd.lastCheck.getTime())<60000)return;
+  checkForUpdate(false);
 }
 /* সার্ভিস ওয়ার্কার ছাড়া আপডেট যাচাই — যেসব পরিবেশে সার্ভিস ওয়ার্কার
    রেজিস্টার হয় না (যেমন অন্য অ্যাপের ভিতরের প্রিভিউ/ওয়েবভিউ, যেখানে
@@ -7058,11 +7140,11 @@ window.addEventListener("load",function(){
   importStateBridge();
   setUpdUI("idle",(isApkShell()?("APK অটো-আপডেট "+(upd.apkAuto?"চালু":"বন্ধ")+" আছে"):"অটো-আপডেট চালু আছে")+" · সংস্করণ "+(window.APP_VERSION_BN||""));
   setTimeout(function(){if(window.__updWaiting)markUpdateAvailable();else checkForUpdate(false)},2500);
-  setInterval(function(){if(upd.auto&&navigator.onLine!==false)checkForUpdate(false)},30*60*1000);
+  setInterval(function(){if(navigator.onLine!==false)autoRecheckUpdate()},30*60*1000);
 });
-window.addEventListener("online",function(){if(upd.auto)setTimeout(function(){checkForUpdate(false)},1200)});
+window.addEventListener("online",function(){setTimeout(autoRecheckUpdate,1200)});
 document.addEventListener("visibilitychange",function(){
-  if(!document.hidden&&upd.auto)setTimeout(function(){checkForUpdate(false)},800);
+  if(!document.hidden)setTimeout(autoRecheckUpdate,800);
 });
 
 /* =============== প্রশ্ন-উত্তর — অফলাইন জ্ঞানভান্ডার (ইসলামিক + সাধারণ, সব লেভেল) =============== */

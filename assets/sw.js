@@ -9,8 +9,8 @@
    আপডেটের নিয়ম: মূল ফাইলগুলোর একটিও ক্যাশ করা না গেলে নতুন সংস্করণটি চালুই
    হয় না — আগের ভালো সংস্করণটাই চলতে থাকে, তাই আপডেটের কারণে অফলাইন ভাঙে না।
    পুরনো ক্যাশও মোছা হয় কেবল তখনই, যখন নতুন ক্যাশে মূল পেজটি সত্যিই আছে। */
-var SHELL_CACHE = "quran-app-shell-20261222-update60";
-var APP_VERSION = "1.3.48";
+var SHELL_CACHE = "quran-app-shell-20261222-update61";
+var APP_VERSION = "1.3.49";
 
 /* অ্যাপের ভিতরের “আপডেট করুন” বোতাম থেকে বার্তা এলে অপেক্ষমাণ নতুন সংস্করণটি
    সাথে সাথে চালু হয় — এভাবেই ডাউনলোড করা অ্যাপের ভিতর থেকেই আপডেট প্রয়োগ হয় */
@@ -90,7 +90,13 @@ self.addEventListener("install", function (event) {
           }));
         })
         .then(function () { return cacheGoogleFonts(cache); });
-    }).then(function () { return self.skipWaiting(); })
+    })
+    /* এখানে নিজে থেকে skipWaiting করা হয় না — আগে নতুন ওয়ার্কার ইনস্টল
+       হলেই সাথে সাথে চালু হয়ে পেজ রিলোড করিয়ে দিত, আর আপডেটের অন্য
+       পথের সাথে মিলে বারবার রিলোড হতে হতে অ্যাপ থেকে বেরিয়ে যেত।
+       এখন নতুন সংস্করণ অপেক্ষায় থাকে; অ্যাপের আপডেট ব্যবস্থা (অটো বা
+       “এখনই আপডেট করুন” বোতাম) SKIP_WAITING বার্তা পাঠালেই কেবল চালু
+       হয় — প্রথম ইনস্টলে অপেক্ষা ছাড়াই চালু হয়, আগের মতোই। */
   );
 });
 
@@ -168,7 +174,18 @@ self.addEventListener("fetch", function (event) {
             cache.put("../index.html", resp.clone());
             return resp;
           }
-          if (resp && resp.ok) return resp;
+          if (resp && resp.ok && resp.redirected) {
+            /* রিডাইরেক্ট হওয়া উত্তর সরাসরি পেজ-খোলার অনুরোধে ফেরত দিলে
+               ব্রাউজার পেজটাই খুলতে পারে না (এরর এসে অ্যাপ থেকে বেরিয়ে
+               যেতে হয়) — তাই শেষ ঠিকানা থেকে আবার এনে সেটাই দেওয়া হয় */
+            return fetch(resp.url).then(function (r2) {
+              if (r2 && r2.ok && !r2.redirected) {
+                cache.put("../index.html", r2.clone());
+                return r2;
+              }
+              return cached.then(function (hit) { return hit || r2; });
+            }).catch(function () { return cached; });
+          }
           return cached.then(function (hit) { return hit || resp; });
         }).catch(function () { return cached; });
       })
