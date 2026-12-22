@@ -63,9 +63,9 @@ function toggleTheme(){
 /* =============== অ্যাপের সংস্করণ (আপডেট সিস্টেম) ===============
    এই দুটি মান sw.js-এর SHELL_CACHE-এর সাথে মিলিয়ে বদলাতে হয় — নতুন সংস্করণ
    প্রকাশ হলেই ব্রাউজার নতুন সার্ভিস ওয়ার্কার পেয়ে আপডেট চিনতে পারে। */
-window.APP_VERSION="1.3.47";
-window.APP_VERSION_BN="১.৩.৪৭";
-window.APP_SHELL_VER="quran-app-shell-20261222-update59";
+window.APP_VERSION="1.3.48";
+window.APP_VERSION_BN="১.৩.৪৮";
+window.APP_SHELL_VER="quran-app-shell-20261222-update60";
 window.__updReg=null;        /* সার্ভিস ওয়ার্কার রেজিস্ট্রেশন (আপডেট চেকের জন্য) */
 window.__updWaiting=null;    /* ডাউনলোড হয়ে অপেক্ষমাণ নতুন সংস্করণ থাকলে এখানে থাকে */
 window.__updHadController=false;
@@ -638,6 +638,78 @@ html[data-hatch-view="widget"][data-hatch-size="large"] .wg-foot b{display:inlin
 .wg-refresh.spinning svg{animation:wgSpin .75s linear infinite}
 @keyframes wgSpin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.wg-refresh.spinning svg{animation:none}}
+/* উইজেটের মাপ-সংশোধন: হোম স্ক্রিনে উইজেট ছবি হিসেবে থাকে (চাপ দিলে অ্যাপ খোলে),
+   তাই টাইলগুলো বাটন নয়, সাধারণ টাইল; সব লেখা কমপক্ষে ১১px; জায়গা কম হলে
+   কম গুরুত্বপূর্ণ সারি বাদ যায়, কোনো লাইন মাঝখানে কাটে না। */
+.wg-card .wg-sc[data-go="quran"]{background:linear-gradient(160deg,#2fbf71,#0e7a3d)}
+.wg-card .wg-sc[data-go="dua"]{background:linear-gradient(160deg,#f4529b,#be185d)}
+.wg-card .wg-sc[data-go="tasbih"]{background:linear-gradient(160deg,#ff9a1f,#e65100)}
+.wg-card .wg-sc[data-go="calendar"]{background:linear-gradient(160deg,#ef4444,#b91c1c)}
+.wg-card .wg-sc[data-go="audio"]{background:linear-gradient(160deg,#a855f7,#6d28d9)}
+.wg-card .wg-sc[data-go="mushabbah"]{background:linear-gradient(160deg,#38a8e8,#1565c0)}
+.wg-card .wg-sc[data-go="qibla"]{background:linear-gradient(160deg,#8b5cf6,#5b21b6)}
+.wg-card .wg-sc[data-go="zakat"]{background:linear-gradient(160deg,#ca8a04,#854d0e)}
+.wg-card .wg-sc[data-go="ramadan"]{background:linear-gradient(160deg,#2b4acb,#172554)}
+.wg-card .wg-sc[data-go="prayer"]{background:linear-gradient(160deg,#0d9488,#115e59)}
+.wg-card .wg-sc[data-go="bookmarks"]{background:linear-gradient(160deg,#be123c,#881337)}
+.wg-card .wg-sc[data-go="names"]{background:linear-gradient(160deg,#06a8c4,#155e75)}
+.wg-card .wg-sc[data-go="settings"]{background:linear-gradient(160deg,#64748b,#334155)}
+html[data-hatch-view="widget"] .wg-chev{font-size:11px}
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-card{padding:6px 12px}
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-daynum,html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-refresh,html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-layer2,html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-more,html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-more2,html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-foot{display:none}
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-hijri{font-size:12px;line-height:1.3}
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-eng,html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-bangla{font-size:11px;line-height:1.3}
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-dlab{font-size:11px;line-height:1.35;padding:0 4px}
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-clock{font-size:17px}
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-place{font-size:11px}
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-prayers{margin-top:4px}
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-p{padding:2px 1px;line-height:1.25}
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-p svg{width:12px;height:12px}
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-p .wg-pname{font-size:11.5px}
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-p .wg-prange{font-size:11px}
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-shortcuts{margin-top:4px;padding-top:4px}
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-sc{font-size:11px;padding:3px 1px}
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-sc svg{width:16px;height:16px}
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-sun{margin-top:4px;font-size:11px}
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-sun span{padding:2px 9px}
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-sun svg{width:13px;height:13px}
+html[data-hatch-view="widget"][data-hatch-size="small"] .wg-card,html[data-hatch-view="widget"][data-hatch-size="watch"] .wg-card{padding:9px 6px}
+html[data-hatch-view="widget"][data-hatch-size="small"] .wg-refresh,html[data-hatch-view="widget"][data-hatch-size="watch"] .wg-refresh,html[data-hatch-view="widget"][data-hatch-size="watch_round"] .wg-refresh{display:none}
+html[data-hatch-view="widget"][data-hatch-size="small"] .wg-eng,html[data-hatch-view="widget"][data-hatch-size="small"] .wg-bangla,html[data-hatch-view="widget"][data-hatch-size="watch"] .wg-eng,html[data-hatch-view="widget"][data-hatch-size="watch"] .wg-bangla{font-size:11px}
+html[data-hatch-view="widget"][data-hatch-size="small"] .wg-clock,html[data-hatch-view="widget"][data-hatch-size="watch"] .wg-clock{font-size:21px}
+html[data-hatch-view="widget"][data-hatch-size="small"] .wg-prayers,html[data-hatch-view="widget"][data-hatch-size="watch"] .wg-prayers{gap:1px;margin-top:6px}
+html[data-hatch-view="widget"][data-hatch-size="small"] .wg-p .wg-pname,html[data-hatch-view="widget"][data-hatch-size="watch"] .wg-p .wg-pname{font-size:11px;letter-spacing:-.4px}
+html[data-hatch-view="widget"][data-hatch-size="small"] .wg-p .wg-prange,html[data-hatch-view="widget"][data-hatch-size="watch"] .wg-p .wg-prange{font-size:11px;letter-spacing:-.6px}
+html[data-hatch-view="widget"][data-hatch-size="watch_round"] .wg-hijri{font-size:11px}
+html[data-hatch-view="widget"][data-hatch-size="watch_round"] .wg-eng,html[data-hatch-view="widget"][data-hatch-size="watch_round"] .wg-bangla{font-size:11px}
+html[data-hatch-view="widget"][data-hatch-size="watch_round"] .wg-p .wg-pname{font-size:11px}
+html[data-hatch-view="widget"][data-hatch-size="watch_round"] .wg-p .wg-prange{display:none}
+html[data-hatch-view="widget"][data-hatch-size="watch_round"] .wg-next{font-size:11px}
+html[data-hatch-view="widget"][data-hatch-size="large"] #widget-prayer .wg-card{max-height:100%;padding:10px 14px 9px}
+html[data-hatch-view="widget"][data-hatch-size="large"] .wg-daynum{line-height:1.2;padding-top:1px}
+html[data-hatch-view="widget"][data-hatch-size="large"] .wg-dlab{font-size:11px;line-height:1.4}
+html[data-hatch-view="widget"][data-hatch-size="large"] .wg-p .wg-prange{font-size:11px}
+html[data-hatch-view="widget"][data-hatch-size="large"] .wg-sc svg{width:18px;height:18px}
+/* কোনো সারি অর্ধেক কাটা থাকবে না — জায়গা অনুযায়ী কম গুরুত্বপূর্ণ অংশ বাদ */
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-sun{display:none}
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-hijri,html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-eng,html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-bangla{line-height:1.18}
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-p svg{display:none}
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-p{padding:3px 1px;line-height:1.2}
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-sc svg{width:14px;height:14px}
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-sc img{width:14px;height:14px}
+html[data-hatch-view="widget"][data-hatch-size="small"] .wg-card,html[data-hatch-view="widget"][data-hatch-size="watch"] .wg-card{padding:7px 6px}
+html[data-hatch-view="widget"][data-hatch-size="small"] .wg-hijri,html[data-hatch-view="widget"][data-hatch-size="small"] .wg-eng,html[data-hatch-view="widget"][data-hatch-size="small"] .wg-bangla,html[data-hatch-view="widget"][data-hatch-size="watch"] .wg-hijri,html[data-hatch-view="widget"][data-hatch-size="watch"] .wg-eng,html[data-hatch-view="widget"][data-hatch-size="watch"] .wg-bangla{line-height:1.18}
+html[data-hatch-view="widget"][data-hatch-size="small"] .wg-clock,html[data-hatch-view="widget"][data-hatch-size="watch"] .wg-clock{font-size:19px;line-height:1.15}
+html[data-hatch-view="widget"][data-hatch-size="small"] .wg-p,html[data-hatch-view="widget"][data-hatch-size="watch"] .wg-p{padding:2px 0;line-height:1.2}
+html[data-hatch-view="widget"][data-hatch-size="small"] .wg-next,html[data-hatch-view="widget"][data-hatch-size="watch"] .wg-next{margin-top:3px;line-height:1.25}
+html[data-hatch-view="widget"][data-hatch-size="large"] .wg-daynum{display:none}
+html[data-hatch-view="widget"][data-hatch-size="large"] .wg-chev{display:none}
+html[data-hatch-view="widget"][data-hatch-size="large"] .wg-sc svg{width:16px;height:16px}
+html[data-hatch-view="widget"][data-hatch-size="large"] .wg-sc img{width:16px;height:16px}
+html[data-hatch-view="widget"][data-hatch-size="large"] .wg-hijri,html[data-hatch-view="widget"][data-hatch-size="large"] .wg-eng,html[data-hatch-view="widget"][data-hatch-size="large"] .wg-bangla{line-height:1.18}
+/* ছোট আকারে তিন তারিখ+ঘড়ি+পাঁচ ওয়াক্ত একসাথে ধরে না — হিজরি তারিখ, ঘড়ি,
+   পাঁচ ওয়াক্ত ও পরের ওয়াক্ত থাকে; ইংরেজি/বাংলা তারিখ মাঝারি-বড়তে থাকে */
+html[data-hatch-view="widget"][data-hatch-size="small"] .wg-eng,html[data-hatch-view="widget"][data-hatch-size="small"] .wg-bangla,html[data-hatch-view="widget"][data-hatch-size="watch"] .wg-eng,html[data-hatch-view="widget"][data-hatch-size="watch"] .wg-bangla,html[data-hatch-view="widget"][data-hatch-size="watch_round"] .wg-eng,html[data-hatch-view="widget"][data-hatch-size="watch_round"] .wg-bangla{display:none}
 /* সেহরি-ইফতার আর সূর্যোদয়-সূর্যাস্ত — দুটো জোড়াই কার্ডের মধ্যখানে, একটার সাথে
    আরেকটা লাগানো (সেহরি শেষ হলেই ইফতার শুরু, সূর্যোদয় শেষ হলেই সূর্যাস্ত শুরু),
    দুই সাইডে ছড়ানো নয়; প্রতিটি জোড়া একটাই দাগের (বর্ডার) ফ্রেমের ভিতরে থাকে।
@@ -1483,6 +1555,25 @@ img{-webkit-user-drag:none}
     </div>
   </div>
 </section>
+<script>
+/* হোম স্ক্রিনের উইজেট ছবি হিসেবে থাকে — যেকোনো জায়গায় চাপ দিলেই অ্যাপ খোলে,
+   তাই উইজেট ভিউতে টাইল/রিফ্রেশ বাটন নয়, একই দেখতে সাধারণ টাইল থাকে।
+   অ্যাপের ভিতরের প্রিভিউতে বাটন আগের মতোই কাজ করে। */
+(function(){
+  if(document.documentElement.dataset.hatchView!=="widget")return;
+  var root=document.getElementById("widget-prayer");if(!root)return;
+  var btns=root.querySelectorAll("button.wg-sc,button.wg-refresh");
+  for(var i=0;i<btns.length;i++){
+    var b=btns[i],d=document.createElement("div");
+    d.className=b.className;
+    d.innerHTML=b.innerHTML;
+    var oc=b.getAttribute("onclick")||"";
+    var m=/go\('([a-z]+)'\)/.exec(oc);
+    if(m)d.setAttribute("data-go",m[1]);
+    b.parentNode.replaceChild(d,b);
+  }
+})();
+</script>
 
 <!-- ================= HOME ================= -->
 <section class="view active" id="view-home">
@@ -1608,7 +1699,7 @@ img{-webkit-user-drag:none}
       <button class="btn mush-search-btn" onclick="runMushSearch()">🔍 খুঁজুন</button>
     </div>
     <button type="button" class="mush-mic-big" id="mushMicBigBtn" onclick="toggleMushVoice()" aria-label="মাইক্রোফোনে আয়াত বলুন — একবার চাপ দিলেই চালু হবে" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/></svg><span id="mushMicBigLabel">🎙️ মাইক্রোফোনে আয়াত বলুন — একবার চাপ দিলেই চালু হবে, চেপে ধরে রাখতে হবে না</span></button>
-    <p class="mush-voice-status" id="mushVoiceStatus" role="status" aria-live="polite">🎙️ লিখেও খুঁজতে পারবেন, আবার মাইক্রোফোন বাটনে একবার চাপ দিয়ে আয়াত বললেও হবে — চেপে ধরে রাখতে হবে না। বলা শেষ হলে নিজে নিজেই হয়ে যাবে; চাইলে আবার মাইক্রোফোনে বা “খুঁজুন”-এ চাপ দিলেও হবে। বলা আয়াত কুরআনের হুবহু লেখায় জের-জবর-নুক্তাসহ বসবে। পৃষ্ঠা/ফলাফল দেখে ফিরলে পুরানো ভয়েসের লেখা নিজে নিজে মুছে যাবে — নতুন ভয়েসের আগে কাটতে হবে না। (ভয়েসের জন্য ইন্টারনেট লাগবে)</p>
+    <p class="mush-voice-status" id="mushVoiceStatus" role="status" aria-live="polite">🎙️ লিখেও খুঁজতে পারবেন, আবার মাইক্রোফোন বাটনে একবার চাপ দিয়ে আয়াত বললেও হবে — চেপে ধরে রাখতে হবে না। বলা শেষ হলে নিজে নিজেই হয়ে যাবে; চাইলে আবার মাইক্রোফোনে বা “খুঁজুন”-এ চাপ দিলেও হবে। বলা আয়াত কুরআনের হুবহু লেখায় জের-জবর-নুক্তাসহ বসবে। পৃষ্ঠা/ফলাফল দেখে ফিরলে পুরানো ভয়েসের লেখা নিজে নিজে মুছে যাবে — নতুন ভয়েসের আগে কাটতে হবে না। (ভয়েস অফলাইনেও চলবে, ফোনে আরবি অফলাইন প্যাক থাকলে — প্যাক না থাকলে প্রথমবার অনলাইনে মাইকে চাপ দিলে সমর্থিত ফোনে প্যাকটি নেমে যাবে)</p>
     <button type="button" class="mush-mic-big" id="mushChromeBtn" style="display:none" onclick="openMicInChrome()">🌐 Chrome-এ খুলে মাইক্রোফোন ব্যবহার করুন</button>
     <p style="margin:2px 2px 6px;font-weight:700;font-size:14.5px;color:var(--muted)">জনপ্রিয় শব্দ — এক চাপেই ফলাফল:</p>
     <div class="chips" id="mushChips"></div>
@@ -1637,7 +1728,7 @@ img{-webkit-user-drag:none}
           <button type="button" class="mush-mic-btn" id="mushDirectMicBtn" onclick="toggleMushVoice('direct')" aria-label="মাইক্রোফোনে আয়াত বলুন" aria-pressed="false" title="মাইক্রোফোনে আয়াত বলুন"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/></svg></button>
         </div>
         <button type="button" class="mush-mic-big" id="mushDirectMicBigBtn" onclick="toggleMushVoice('direct')" aria-label="মাইক্রোফোনে আয়াত বলুন — একবার চাপ দিলেই চালু হবে" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/></svg><span id="mushDirectMicBigLabel">🎙️ মাইক্রোফোনে আয়াত বলুন — একবার চাপ দিলেই চালু হবে, চেপে ধরে রাখতে হবে না</span></button>
-        <p class="mush-voice-status" id="mushDirectVoiceStatus" role="status" aria-live="polite">🎙️ লিখেও খুঁজতে পারবেন, আবার মাইক্রোফোন বাটনে একবার চাপ দিয়ে আয়াত বললেও হবে — চেপে ধরে রাখতে হবে না। বলা শেষ হলে নিজে নিজেই আয়াতের পৃষ্ঠা খুলে যাবে; চাইলে আবার মাইক্রোফোনে বা “আয়াতের পৃষ্ঠাটি খুলুন”-এ চাপ দিলেও হবে। বলা আয়াত কুরআনের হুবহু লেখায় জের-জবর-নুক্তাসহ বসবে। পৃষ্ঠা/ফলাফল দেখে ফিরলে পুরানো ভয়েসের লেখা নিজে নিজে মুছে যাবে — নতুন ভয়েসের আগে কাটতে হবে না। (ভয়েসের জন্য ইন্টারনেট লাগবে)</p>
+        <p class="mush-voice-status" id="mushDirectVoiceStatus" role="status" aria-live="polite">🎙️ লিখেও খুঁজতে পারবেন, আবার মাইক্রোফোন বাটনে একবার চাপ দিয়ে আয়াত বললেও হবে — চেপে ধরে রাখতে হবে না। বলা শেষ হলে নিজে নিজেই আয়াতের পৃষ্ঠা খুলে যাবে; চাইলে আবার মাইক্রোফোনে বা “আয়াতের পৃষ্ঠাটি খুলুন”-এ চাপ দিলেও হবে। বলা আয়াত কুরআনের হুবহু লেখায় জের-জবর-নুক্তাসহ বসবে। পৃষ্ঠা/ফলাফল দেখে ফিরলে পুরানো ভয়েসের লেখা নিজে নিজে মুছে যাবে — নতুন ভয়েসের আগে কাটতে হবে না। (ভয়েস অফলাইনেও চলবে, ফোনে আরবি অফলাইন প্যাক থাকলে — প্যাক না থাকলে প্রথমবার অনলাইনে মাইকে চাপ দিলে সমর্থিত ফোনে প্যাকটি নেমে যাবে)</p>
         <button type="button" class="mush-mic-big" id="mushDirectChromeBtn" style="display:none" onclick="openMicInChrome()">🌐 Chrome-এ খুলে মাইক্রোফোন ব্যবহার করুন</button>
         <button class="btn mush-direct-open" onclick="openDirectAyah()">✅ আয়াতের পৃষ্ঠাটি খুলুন</button>
         <p class="mush-direct-info" id="mushDirectInfo" role="status" aria-live="polite"></p>
@@ -4115,8 +4206,8 @@ var directVoiceSeg=null,directLastQuery="",directLastVoiceSeg=null,directSegCach
    যাতে পুরানো/ভুল ভয়েসের লেখা রয়ে না যায় আর হাতে কেটে নতুন ভয়েস দিতে
    না হয়। লিখে করা সার্চে এটি বসে না — লেখা সার্চ আগের মতোই থাকে। */
 var voicePendingClear={mush:false,direct:false};
-var MUSH_MIC_HINT="🎙️ লিখেও খুঁজতে পারবেন, আবার মাইক্রোফোন বাটনে একবার চাপ দিয়ে আয়াত বললেও হবে — চেপে ধরে রাখতে হবে না। বলা শেষ হলে নিজে নিজেই হয়ে যাবে; চাইলে আবার মাইক্রোফোনে বা “খুঁজুন”-এ চাপ দিলেও হবে। বলা আয়াত কুরআনের হুবহু লেখায় জের-জবর-নুক্তাসহ বসবে। পৃষ্ঠা/ফলাফল দেখে ফিরলে পুরানো ভয়েসের লেখা নিজে নিজে মুছে যাবে — নতুন ভয়েসের আগে কাটতে হবে না। (ভয়েসের জন্য ইন্টারনেট লাগবে)";
-var DIRECT_MIC_HINT="🎙️ লিখেও খুঁজতে পারবেন, আবার মাইক্রোফোন বাটনে একবার চাপ দিয়ে আয়াত বললেও হবে — চেপে ধরে রাখতে হবে না। বলা শেষ হলে নিজে নিজেই আয়াতের পৃষ্ঠা খুলে যাবে; চাইলে আবার মাইক্রোফোনে বা “আয়াতের পৃষ্ঠাটি খুলুন”-এ চাপ দিলেও হবে। বলা আয়াত কুরআনের হুবহু লেখায় জের-জবর-নুক্তাসহ বসবে। পৃষ্ঠা/ফলাফল দেখে ফিরলে পুরানো ভয়েসের লেখা নিজে নিজে মুছে যাবে — নতুন ভয়েসের আগে কাটতে হবে না। (ভয়েসের জন্য ইন্টারনেট লাগবে)";
+var MUSH_MIC_HINT="🎙️ লিখেও খুঁজতে পারবেন, আবার মাইক্রোফোন বাটনে একবার চাপ দিয়ে আয়াত বললেও হবে — চেপে ধরে রাখতে হবে না। বলা শেষ হলে নিজে নিজেই হয়ে যাবে; চাইলে আবার মাইক্রোফোনে বা “খুঁজুন”-এ চাপ দিলেও হবে। বলা আয়াত কুরআনের হুবহু লেখায় জের-জবর-নুক্তাসহ বসবে। পৃষ্ঠা/ফলাফল দেখে ফিরলে পুরানো ভয়েসের লেখা নিজে নিজে মুছে যাবে — নতুন ভয়েসের আগে কাটতে হবে না। (ভয়েস অফলাইনেও চলবে, ফোনে আরবি অফলাইন প্যাক থাকলে — প্যাক না থাকলে প্রথমবার অনলাইনে মাইকে চাপ দিলে সমর্থিত ফোনে প্যাকটি নেমে যাবে)";
+var DIRECT_MIC_HINT="🎙️ লিখেও খুঁজতে পারবেন, আবার মাইক্রোফোন বাটনে একবার চাপ দিয়ে আয়াত বললেও হবে — চেপে ধরে রাখতে হবে না। বলা শেষ হলে নিজে নিজেই আয়াতের পৃষ্ঠা খুলে যাবে; চাইলে আবার মাইক্রোফোনে বা “আয়াতের পৃষ্ঠাটি খুলুন”-এ চাপ দিলেও হবে। বলা আয়াত কুরআনের হুবহু লেখায় জের-জবর-নুক্তাসহ বসবে। পৃষ্ঠা/ফলাফল দেখে ফিরলে পুরানো ভয়েসের লেখা নিজে নিজে মুছে যাবে — নতুন ভয়েসের আগে কাটতে হবে না। (ভয়েস অফলাইনেও চলবে, ফোনে আরবি অফলাইন প্যাক থাকলে — প্যাক না থাকলে প্রথমবার অনলাইনে মাইকে চাপ দিলে সমর্থিত ফোনে প্যাকটি নেমে যাবে)";
 function mushVoiceStatus(msg){
   var el=document.getElementById(mushVoiceTarget==="direct"?"mushDirectVoiceStatus":"mushVoiceStatus");
   if(el)el.textContent=msg;
@@ -4400,10 +4491,58 @@ var mushVoiceRestarts=0;     /* সেশনের ভিতরে কতবা�
 var mushVoiceNetRetries=0;   /* network ত্রুটিতে কতবার আবার চেষ্টা হলো */
 var mushVoicePendingError="";/* onerror-এ পাওয়া ত্রুটি — onend-এ সিদ্ধান্ত হয় */
 var mushVoiceRestartTimer=null;
+/* =============== অফলাইন ভয়েস — ফোনের ভিতরেই শোনা ===============
+   নতুন সব ফিচার (মুশাব্বাহ, পারা+পৃষ্ঠা, ডিরেক্ট আয়াত টিক-মার্কসহ, অটো-মোছা)
+   ফোনে ক্যাশ করা কুরআনের ডেটাতেই চলে — অফলাইনে আগের মতোই চলবে।
+   ভয়েস শোনাটাও এখন অফলাইন করা হলো: ব্রাউজার/ফোনে আরবি ভয়েস প্যাক
+   থাকলে শোনা ফোনের ভিতরেই হয় (processLocally), ইন্টারনেট লাগে না।
+   প্যাক না থাকলে প্রথমবার ইন্টারনেট থাকতে মাইকে চাপ দিলেই প্যাকটি
+   ফোনে নেমে যায় — এরপর থেকে ভয়েস সার্চ সম্পূর্ণ অফলাইনে চলবে।
+   APK-র নেটিভ ব্রিজকেও অফলাইন পছন্দ জানানো হয়, যাতে ফোনে নামানো
+   আরবি প্যাক থাকলে অ্যাপের ভিতরেও ইন্টারনেট ছাড়া ভয়েস চলে। */
+var mushVoiceLocal=false;       /* এই সেশনে ফোনের ভিতরেই (অফলাইন) শোনা হচ্ছে কিনা */
+var mushVoiceLocalReady=null;   /* null=জানা নেই, true=আরবি প্যাক ফোনে আছে, false=নেই/চলবে না */
+var mushVoiceLocalInstalling=false;
+var mushVoicePreparing=false;   /* অফলাইন প্যাক আছে কিনা যাচাই চলছে — দ্বিতীয় চাপ উপেক্ষা */
+var mushVoicePrepareToken=0;    /* অপশন বদলালে চলমান যাচাই বাতিল করতে */
+function mushVoiceOfflineMsg(){
+  if(navigator.onLine===false){
+    return "🎙️ এখন ইন্টারনেট নেই, আর ফোনে আরবি অফলাইন ভয়েস প্যাকও নামানো নেই — তাই ভয়েস শোনা যাচ্ছে না। একবার ইন্টারনেট চালু করে মাইক্রোফোনে চাপ দিন, আরবি ভয়েস প্যাক ফোনে নেমে যাবে; এরপর ইন্টারনেট ছাড়াই ভয়েস সার্চ চলবে। অ্যাপের ভিতরে হলে ফোনের Settings → Google → Voice → Offline speech recognition থেকে Arabic (العربية) প্যাকটিও নামিয়ে রাখতে পারেন। লিখে খোঁজা এখনই অফলাইনে চলবে।";
+  }
+  return "🎙️ ভয়েস শোনা যাচ্ছে না — ইন্টারনেট সংযোগটা দেখে আবার মাইক্রোফোনে চাপ দিয়ে চেষ্টা করুন। লিখে খোঁজা অফলাইনেই চলবে।";
+}
+function mushVoiceLocalOpts(){return {langs:["ar-SA"],processLocally:true}}
+/* প্যাক নামানো থাকলে সাথে সাথে জানা যায়; না থাকলে অনলাইনে থাকা অবস্থায়
+   পেছনে নামিয়ে রাখা হয়, যাতে পরের বার থেকে অফলাইনেই ভয়েস চলে */
+function mushVoiceInstallLocalPack(){
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR||typeof SR.install!=="function"||mushVoiceLocalInstalling)return;
+  if(navigator.onLine===false)return;
+  mushVoiceLocalInstalling=true;
+  try{
+    SR.install(mushVoiceLocalOpts()).then(function(ok){
+      mushVoiceLocalInstalling=false;
+      if(ok)mushVoiceLocalReady=true;
+    }).catch(function(){mushVoiceLocalInstalling=false});
+  }catch(e){mushVoiceLocalInstalling=false}
+}
+/* পেজ খুললেই নীরবে যাচাই — প্যাক থাকলে প্রথম চাপেই অফলাইন ভয়েস চালু হবে */
+(function(){
+  try{
+    var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+    if(SR&&typeof SR.available==="function"){
+      SR.available(mushVoiceLocalOpts()).then(function(st){
+        if(st==="available")mushVoiceLocalReady=true;
+        else if(st==="unavailable")mushVoiceLocalReady=false;
+      }).catch(function(){});
+    }
+  }catch(e){}
+})();
 function mushListeningStatus(){
+  var head=mushVoiceLocal?"🎙️ অফলাইন ভয়েসে শুনছি (ইন্টারনেট লাগছে না)… ":"🎙️ শুনছি… ";
   mushVoiceStatus(mushVoiceTarget==="direct"
-    ?"🎙️ শুনছি… আয়াতটি বলুন। চেপে ধরে রাখতে হবে না — বলা শেষ হলে নিজে নিজেই বসে আয়াতের পৃষ্ঠা খুলে যাবে; চাইলে আবার মাইক্রোফোনে বা “আয়াতের পৃষ্ঠাটি খুলুন”-এ চাপ দিন।"
-    :"🎙️ শুনছি… আয়াতটি বলুন। চেপে ধরে রাখতে হবে না — বলা শেষ হলে নিজে নিজেই বসে সার্চ হবে; চাইলে আবার মাইক্রোফোনে বা “খুঁজুন”-এ চাপ দিন।");
+    ?head+"আয়াতটি বলুন। চেপে ধরে রাখতে হবে না — বলা শেষ হলে নিজে নিজেই বসে আয়াতের পৃষ্ঠা খুলে যাবে; চাইলে আবার মাইক্রোফোনে বা “আয়াতের পৃষ্ঠাটি খুলুন”-এ চাপ দিন।"
+    :head+"আয়াতটি বলুন। চেপে ধরে রাখতে হবে না — বলা শেষ হলে নিজে নিজেই বসে সার্চ হবে; চাইলে আবার মাইক্রোফোনে বা “খুঁজুন”-এ চাপ দিন।");
 }
 function mushVoiceCleanupUI(){
   mushListening=false;setMushMicUI(false);
@@ -4431,6 +4570,7 @@ function finishMushVoice(){
 /* অপশন বদলালে শোনা পুরোপুরি বন্ধ — অন্য প্যানেলে গিয়ে হঠাৎ সার্চ হবে না */
 function cancelMushVoice(){
   mushVoiceOpen=false;mushVoiceSession++;
+  mushVoicePreparing=false;mushVoicePrepareToken++;
   clearTimeout(mushSilenceTimer);mushSilenceTimer=null;
   clearTimeout(mushVoiceRestartTimer);mushVoiceRestartTimer=null;
   mushVoiceApplied=true;mushVoiceDone=true;
@@ -4471,7 +4611,7 @@ window.QuranAppVoiceError=function(code){
   if(code==="not-allowed"||code==="permission"){
     mushVoiceStatus("🎙️ মাইক্রোফোনের অনুমতি দেওয়া হয়নি — অনুমতি চাইলে “Allow” চাপ দিন, তারপর আবার মাইক্রোফোনে একবার চাপ দিয়ে আয়াত বলুন।");
   }else if(code==="network"){
-    mushVoiceStatus("🎙️ ভয়েস শোনার জন্য ইন্টারনেট লাগে — ইন্টারনেট চালু করে আবার চেষ্টা করুন। লিখে খোঁজা অফলাইনেই চলবে।");
+    mushVoiceStatus(mushVoiceOfflineMsg());
   }else{
     mushVoiceStatus("🎙️ ভয়েস শোনা যায়নি — আরেকবার মাইক্রোফোনে চাপ দিয়ে চেষ্টা করুন, অথবা লিখে খুঁজুন।");
   }
@@ -4500,6 +4640,8 @@ function startMushRec(session){
   mushVoicePendingError="";
   var rec=new SR();mushRec=rec;
   rec.lang="ar-SA"; /* আরবি — উর্দু নয় */
+  /* আরবি প্যাক ফোনে থাকলে শোনা ফোনের ভিতরেই হবে — অফলাইনেও চলবে */
+  try{rec.processLocally=!!mushVoiceLocal}catch(e){}
   rec.interimResults=true;
   rec.continuous=true; /* একবার চাপেই চলতে থাকবে — চেপে ধরে রাখতে হবে না */
   rec.maxAlternatives=5;
@@ -4534,6 +4676,20 @@ function startMushRec(session){
     if(session!==mushVoiceSession)return;
     if(!mushVoiceOpen||mushVoiceApplied||mushVoiceDone)return;
     var err=mushVoicePendingError;mushVoicePendingError="";
+    /* অফলাইন (ফোনের ভিতরে) শোনা চালু করা গেল না — প্যাক নেই/চলছে না।
+       অনলাইনে থাকলে সাথে সাথে সাধারণভাবে শোনা চালু হয় আর প্যাকটি
+       পেছনে নেমে যায়; অফলাইনে থাকলে প্যাক নামানোর পথ দেখানো হয়। */
+    if(mushVoiceLocal&&(err==="service-not-allowed"||err==="language-not-supported")&&!mushHeardCandidates().length){
+      mushVoiceLocal=false;mushVoiceLocalReady=false;
+      if(navigator.onLine!==false&&Date.now()<mushVoiceDeadline){
+        mushVoiceInstallLocalPack();
+        mushVoiceRestartTimer=setTimeout(function(){startMushRec(session)},350);
+        return;
+      }
+      mushVoiceOpen=false;mushVoiceErrored=true;mushVoiceCleanupUI();
+      mushVoiceStatus(mushVoiceOfflineMsg());
+      return;
+    }
     if(err==="not-allowed"||err==="service-not-allowed"){
       mushVoiceOpen=false;mushVoiceErrored=true;mushVoiceCleanupUI();
       mushVoiceStatus("🎙️ মাইক্রোফোনের অনুমতি দেওয়া হয়নি — অনুমতি চাইলে “Allow” চাপ দিন। আগে “Block” করে থাকলে Chrome-এর সাইট সেটিংস থেকে মাইক্রোফোন Allow করে আবার মাইকে চাপ দিন।");
@@ -4544,7 +4700,7 @@ function startMushRec(session){
       if(mushVoiceNetRetries>3){
         mushVoiceOpen=false;mushVoiceErrored=true;mushVoiceCleanupUI();
         if(mushHeardCandidates().length){finishMushVoice();return}
-        mushVoiceStatus("🎙️ ভয়েস শোনার জন্য ইন্টারনেট লাগে — ইন্টারনেট চালু করে আবার চেষ্টা করুন। লিখে খোঁজা অফলাইনেই চলবে।");
+        mushVoiceStatus(mushVoiceOfflineMsg());
         return;
       }
     }
@@ -4593,13 +4749,61 @@ function toggleMushVoice(target){
     clearVoiceSearch(mushVoiceTarget);
     mushVoiceSession++;mushVoiceOpen=true;
     mushVoiceDeadline=Date.now()+45000;
+    mushVoiceLocal=false;
     mushListening=true;setMushMicUI(true);mushListeningStatus();
-    try{window.QuranAppNative.startVoice(mushVoiceTarget)}
-    catch(e){mushVoiceOpen=false;mushVoiceCleanupUI();showMicChromeFallback()}
+    /* নেটিভ দিককে অফলাইন পছন্দ জানানো হয় — ফোনে আরবি অফলাইন প্যাক
+       থাকলে ইন্টারনেট ছাড়াই শুনবে। পুরনো APK বাড়তি মানটি না বুঝলে
+       আগের মতোই এক মান দিয়ে ডাকা হয়। */
+    try{
+      if(typeof window.QuranAppNative.setVoiceOffline==="function"){
+        try{window.QuranAppNative.setVoiceOffline(true)}catch(e2){}
+      }
+      window.QuranAppNative.startVoice(mushVoiceTarget,"offline");
+    }catch(e){
+      try{window.QuranAppNative.startVoice(mushVoiceTarget)}
+      catch(e3){mushVoiceOpen=false;mushVoiceCleanupUI();showMicChromeFallback()}
+    }
     return;
   }
   var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(!SR){showMicChromeFallback();return}
+  if(mushVoicePreparing)return;
+  /* আরবি প্যাক ফোনে থাকলেই অফলাইন ভয়েস; না থাকলে যাচাই করে দেখা হয় —
+     অনলাইনে থাকলে প্যাকটি পেছনে নেমে যায় (পরের বার থেকে অফলাইন),
+     আর এখনকার শোনা সাধারণভাবে চলে। অফলাইনে প্যাক না থাকলে শোনা
+     শুরু না করে প্যাক নামানোর পথ দেখানো হয়। */
+  if(mushVoiceLocalReady===true){beginMushVoiceSession(true);return}
+  if(typeof SR.available==="function"){
+    mushVoicePreparing=true;
+    mushVoiceStatus("🎙️ অফলাইন ভয়েস প্রস্তুত হচ্ছে…");
+    var settled=false,token=++mushVoicePrepareToken;
+    var decide=function(st){
+      if(settled||token!==mushVoicePrepareToken)return;settled=true;mushVoicePreparing=false;
+      if(st==="available"){mushVoiceLocalReady=true;beginMushVoiceSession(true);return}
+      if(st==="downloadable"||st==="downloading"){
+        if(navigator.onLine===false){mushVoiceStatus(mushVoiceOfflineMsg());return}
+        mushVoiceInstallLocalPack();
+        beginMushVoiceSession(false);
+        return;
+      }
+      if(st==="unavailable")mushVoiceLocalReady=false;
+      if(navigator.onLine===false&&st!=="timeout"){
+        /* ফোনের ভিতরে শোনার ব্যবস্থাই নেই আর ইন্টারনেটও নেই */
+        mushVoiceStatus(mushVoiceOfflineMsg());return;
+      }
+      beginMushVoiceSession(false);
+    };
+    try{
+      SR.available(mushVoiceLocalOpts()).then(decide).catch(function(){decide("error")});
+    }catch(e){decide("error")}
+    /* যাচাই আটকে গেলে মাইক মৃত মনে হবে না — দেড় সেকেন্ডে সিদ্ধান্ত */
+    setTimeout(function(){decide("timeout")},1500);
+    return;
+  }
+  beginMushVoiceSession(false);
+}
+function beginMushVoiceSession(local){
+  mushVoiceLocal=!!local;
   /* নতুন ভয়েস শুরুর আগেই পুরানো লেখা/ফলাফল অটোমেটিক কেটে ফাঁকা বক্স —
      পুরানো ভুল ভয়েসের লেখা রয়ে যাবে না, হাতে কাটতেও হবে না */
   clearVoiceSearch(mushVoiceTarget);
@@ -4737,7 +4941,7 @@ function syncDirectLock(){
 function setMushMode(mode){
   /* শুনতে থাকা অবস্থায় অপশন বদলালে শোনা বন্ধ হয়ে যাবে — অন্য প্যানেলে গিয়ে
      হঠাৎ সার্চ/পৃষ্ঠা খুলে যাবে না */
-  if(mushListening||mushVoiceOpen)cancelMushVoice();
+  if(mushListening||mushVoiceOpen||mushVoicePreparing)cancelMushVoice();
   /* অন্য অপশনে গেলে আগের অপশনের ভয়েস-সার্চ মুছে যায় — ফিরে এলে ফাঁকা বক্স */
   if(mode!=="ayah")clearVoiceSearchIfPending("mush");
   if(mode!=="directAyah")clearVoiceSearchIfPending("direct");

@@ -1,14 +1,16 @@
 /* কোরআন অ্যাপ — অফলাইন সার্ভিস ওয়ার্কার
    প্রথমবার অনলাইনে খুললেই পুরো অ্যাপটি (পেজ, কুরআনের ডেটা ফাইল, ফন্ট, ছবি)
    ফোনে ক্যাশ হয়ে যায় — এরপর ইন্টারনেট ছাড়াই সব পেজ চলবে: হোম, কুরআন পড়া,
-   হাফেজি মুসহাফ, মুশাব্বাহ, ক্যালেন্ডার, যাকাত ও ফিতরা, কিবলা, তাসবিহ, দোয়া।
+   হাফেজি মুসহাফ, মুশাব্বাহ (পারা+পৃষ্ঠা ও ডিরেক্ট আয়াত টিক-মার্কসহ), ক্যালেন্ডার,
+   যাকাত ও ফিতরা, কিবলা, তাসবিহ, দোয়া। ভয়েস সার্চও অফলাইনে চলবে — আরবি
+   ভয়েস প্যাক একবার ফোনে নামলেই শোনা ফোনের ভিতরেই হয় (পেজের কোডে ব্যবস্থা)।
    অডিও ও নামাজের লাইভ API এই ক্যাশে আসে না — সেগুলোর নিজস্ব অফলাইন ব্যবস্থা আছে।
 
    আপডেটের নিয়ম: মূল ফাইলগুলোর একটিও ক্যাশ করা না গেলে নতুন সংস্করণটি চালুই
    হয় না — আগের ভালো সংস্করণটাই চলতে থাকে, তাই আপডেটের কারণে অফলাইন ভাঙে না।
    পুরনো ক্যাশও মোছা হয় কেবল তখনই, যখন নতুন ক্যাশে মূল পেজটি সত্যিই আছে। */
-var SHELL_CACHE = "quran-app-shell-20261222-update59";
-var APP_VERSION = "1.3.47";
+var SHELL_CACHE = "quran-app-shell-20261222-update60";
+var APP_VERSION = "1.3.48";
 
 /* অ্যাপের ভিতরের “আপডেট করুন” বোতাম থেকে বার্তা এলে অপেক্ষমাণ নতুন সংস্করণটি
    সাথে সাথে চালু হয় — এভাবেই ডাউনলোড করা অ্যাপের ভিতর থেকেই আপডেট প্রয়োগ হয় */
@@ -31,8 +33,32 @@ var EXTRA_FILES = [
   "./quran-cover.jpg",
   "./icon.png",
   "./icon-192.png",
-  "./icon-maskable.png"
+  "./icon-maskable.png",
+  "./icon.webp"
 ];
+
+/* গুগল ফন্ট — ইনস্টলের সময়ই CSS ও তার ভিতরের সব ফন্ট ফাইল ক্যাশে রাখা হয়,
+   যাতে প্রথমবার অনলাইনে খোলার পর থেকেই অফলাইনে আরবি/বাংলা ফন্ট ঠিক থাকে
+   (আগে ফন্ট ক্যাশ হতো কেবল দ্বিতীয়বার খোলার পর থেকে)। ফন্ট না এলে অ্যাপের
+   নিজের ফন্টেই সব চলবে — তাই ব্যর্থ হলে ইনস্টল আটকায় না। */
+var GOOGLE_FONTS_CSS = "https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Amiri+Quran&family=Scheherazade+New:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap";
+function cacheGoogleFonts(cache) {
+  return fetch(GOOGLE_FONTS_CSS).then(function (resp) {
+    if (!resp || !resp.ok) throw new Error("fonts css failed");
+    var copy = resp.clone();
+    return cache.put(GOOGLE_FONTS_CSS, resp).then(function () { return copy.text(); });
+  }).then(function (css) {
+    var urls = [], m, re = /url\((https:[^)]+)\)/g;
+    while ((m = re.exec(css)) !== null) {
+      if (urls.indexOf(m[1]) === -1) urls.push(m[1]);
+    }
+    return Promise.all(urls.map(function (u) {
+      return fetch(u).then(function (r) {
+        if (r && (r.status === 200 || r.type === "opaque")) return cache.put(u, r);
+      }).catch(function () {});
+    }));
+  }).catch(function () {});
+}
 
 /* একটি ফাইল এনে ক্যাশে রাখা। রিডাইরেক্ট হওয়া উত্তর ক্যাশে রাখলে অফলাইনে পেজ
    খুলতে গিয়ে ব্রাউজার আটকে যায় — তাই রিডাইরেক্ট হলে শেষ ঠিকানা থেকে আবার আনা হয়। */
@@ -62,7 +88,8 @@ self.addEventListener("install", function (event) {
           return Promise.all(EXTRA_FILES.map(function (url) {
             return fetchAndPut(cache, url).catch(function () {});
           }));
-        });
+        })
+        .then(function () { return cacheGoogleFonts(cache); });
     }).then(function () { return self.skipWaiting(); })
   );
 });
