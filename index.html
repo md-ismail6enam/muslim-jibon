@@ -63,9 +63,9 @@ function toggleTheme(){
 /* =============== অ্যাপের সংস্করণ (আপডেট সিস্টেম) ===============
    এই দুটি মান sw.js-এর SHELL_CACHE-এর সাথে মিলিয়ে বদলাতে হয় — নতুন সংস্করণ
    প্রকাশ হলেই ব্রাউজার নতুন সার্ভিস ওয়ার্কার পেয়ে আপডেট চিনতে পারে। */
-window.APP_VERSION="1.3.44";
-window.APP_VERSION_BN="১.৩.৪৪";
-window.APP_SHELL_VER="quran-app-shell-20261222-update56";
+window.APP_VERSION="1.3.45";
+window.APP_VERSION_BN="১.৩.৪৫";
+window.APP_SHELL_VER="quran-app-shell-20261222-update57";
 window.__updReg=null;        /* সার্ভিস ওয়ার্কার রেজিস্ট্রেশন (আপডেট চেকের জন্য) */
 window.__updWaiting=null;    /* ডাউনলোড হয়ে অপেক্ষমাণ নতুন সংস্করণ থাকলে এখানে থাকে */
 window.__updHadController=false;
@@ -1572,7 +1572,7 @@ img{-webkit-user-drag:none}
       <button class="btn mush-search-btn" onclick="runMushSearch()">🔍 খুঁজুন</button>
     </div>
     <button type="button" class="mush-mic-big" id="mushMicBigBtn" onclick="toggleMushVoice()" aria-label="মাইক্রোফোনে আয়াত বলুন — একবার চাপ দিলেই চালু হবে" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/></svg><span id="mushMicBigLabel">🎙️ মাইক্রোফোনে আয়াত বলুন — একবার চাপ দিলেই চালু হবে, চেপে ধরে রাখতে হবে না</span></button>
-    <p class="mush-voice-status" id="mushVoiceStatus" role="status" aria-live="polite">🎙️ লিখেও খুঁজতে পারবেন, আবার মাইক্রোফোন বাটনে একবার চাপ দিয়ে আয়াত বললেও হবে — চেপে ধরে রাখতে হবে না। বলা শেষ হলে নিজে নিজেই হয়ে যাবে; চাইলে আবার মাইক্রোফোনে বা “খুঁজুন”-এ চাপ দিলেও হবে। বলা আয়াত কুরআনের হুবহু লেখায় জের-জবর-নুক্তাসহ বসবে। (ভয়েসের জন্য ইন্টারনেট লাগবে)</p>
+    <p class="mush-voice-status" id="mushVoiceStatus" role="status" aria-live="polite">🎙️ লিখেও খুঁজতে পারবেন, আবার মাইক্রোফোন বাটনে একবার চাপ দিয়ে আয়াত বললেও হবে — চেপে ধরে রাখতে হবে না। বলা শেষ হলে নিজে নিজেই হয়ে যাবে; চাইলে আবার মাইক্রোফোনে বা “খুঁজুন”-এ চাপ দিলেও হবে। বলা আয়াত কুরআনের হুবহু লেখায় জের-জবর-নুক্তাসহ বসবে। পৃষ্ঠা/ফলাফল দেখে ফিরলে পুরানো ভয়েসের লেখা নিজে নিজে মুছে যাবে — নতুন ভয়েসের আগে কাটতে হবে না। (ভয়েসের জন্য ইন্টারনেট লাগবে)</p>
     <button type="button" class="mush-mic-big" id="mushChromeBtn" style="display:none" onclick="openMicInChrome()">🌐 Chrome-এ খুলে মাইক্রোফোন ব্যবহার করুন</button>
     <p style="margin:2px 2px 6px;font-weight:700;font-size:14.5px;color:var(--muted)">জনপ্রিয় শব্দ — এক চাপেই ফলাফল:</p>
     <div class="chips" id="mushChips"></div>
@@ -1601,7 +1601,7 @@ img{-webkit-user-drag:none}
           <button type="button" class="mush-mic-btn" id="mushDirectMicBtn" onclick="toggleMushVoice('direct')" aria-label="মাইক্রোফোনে আয়াত বলুন" aria-pressed="false" title="মাইক্রোফোনে আয়াত বলুন"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/></svg></button>
         </div>
         <button type="button" class="mush-mic-big" id="mushDirectMicBigBtn" onclick="toggleMushVoice('direct')" aria-label="মাইক্রোফোনে আয়াত বলুন — একবার চাপ দিলেই চালু হবে" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/></svg><span id="mushDirectMicBigLabel">🎙️ মাইক্রোফোনে আয়াত বলুন — একবার চাপ দিলেই চালু হবে, চেপে ধরে রাখতে হবে না</span></button>
-        <p class="mush-voice-status" id="mushDirectVoiceStatus" role="status" aria-live="polite">🎙️ লিখেও খুঁজতে পারবেন, আবার মাইক্রোফোন বাটনে একবার চাপ দিয়ে আয়াত বললেও হবে — চেপে ধরে রাখতে হবে না। বলা শেষ হলে নিজে নিজেই আয়াতের পৃষ্ঠা খুলে যাবে; চাইলে আবার মাইক্রোফোনে বা “আয়াতের পৃষ্ঠাটি খুলুন”-এ চাপ দিলেও হবে। বলা আয়াত কুরআনের হুবহু লেখায় জের-জবর-নুক্তাসহ বসবে। (ভয়েসের জন্য ইন্টারনেট লাগবে)</p>
+        <p class="mush-voice-status" id="mushDirectVoiceStatus" role="status" aria-live="polite">🎙️ লিখেও খুঁজতে পারবেন, আবার মাইক্রোফোন বাটনে একবার চাপ দিয়ে আয়াত বললেও হবে — চেপে ধরে রাখতে হবে না। বলা শেষ হলে নিজে নিজেই আয়াতের পৃষ্ঠা খুলে যাবে; চাইলে আবার মাইক্রোফোনে বা “আয়াতের পৃষ্ঠাটি খুলুন”-এ চাপ দিলেও হবে। বলা আয়াত কুরআনের হুবহু লেখায় জের-জবর-নুক্তাসহ বসবে। পৃষ্ঠা/ফলাফল দেখে ফিরলে পুরানো ভয়েসের লেখা নিজে নিজে মুছে যাবে — নতুন ভয়েসের আগে কাটতে হবে না। (ভয়েসের জন্য ইন্টারনেট লাগবে)</p>
         <button type="button" class="mush-mic-big" id="mushDirectChromeBtn" style="display:none" onclick="openMicInChrome()">🌐 Chrome-এ খুলে মাইক্রোফোন ব্যবহার করুন</button>
         <button class="btn mush-direct-open" onclick="openDirectAyah()">✅ আয়াতের পৃষ্ঠাটি খুলুন</button>
         <p class="mush-direct-info" id="mushDirectInfo" role="status" aria-live="polite"></p>
@@ -4009,6 +4009,10 @@ var MUSH_POPULAR=["الحمد لله","الحمد","الرحمن","الرحيم"
 var MUSH_BATCH=100;
 var mushIndex=null,mushResults=[],mushShown=0,mushQueryNorm="",mushTimer=null,mushLoading=false;
 function initMushabbah(){
+  /* ভয়েসে সার্চ করে পৃষ্ঠা/ফলাফল চেক করে ফিরে এলে আগের ভয়েসের লেখা
+     নিজে নিজেই মুছে যায় — নতুন করে ভয়েস দিতে হাতে কাটতে হয় না */
+  clearVoiceSearchIfPending("mush");
+  clearVoiceSearchIfPending("direct");
   var chips=document.getElementById("mushChips");
   if(chips&&!chips.children.length){
     chips.innerHTML=MUSH_POPULAR.map(function(w){return '<button class="chip arabic" onclick="mushChip(this)">'+esc(w)+"</button>"}).join("");
@@ -4065,11 +4069,42 @@ var mushVoiceTarget="mush";
 /* ডিরেক্ট আয়াতে ভয়েসে বলা অংশটা মনে রাখা — বক্সে পুরো আয়াত বসলেও টিক-মার্ক
    বসবে ঠিক যেই অংশটা তেলাওয়াত করা হয়েছে সেখানেই, আয়াতের শুরুতে নয় */
 var directVoiceSeg=null,directLastQuery="",directLastVoiceSeg=null,directSegCache={};
-var MUSH_MIC_HINT="🎙️ লিখেও খুঁজতে পারবেন, আবার মাইক্রোফোন বাটনে একবার চাপ দিয়ে আয়াত বললেও হবে — চেপে ধরে রাখতে হবে না। বলা শেষ হলে নিজে নিজেই হয়ে যাবে; চাইলে আবার মাইক্রোফোনে বা “খুঁজুন”-এ চাপ দিলেও হবে। বলা আয়াত কুরআনের হুবহু লেখায় জের-জবর-নুক্তাসহ বসবে। (ভয়েসের জন্য ইন্টারনেট লাগবে)";
-var DIRECT_MIC_HINT="🎙️ লিখেও খুঁজতে পারবেন, আবার মাইক্রোফোন বাটনে একবার চাপ দিয়ে আয়াত বললেও হবে — চেপে ধরে রাখতে হবে না। বলা শেষ হলে নিজে নিজেই আয়াতের পৃষ্ঠা খুলে যাবে; চাইলে আবার মাইক্রোফোনে বা “আয়াতের পৃষ্ঠাটি খুলুন”-এ চাপ দিলেও হবে। বলা আয়াত কুরআনের হুবহু লেখায় জের-জবর-নুক্তাসহ বসবে। (ভয়েসের জন্য ইন্টারনেট লাগবে)";
+/* ভয়েসে দেওয়া সার্চ চেক করে ফিরলে নিজে নিজে মুছে যাবে — কোন বক্সে ভয়েসের
+   লেখা আছে তা এখানে মনে রাখা হয়। ভয়েস সফল হলেই true হয়; মুশাব্বাহ পেজে
+   ফিরে এলেই (initMushabbah) বা অন্য অপশনে গেলেই সেই বক্স ফাঁকা হয়ে যায়,
+   যাতে পুরানো/ভুল ভয়েসের লেখা রয়ে না যায় আর হাতে কেটে নতুন ভয়েস দিতে
+   না হয়। লিখে করা সার্চে এটি বসে না — লেখা সার্চ আগের মতোই থাকে। */
+var voicePendingClear={mush:false,direct:false};
+var MUSH_MIC_HINT="🎙️ লিখেও খুঁজতে পারবেন, আবার মাইক্রোফোন বাটনে একবার চাপ দিয়ে আয়াত বললেও হবে — চেপে ধরে রাখতে হবে না। বলা শেষ হলে নিজে নিজেই হয়ে যাবে; চাইলে আবার মাইক্রোফোনে বা “খুঁজুন”-এ চাপ দিলেও হবে। বলা আয়াত কুরআনের হুবহু লেখায় জের-জবর-নুক্তাসহ বসবে। পৃষ্ঠা/ফলাফল দেখে ফিরলে পুরানো ভয়েসের লেখা নিজে নিজে মুছে যাবে — নতুন ভয়েসের আগে কাটতে হবে না। (ভয়েসের জন্য ইন্টারনেট লাগবে)";
+var DIRECT_MIC_HINT="🎙️ লিখেও খুঁজতে পারবেন, আবার মাইক্রোফোন বাটনে একবার চাপ দিয়ে আয়াত বললেও হবে — চেপে ধরে রাখতে হবে না। বলা শেষ হলে নিজে নিজেই আয়াতের পৃষ্ঠা খুলে যাবে; চাইলে আবার মাইক্রোফোনে বা “আয়াতের পৃষ্ঠাটি খুলুন”-এ চাপ দিলেও হবে। বলা আয়াত কুরআনের হুবহু লেখায় জের-জবর-নুক্তাসহ বসবে। পৃষ্ঠা/ফলাফল দেখে ফিরলে পুরানো ভয়েসের লেখা নিজে নিজে মুছে যাবে — নতুন ভয়েসের আগে কাটতে হবে না। (ভয়েসের জন্য ইন্টারনেট লাগবে)";
 function mushVoiceStatus(msg){
   var el=document.getElementById(mushVoiceTarget==="direct"?"mushDirectVoiceStatus":"mushVoiceStatus");
   if(el)el.textContent=msg;
+}
+/* একটি বক্সের পুরানো সার্চ পুরোপুরি মুছে ফাঁকা করা — লেখা, ফলাফল/তালিকা ও
+   অবস্থা-লাইন সবই, যাতে নতুন ভয়েস একদম পরিষ্কার বক্সে শুরু হয় */
+function clearVoiceSearch(target){
+  if(typeof voicePendingClear!=="undefined"&&voicePendingClear)voicePendingClear[target]=false;
+  if(target==="direct"){
+    var dinp=document.getElementById("mushDirectQuery");if(dinp)dinp.value="";
+    directVoiceSeg=null;directLastQuery="";directLastVoiceSeg=null;directSegCache={};
+    var info=document.getElementById("mushDirectInfo");if(info)info.textContent="";
+    var dbox=document.getElementById("mushDirectResults");if(dbox)dbox.innerHTML="";
+    var dst=document.getElementById("mushDirectVoiceStatus");if(dst)dst.textContent=DIRECT_MIC_HINT;
+  }else{
+    clearTimeout(mushTimer);
+    var inp=document.getElementById("mushQuery");if(inp)inp.value="";
+    mushResults=[];mushShown=0;mushQueryNorm="";
+    var cnt=document.getElementById("mushCount");if(cnt)cnt.textContent="";
+    var box=document.getElementById("mushResults");
+    if(box)box.innerHTML='<div class="surah-list-empty">উপরে আরবি শব্দ বা বাক্যাংশ লিখুন — যেমন <span class="arabic" style="font-size:19px">الحمد لله</span><br><span style="font-size:14px">পুরো কুরআনের ৬,২৩৬ আয়াতের ভেতর থেকে সেই শব্দ আছে এমন সব আয়াত এখানে এক লিস্টে আসবে। যেকোনো ফলাফলে চাপ দিলে সেই সূরার সেই আয়াতে নিয়ে যাওয়া হবে।</span></div>';
+    var more=document.getElementById("mushMore");if(more)more.style.display="none";
+    var st=document.getElementById("mushVoiceStatus");if(st)st.textContent=MUSH_MIC_HINT;
+  }
+}
+/* ভয়েসের লেখা থাকলেই কেবল মোছা হয় — লিখে করা সার্চ ছোঁয়া হয় না */
+function clearVoiceSearchIfPending(target){
+  if(typeof voicePendingClear!=="undefined"&&voicePendingClear&&voicePendingClear[target])clearVoiceSearch(target);
 }
 function setMushMicUI(on){
   /* শুধু যে বক্সের মাইক্রোফোন চলছে সেটির বাটনই লাল/শুনছি হবে, অন্যটি আগের মতো */
@@ -4271,6 +4306,8 @@ function applyMushVoice(transcripts){
       var best=mushVoiceExactText(cleaned);
       if(best){
         inp.value=best.text;
+        /* এই লেখাটা ভয়েসের — পৃষ্ঠা/ফলাফল চেক করে ফিরলেই নিজে নিজে মুছে যাবে */
+        voicePendingClear[target]=true;
         if(target==="direct")directVoiceSeg=best.segPhrase?{boxText:best.text,phrase:best.segPhrase,g:best.segG}:null;
         mushVoiceStatus(best.exact
           ?"✓ আয়াতটি কুরআনের হুবহু লেখায় জের-জবর-নুক্তাসহ বসানো হয়েছে।"
@@ -4512,6 +4549,8 @@ function toggleMushVoice(target){
   clearTimeout(mushVoiceRestartTimer);mushVoiceRestartTimer=null;
   /* APK-তে নেটিভ ভয়েস ব্রিজ থাকলে সেটাই — অ্যাপের ভিতরেই মাইক চলবে */
   if(window.QuranAppNative&&typeof window.QuranAppNative.startVoice==="function"){
+    /* নতুন ভয়েস শুরুর আগেই পুরানো লেখা/ফলাফল অটোমেটিক কেটে ফাঁকা বক্স */
+    clearVoiceSearch(mushVoiceTarget);
     mushVoiceSession++;mushVoiceOpen=true;
     mushVoiceDeadline=Date.now()+45000;
     mushListening=true;setMushMicUI(true);mushListeningStatus();
@@ -4521,6 +4560,9 @@ function toggleMushVoice(target){
   }
   var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(!SR){showMicChromeFallback();return}
+  /* নতুন ভয়েস শুরুর আগেই পুরানো লেখা/ফলাফল অটোমেটিক কেটে ফাঁকা বক্স —
+     পুরানো ভুল ভয়েসের লেখা রয়ে যাবে না, হাতে কাটতেও হবে না */
+  clearVoiceSearch(mushVoiceTarget);
   mushVoiceSession++;
   mushVoiceOpen=true;
   mushVoiceRestarts=0;mushVoiceNetRetries=0;mushVoicePendingError="";
@@ -4644,6 +4686,9 @@ function setMushMode(mode){
   /* শুনতে থাকা অবস্থায় অপশন বদলালে শোনা বন্ধ হয়ে যাবে — অন্য প্যানেলে গিয়ে
      হঠাৎ সার্চ/পৃষ্ঠা খুলে যাবে না */
   if(mushListening||mushVoiceOpen)cancelMushVoice();
+  /* অন্য অপশনে গেলে আগের অপশনের ভয়েস-সার্চ মুছে যায় — ফিরে এলে ফাঁকা বক্স */
+  if(mode!=="ayah")clearVoiceSearchIfPending("mush");
+  if(mode!=="directAyah")clearVoiceSearchIfPending("direct");
   document.getElementById("mushAyahPanel").style.display=mode==="ayah"?"block":"none";
   document.getElementById("mushParaPanel").style.display=mode==="paraPage"?"block":"none";
   document.getElementById("mushDirectPanel").style.display=mode==="directAyah"?"block":"none";
