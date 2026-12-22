@@ -45,7 +45,7 @@ function useLocalFonts(){
   var lk=document.getElementById("gfontsLink");if(lk)lk.disabled=true;
 }
 </script>
-<link id="gfontsLink" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Amiri+Quran&family=Scheherazade+New:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet" onerror="useLocalFonts()">
+<link id="gfontsLink" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Amiri+Quran&family=Scheherazade+New:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" onerror="useLocalFonts()">
 <script>
 /* কর্নারের চাঁদ বোতাম: সংরক্ষিত থিম থাকলে শুরুতেই বসে যায় (সিস্টেমের ডার্ক/লাইটের বদলে) */
 (function(){try{var t=localStorage.getItem("quranAppThemeV1");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}})();
@@ -63,9 +63,9 @@ function toggleTheme(){
 /* =============== অ্যাপের সংস্করণ (আপডেট সিস্টেম) ===============
    এই দুটি মান sw.js-এর SHELL_CACHE-এর সাথে মিলিয়ে বদলাতে হয় — নতুন সংস্করণ
    প্রকাশ হলেই ব্রাউজার নতুন সার্ভিস ওয়ার্কার পেয়ে আপডেট চিনতে পারে। */
-window.APP_VERSION="1.3.49";
-window.APP_VERSION_BN="১.৩.৪৯";
-window.APP_SHELL_VER="quran-app-shell-20261222-update61";
+window.APP_VERSION="1.3.50";
+window.APP_VERSION_BN="১.৩.৫০";
+window.APP_SHELL_VER="quran-app-shell-20261222-update62";
 window.__updReg=null;        /* সার্ভিস ওয়ার্কার রেজিস্ট্রেশন (আপডেট চেকের জন্য) */
 window.__updWaiting=null;    /* ডাউনলোড হয়ে অপেক্ষমাণ নতুন সংস্করণ থাকলে এখানে থাকে */
 window.__updHadController=false;
@@ -102,7 +102,17 @@ window.__updImport=null;     /* আপডেটের সময় সাথে 
    উপরে ফন্ট-লিংকের আগেই সংজ্ঞায়িত আছে (লিংকের onerror যেকোনো মুহূর্তে ফায়ার হতে পারে) */
 /* অফলাইন: পুরো অ্যাপটি ফোনে ক্যাশ করে রাখা — একবার অনলাইনে খুললেই পরে ইন্টারনেট ছাড়াই
    সব পেজ চলবে (ক্যালেন্ডার, যাকাত ও ফিতরা, কিবলা, হাফেজি মুসহাফসহ)। SW না চললে অ্যাপ আগের মতোই চলবে। */
-if("serviceWorker" in navigator&&(location.protocol==="https:"||location.protocol==="http:")){
+/* চ্যাটের ভিতরের ট্রাই প্রিভিউ / উইজেটে অ্যাপ চলছে কিনা — সেখানে সার্ভিস ওয়ার্কার
+   বসালে তা পেছনে পুরো অ্যাপের ~৬.৫ MB অফলাইন ক্যাশ টানতে থাকে, ধীর নেটে পেজ
+   খোলাই আটকে গিয়ে শেলে "Something went wrong" দেখায়। প্রিভিউতে তাই SW ও
+   অটো-আপডেটের নিজে-নিজে নেভিগেশন বন্ধ; ইনস্টল করা অ্যাপ, APK ও সরাসরি
+   লিংকে সব আগের মতোই চলবে। */
+window.__embeddedPreview=false;
+try{
+  var __h=location.hash||"";
+  if(window.top!==window.self||__h.indexOf("hatch_view=")>=0||__h.indexOf("hatch_target=")>=0)window.__embeddedPreview=true;
+}catch(e){window.__embeddedPreview=true}
+if(!window.__embeddedPreview&&"serviceWorker" in navigator&&(location.protocol==="https:"||location.protocol==="http:")){
   try{
     /* পেজ পুরো লোড হওয়ার অপেক্ষা না করে সাথে সাথে রেজিস্টার করা হয় — তাহলে প্রথমবার
        অল্প সময়ের জন্য খুললেও সার্ভিস ওয়ার্কার পুরো অ্যাপটি ক্যাশ করা শুরু করে দেয়,
@@ -6963,7 +6973,7 @@ function markUpdateAvailable(msg){
   if(upd.available){setUpdUI("available",msg||"🎉 নতুন আপডেট পাওয়া গেছে! “এখনই আপডেট করুন” চাপলেই নতুন ফিচার যোগ হয়ে যাবে — আবার ডাউনলোড লাগবে না");return}
   upd.available=true;
   setUpdUI("available",msg||"🎉 নতুন আপডেট পাওয়া গেছে! “এখনই আপডেট করুন” চাপলেই নতুন ফিচার যোগ হয়ে যাবে — আবার ডাউনলোড লাগবে না");
-  if(upd.auto&&(!isApkShell()||upd.apkAuto)){
+  if(upd.auto&&!window.__embeddedPreview&&(!isApkShell()||upd.apkAuto)){
     if(updGuardBlocked()){
       /* একই আপডেট অটো-ভাবে দুইবার চেষ্টা হয়েও মেলেনি — আর নিজে থেকে
          কোথাও যাওয়া হবে না, অ্যাপের ভিতরেই থাকা হবে (বেরিয়ে যাওয়া বন্ধ) */
@@ -6981,6 +6991,7 @@ function markUpdateAvailable(msg){
 window.__onSwUpdateReady=function(){markUpdateAvailable()};
 function applyUpdate(){
   if(upd.applying)return;
+  if(window.__embeddedPreview){upd.applying=true;setUpdUI("applying","⬆️ নতুন সংস্করণ লোড হচ্ছে — এক মুহূর্ত অপেক্ষা করুন…");setTimeout(function(){location.reload()},400);return}
   /* APK পথে পাওয়া আপডেট — লাইভ সংস্করণে গিয়ে প্রয়োগ হয় */
   if(upd.liveVersion&&isApkShell()){applyLiveUpdate();return}
   var w=window.__updWaiting||(window.__updReg&&window.__updReg.waiting);
@@ -7046,7 +7057,7 @@ function checkForUpdate(manual){
 /* অ্যাপে ফিরে এলে / অনলাইনে ফিরলে অটো-চেক — ঘন ঘন নয়, আর আপডেট
    ইতিমধ্যে তৈরি থাকলে বা প্রয়োগ চললে আবার চেক করে লুপ বানানো হয় না */
 function autoRecheckUpdate(){
-  if(!upd.auto||upd.checking||upd.applying||upd.available)return;
+  if(window.__embeddedPreview||!upd.auto||upd.checking||upd.applying||upd.available)return;
   if(upd.lastCheck&&(Date.now()-upd.lastCheck.getTime())<60000)return;
   checkForUpdate(false);
 }
@@ -7139,7 +7150,7 @@ window.addEventListener("load",function(){
   /* আপডেট হয়ে এসে থাকলে সাথে আসা বুকমার্ক/সেটিংস বসানো */
   importStateBridge();
   setUpdUI("idle",(isApkShell()?("APK অটো-আপডেট "+(upd.apkAuto?"চালু":"বন্ধ")+" আছে"):"অটো-আপডেট চালু আছে")+" · সংস্করণ "+(window.APP_VERSION_BN||""));
-  setTimeout(function(){if(window.__updWaiting)markUpdateAvailable();else checkForUpdate(false)},2500);
+  if(!window.__embeddedPreview)setTimeout(function(){if(window.__updWaiting)markUpdateAvailable();else checkForUpdate(false)},2500);
   setInterval(function(){if(navigator.onLine!==false)autoRecheckUpdate()},30*60*1000);
 });
 window.addEventListener("online",function(){setTimeout(autoRecheckUpdate,1200)});
@@ -8586,7 +8597,8 @@ function qaCalc(expr){
     document.getElementById("lastRead").textContent=readPosLabel(savedRead);
   }
   /* কুরআনের লেখা ব্যাকগ্রাউন্ডে আগেভাগে লোড করে রাখা — সূরা খুললে সাথে সাথে আসবে */
-  setTimeout(function(){loadDataFile("assets/quran-hafizi.js","HAFIZI_LINES",function(){});loadQuranFile("ar",function(){loadQuranFile("bn",function(){})})},3500);
+  var __saveData=false;try{__saveData=!!(navigator.connection&&navigator.connection.saveData)}catch(e){}
+  if(!window.__embeddedPreview&&!__saveData)setTimeout(function(){loadDataFile("assets/quran-hafizi.js","HAFIZI_LINES",function(){});loadQuranFile("ar",function(){loadQuranFile("bn",function(){})})},3500);
 })();
 </script>
 <script>
