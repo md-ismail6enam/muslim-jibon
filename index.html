@@ -63,9 +63,9 @@ function toggleTheme(){
 /* =============== অ্যাপের সংস্করণ (আপডেট সিস্টেম) ===============
    এই দুটি মান sw.js-এর SHELL_CACHE-এর সাথে মিলিয়ে বদলাতে হয় — নতুন সংস্করণ
    প্রকাশ হলেই ব্রাউজার নতুন সার্ভিস ওয়ার্কার পেয়ে আপডেট চিনতে পারে। */
-window.APP_VERSION="1.3.42";
-window.APP_VERSION_BN="১.৩.৪২";
-window.APP_SHELL_VER="quran-app-shell-20261222-update54";
+window.APP_VERSION="1.3.43";
+window.APP_VERSION_BN="১.৩.৪৩";
+window.APP_SHELL_VER="quran-app-shell-20261222-update55";
 window.__updReg=null;        /* সার্ভিস ওয়ার্কার রেজিস্ট্রেশন (আপডেট চেকের জন্য) */
 window.__updWaiting=null;    /* ডাউনলোড হয়ে অপেক্ষমাণ নতুন সংস্করণ থাকলে এখানে থাকে */
 window.__updHadController=false;
@@ -1069,6 +1069,13 @@ body.mushaf-fs #mushafBack{display:grid;place-items:center;position:fixed;top:ca
 .hf-tick{position:absolute;right:-13px;top:50%;transform:translateY(-50%);z-index:3;width:27px;height:27px;border-radius:50%;background:#0a7a3d;color:#fff;display:grid;place-items:center;font-size:17px;font-weight:800;line-height:1;border:2.5px solid #fff;box-shadow:0 3px 10px rgba(4,35,26,.45);font-family:"SutonnyMJ",system-ui,sans-serif}
 @media (prefers-reduced-motion: no-preference){.hf-tick{animation:hfTickPop .45s ease}}
 @keyframes hfTickPop{from{transform:translateY(-50%) scale(.4)}to{transform:translateY(-50%) scale(1)}}
+/* খোঁজা অংশের টিক-মার্ক — লম্বা আয়াতের মাঝখানের অংশ খুঁজলেও টিকটা আয়াতের
+   শুরুতে নয়, ঠিক যেই অংশটা লেখা/তেলাওয়াত করা হয়েছে তার শুরুতেই বসে,
+   আর সেই অংশের শব্দগুলো সোনালি হাইলাইট হয় (লাইনের বাকি অংশ নয়) */
+.hf-seg-tick{flex:none;align-self:center;display:inline-grid;place-items:center;width:1.45em;height:1.45em;border-radius:50%;background:#0a7a3d;color:#fff;font-size:.56em;font-weight:800;line-height:1;border:2px solid #fff;box-shadow:0 2px 7px rgba(4,35,26,.45);font-family:"SutonnyMJ",system-ui,sans-serif;margin:0 .05em;vertical-align:middle}
+@media (prefers-reduced-motion: no-preference){.hf-seg-tick{animation:hfSegTickPop .45s ease}}
+@keyframes hfSegTickPop{from{transform:scale(.4)}to{transform:scale(1)}}
+.hf-lines .hf-w.tgt{background:rgba(233,196,106,.62);box-shadow:0 0 0 2.5px rgba(233,196,106,.62);border-radius:5px}
 /* পারা (জুজ) শুরুর প্রথম লাইনের আয়াত — অন্য আয়াতের তুলনায় মোটা/বোল্ড, যাতে দেখেই বোঝা যায় পারা শুরু হয়েছে */
 .hf-line.juz-start{font-weight:700}
 .hf-ayah-no{font-family:"SutonnyMJ","Hind Siliguri",sans-serif}
@@ -1587,9 +1594,9 @@ img{-webkit-user-drag:none}
     </div>
     <div id="mushDirectPanel" style="display:none">
       <div class="card mush-direct-card">
-        <p class="mush-para-note">পুরো একটি আয়াত আরবিতে লিখুন অথবা মাইক্রোফোনে বলুন — <b>মুশাব্বাহ না</b>, সরাসরি সেই আয়াতটি যে <b>পারা ও পৃষ্ঠায়</b> আছে, সেই পৃষ্ঠাটিই সামনে খুলে যাবে। পৃষ্ঠার ভিতরে আয়াতটি ঠিক যেখানে আছে, সেখানে <b>✓ টিক-মার্ক</b> দেওয়া থাকবে। হরকত ছাড়া লিখলেও চলবে।</p>
+        <p class="mush-para-note">পুরো একটি আয়াত, অথবা লম্বা আয়াতের মাঝখানের যেই অংশটা খুঁজছেন সেই অংশটা আরবিতে লিখুন অথবা মাইক্রোফোনে তেলাওয়াত করে বলুন — <b>মুশাব্বাহ না</b>, সরাসরি সেই আয়াত/অংশটি যে <b>পারা ও পৃষ্ঠায়</b> আছে, সেই পৃষ্ঠাটিই সামনে খুলে যাবে। পৃষ্ঠার ভিতরে <b>যেই অংশটা লিখেছেন/বলেছেন ঠিক সেই অংশের শুরুতেই ✓ টিক-মার্ক</b> থাকবে আর অংশটা হাইলাইট করা থাকবে — অংশটা আয়াতের শুরু থেকে না হয়ে মাঝখান থেকে হলেও। হরকত ছাড়া লিখলেও চলবে।</p>
         <div class="mush-direct-input-wrap">
-          <textarea class="mush-direct-input arabic" id="mushDirectQuery" dir="rtl" lang="ar" rows="3" placeholder="اكتب الآية كاملة هنا…" aria-label="পুরো আয়াতটি আরবিতে লিখুন, অথবা মাইক্রোফোনে আয়াত বলুন"></textarea>
+          <textarea class="mush-direct-input arabic" id="mushDirectQuery" dir="rtl" lang="ar" rows="3" placeholder="اكتب الآية أو جزءًا منها هنا…" aria-label="আয়াতটি বা আয়াতের যেই অংশটা খুঁজছেন সেটা আরবিতে লিখুন, অথবা মাইক্রোফোনে সেই অংশটা বলুন"></textarea>
           <button type="button" class="mush-mic-btn" id="mushDirectMicBtn" onclick="toggleMushVoice('direct')" aria-label="মাইক্রোফোনে আয়াত বলুন" aria-pressed="false" title="মাইক্রোফোনে আয়াত বলুন"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/></svg></button>
         </div>
         <button type="button" class="mush-mic-big" id="mushDirectMicBigBtn" onclick="toggleMushVoice('direct')" aria-label="মাইক্রোফোনে আয়াত বলুন — একবার চাপ দিলেই চালু হবে" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/></svg><span id="mushDirectMicBigLabel">🎙️ মাইক্রোফোনে আয়াত বলুন — একবার চাপ দিলেই চালু হবে, চেপে ধরে রাখতে হবে না</span></button>
@@ -3513,7 +3520,9 @@ function pageOfGlobal(g){
   while(lo<=hi){var mid=(lo+hi)>>1;if(st[mid]<=g){ans=mid;lo=mid+1}else{hi=mid-1}}
   return ans+1;
 }
-var mushaf={page:1,target:0,tick:0,bound:false};
+var mushaf={page:1,target:0,tick:0,bound:false,segMarks:null,segTickKey:"",segPages:null};
+/* খোঁজা অংশের মার্ক মুছে ফেলা — সাধারণ পড়ায় বা অন্য পৃষ্ঠায় গেলে আগের টিক থাকে না */
+function clearMushafSeg(){mushaf.segMarks=null;mushaf.segTickKey="";mushaf.segPages=null}
 function showReaderUI(mushafOn){
   document.getElementById("mushafWrap").style.display=mushafOn?"block":"none";
   document.getElementById("readerBody").style.display=mushafOn?"none":"block";
@@ -3580,7 +3589,7 @@ function openMushaf(globalNo){
       openSurahList(sn,globalNo-SURAH_FIRST_GLOBAL[sn-1]+1);
       return;
     }
-    mushaf.target=globalNo;mushaf.tick=0;
+    mushaf.target=globalNo;mushaf.tick=0;clearMushafSeg();
     renderMushafPage(pageOfGlobal(globalNo),0);
   });
 }
@@ -3589,18 +3598,31 @@ var HF_MARKS=/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640\s]/g;
 function hfLetters(s){return s.replace(HF_MARKS,"")}
 function hfLineType(line){
   var L=hfLetters(line);
-  if(L.indexOf("سورة")===0)return "header";
+  /* সূরার হেডার মাত্র ২–৩ শব্দের হয়; "সূরা" শব্দ দিয়ে শুরু হওয়া আয়াতের
+     লাইন (যেমন আন-নূর ১, আত-তাওবা ১২৭) হেডার নয়, আয়াতেরই লেখা */
+  if(L.indexOf("سورة")===0&&line.split(" ").length<=4)return "header";
   if(L.indexOf("بسماللهالرحمن")===0)return "bismillah";
   return "text";
 }
 var HF_LETTER=/[\u0620-\u064A\u066E-\u06D3\u06FA-\u06FC\u06FF]/;
-function hfLineHtml(line){
+function hfLineTokens(line){
   var toks=line.split(" "),out=[];
   toks.forEach(function(t){
     if(!t)return;
     if(out.length&&!HF_LETTER.test(t))out[out.length-1]+=" "+t;else out.push(t);
   });
-  return out.map(function(t){return '<span class="hf-w">'+esc(t)+'</span>'}).join("");
+  return out;
+}
+function hfLineHtml(line,page,li,joiner){
+  /* খোঁজা অংশের শব্দগুলো হাইলাইট হয়, আর অংশটার ঠিক শুরুতেই (প্রথম শব্দের
+     আগে) সবুজ ✓ টিক-মার্ক বসে — অংশটা আয়াতের মাঝখানে হলেও টিক সেখানেই */
+  return hfLineTokens(line).map(function(t,ti){
+    var key=page+":"+li+":"+ti;
+    var marked=mushaf.segMarks&&mushaf.segMarks[key];
+    var badge=(mushaf.segMarks&&mushaf.segTickKey===key)
+      ?'<span class="hf-seg-tick" aria-label="আপনার খোঁজা অংশটি এখান থেকে শুরু — টিক-মার্ক">✓</span>':"";
+    return badge+'<span class="hf-w'+(marked?" tgt":"")+'">'+esc(t)+'</span>';
+  }).join(joiner||"");
 }
 /* পৃষ্ঠা গণনা সূরা ফাতিহা থেকে নয় — সূরা বাকারার প্রথম পৃষ্ঠাই ১ নম্বর পৃষ্ঠা।
    মুসহাফের ছাপা পৃষ্ঠা ২ (বাকারার শুরু) = এই গণনায় ১; ফাতিহার পৃষ্ঠা (ছাপা ১)
@@ -3635,7 +3657,7 @@ function buildMushafPageHtml(page){
   var meta=window.HAFIZI_PAGE_META[page-1];
   var juz=meta[0],manzil=meta[1],firstSn=meta[2],lastSn=meta[3];
   var tgtLine=-1;
-  if(mushaf.target&&window.HAFIZI_AYAH_LINE){
+  if(mushaf.target&&window.HAFIZI_AYAH_LINE&&!mushaf.segMarks){
     var tl=window.HAFIZI_AYAH_LINE[mushaf.target];
     if(tl&&tl[0]===page)tgtLine=tl[1];
   }
@@ -3648,14 +3670,14 @@ function buildMushafPageHtml(page){
     if(type==="header"){
       rowsHtml+='<div class="hf-banner arabic"><span class="arch"><span>'+esc(line)+'</span></span></div>';
     }else if(type==="bismillah"){
-      rowsHtml+='<div class="hf-bismillah arabic">'+esc(line)+'</div>';
+      rowsHtml+='<div class="hf-bismillah arabic">'+hfLineHtml(line,page,li," ")+'</div>';
     }else{
       var nextType=li+1<lines.length?hfLineType(lines[li+1]):"";
       var centered=lines.length<15||nextType==="header"||page===total&&li===lines.length-1;
       var juzCls=(isJuzStart&&!juzBoldUsed)?" juz-start":"";
       if(juzCls)juzBoldUsed=true;
       var tickHtml=(li===tgtLine&&mushaf.tick&&mushaf.tick===mushaf.target)?'<span class="hf-tick" aria-label="আপনার খোঁজা আয়াতটি এই লাইনে আছে">✓</span>':"";
-      rowsHtml+='<div class="hf-line arabic'+(centered?" ctr":"")+(li===tgtLine?" tgt-line":"")+juzCls+'">'+hfLineHtml(line)+tickHtml+'</div>';
+      rowsHtml+='<div class="hf-line arabic'+(centered?" ctr":"")+(li===tgtLine?" tgt-line":"")+juzCls+'">'+hfLineHtml(line,page,li)+tickHtml+'</div>';
     }
   });
   var rukuHtml="";
@@ -3766,7 +3788,9 @@ function mushafMove(dir){
   var total=window.HAFIZI_LINES?window.HAFIZI_LINES.length:610;
   var np=mushaf.page+dir;
   if(np<1||np>total)return;
-  mushaf.target=0;mushaf.tick=0;
+  /* খোঁজা অংশটা পরের পৃষ্ঠাতেও চললে (লম্বা আয়াত পৃষ্ঠা পেরিয়ে গেলে) পৃষ্ঠা
+     উল্টালেও সেই অংশের হাইলাইট থাকে; অংশের বাইরের পৃষ্ঠায় গেলে মার্ক মুছে যায় */
+  if(!(mushaf.segPages&&mushaf.segPages[np])){mushaf.target=0;mushaf.tick=0;clearMushafSeg()}
   renderMushafPage(np,dir);
 }
 function mushafFont(d){
@@ -4036,6 +4060,9 @@ var mushHeardParts=[],mushHeardInterim="",mushLastAlts=[],mushSilenceTimer=null,
    রাখতে হয় না; বলা থামলে নিজে নিজে শেষ হয়, আবার মাইকে বা খোঁজার/পৃষ্ঠা
    খোলার বাটনে চাপ দিলেও তখনই শেষ হয়ে কাজ হয়। */
 var mushVoiceTarget="mush";
+/* ডিরেক্ট আয়াতে ভয়েসে বলা অংশটা মনে রাখা — বক্সে পুরো আয়াত বসলেও টিক-মার্ক
+   বসবে ঠিক যেই অংশটা তেলাওয়াত করা হয়েছে সেখানেই, আয়াতের শুরুতে নয় */
+var directVoiceSeg=null,directLastQuery="",directLastVoiceSeg=null,directSegCache={};
 var MUSH_MIC_HINT="🎙️ লিখেও খুঁজতে পারবেন, আবার মাইক্রোফোন বাটনে একবার চাপ দিয়ে আয়াত বললেও হবে — চেপে ধরে রাখতে হবে না। বলা শেষ হলে নিজে নিজেই হয়ে যাবে; চাইলে আবার মাইক্রোফোনে বা “খুঁজুন”-এ চাপ দিলেও হবে। বলা আয়াত কুরআনের হুবহু লেখায় জের-জবর-নুক্তাসহ বসবে। (ভয়েসের জন্য ইন্টারনেট লাগবে)";
 var DIRECT_MIC_HINT="🎙️ লিখেও খুঁজতে পারবেন, আবার মাইক্রোফোন বাটনে একবার চাপ দিয়ে আয়াত বললেও হবে — চেপে ধরে রাখতে হবে না। বলা শেষ হলে নিজে নিজেই আয়াতের পৃষ্ঠা খুলে যাবে; চাইলে আবার মাইক্রোফোনে বা “আয়াতের পৃষ্ঠাটি খুলুন”-এ চাপ দিলেও হবে। বলা আয়াত কুরআনের হুবহু লেখায় জের-জবর-নুক্তাসহ বসবে। (ভয়েসের জন্য ইন্টারনেট লাগবে)";
 function mushVoiceStatus(msg){
@@ -4170,20 +4197,23 @@ function mushVoiceExactText(transcripts){
           var coverage=tier.qv.length/vn.norm.length;
           var score=tier.base+coverage*10;
           if(!exactBest||score>exactBest.score){
+            var map=vn.map||normalizeWithMap(e.ar).map;
+            var sliceText=voiceSlice(e,map,idx,tier.qv.length);
             var text;
             if(coverage>=0.7){
-              text=e.ar; /* প্রায় পুরো আয়াত বলা হয়েছে — পুরো আয়াতটাই হরকতসহ */
+              text=e.ar; /* প্রায় পুরো আয়াত বলা হয়েছে — বক্সে পুরো আয়াতটাই হরকতসহ */
             }else{
               /* শব্দ/বাক্যাংশ — মূল আয়াত থেকে সেই অংশটুকু হরকতসহ কেটে নেওয়া */
-              var map=vn.map||normalizeWithMap(e.ar).map;
-              text=voiceSlice(e,map,idx,tier.qv.length);
+              text=sliceText;
             }
-            exactBest={text:text,exact:true,score:score};
+            /* বক্সে পুরো আয়াত বসলেও মনে রাখা হয় ঠিক কোন অংশটা বলা হয়েছে —
+               ডিরেক্ট আয়াতে টিক-মার্ক বসবে সেই বলা অংশের উপরেই */
+            exactBest={text:text,exact:true,score:score,segG:e.g,segPhrase:sliceText};
           }
         }else if(vn.norm.length>=8&&tier.qv.indexOf(vn.norm)>-1){
           /* পুরো আয়াতটাই বলা কথার ভিতরে আছে (আগে-পরে বাড়তি কথা থাকলেও) */
           var score2=tier.base+Math.min(vn.norm.length,80)/8;
-          if(!exactBest||score2>exactBest.score)exactBest={text:e.ar,exact:true,score:score2};
+          if(!exactBest||score2>exactBest.score)exactBest={text:e.ar,exact:true,score:score2,segG:e.g,segPhrase:e.ar};
         }
       }
     }
@@ -4198,21 +4228,25 @@ function mushVoiceExactText(transcripts){
     for(i=0;i<mushIndex.length;i++){
       e=mushIndex[i];
       var ew=ayahVoiceNorm(e,false).norm.split(" ");
-      var matched=0,run=0,bestRun=0,used={};
+      var matched=0,run=0,bestRun=0,used={},loW=-1,hiW=-1;
       for(var w=0;w<qw.length;w++){
         var hit=-1;
         for(var k=0;k<ew.length;k++){
           if(used[k])continue;
           if(voiceWordMatch(qw[w],ew[k])){hit=k;break}
         }
-        if(hit>-1){matched++;used[hit]=1;run++;if(run>bestRun)bestRun=run}
+        if(hit>-1){matched++;used[hit]=1;run++;if(run>bestRun)bestRun=run;if(loW<0||hit<loW)loW=hit;if(hit>hiW)hiW=hit}
         else run=0;
       }
       var ratio=matched/qw.length;
       if(!((matched>=3&&(ratio>=0.6||bestRun>=3))||(matched===qw.length&&bestRun===qw.length)))continue;
       var lenRatio=Math.min(q.length,e.norm.length)/Math.max(q.length,e.norm.length);
       var fscore=ratio*70+(bestRun/qw.length)*30+lenRatio*5;
-      if(!fuzzyBest||fscore>fuzzyBest.score)fuzzyBest={text:e.ar,exact:false,score:fscore};
+      if(!fuzzyBest||fscore>fuzzyBest.score){
+        var arWords=e.ar.split(" ").filter(function(wd){return normalizeArabic(wd)});
+        var segPhrase=(loW>-1&&hiW<arWords.length)?arWords.slice(loW,hiW+1).join(" "):e.ar;
+        fuzzyBest={text:e.ar,exact:false,score:fscore,segG:e.g,segPhrase:segPhrase};
+      }
     }
     if(fuzzyBest&&(!best||fuzzyBest.score>best.score))best=fuzzyBest;
   }
@@ -4235,6 +4269,7 @@ function applyMushVoice(transcripts){
       var best=mushVoiceExactText(cleaned);
       if(best){
         inp.value=best.text;
+        if(target==="direct")directVoiceSeg=best.segPhrase?{boxText:best.text,phrase:best.segPhrase,g:best.segG}:null;
         mushVoiceStatus(best.exact
           ?"✓ আয়াতটি কুরআনের হুবহু লেখায় জের-জবর-নুক্তাসহ বসানো হয়েছে।"
           :"✓ সবচেয়ে কাছের আয়াতটি কুরআনের হুবহু লেখায় জের-জবর-নুক্তাসহ বসানো হয়েছে — মিলিয়ে দেখুন।");
@@ -4519,21 +4554,24 @@ function openMushParaPage(){
       goBack("mushabbah");
       return;
     }
-    mushaf.target=0;mushaf.tick=0;
+    mushaf.target=0;mushaf.tick=0;clearMushafSeg();
     renderMushafPage(internal,0);
   });
 }
 
 
 /* =============== ডিরেক্ট আয়াত → পৃষ্ঠা (টিক-মার্কসহ) ===============
-   মুশাব্বাহ না — পুরো একটি আয়াত লিখলেই সেই আয়াতটি যে পারা ও পৃষ্ঠায় আছে,
-   হাফেজি মুসহাফের সেই পৃষ্ঠাটিই সরাসরি সামনে খুলে যায়, আর পৃষ্ঠার ভিতরে
-   আয়াতটি ঠিক যে লাইনে আছে সেখানে সবুজ ✓ টিক-মার্ক বসে (লাইনটিও সোনালি
-   হাইলাইট হয়)। মেলানো হয় মুশাব্বাহর একই হরকত-মুক্ত নিয়মে, তাই হরকত
-   ছাড়া লিখলেও চলে। একই আয়াত একাধিক জায়গায় থাকলে (যেমন আর-রাহমানের
-   পুনরাবৃত্ত আয়াত) সবগুলো পারা-পৃষ্ঠাসহ তালিকায় আসে — যেটিতে চাপ দেওয়া
-   হবে সেই পৃষ্ঠাটি খুলবে। হুবহু মিল না পেলে কাছাকাছি আয়াত দেখানো হয়,
-   নিজে থেকে ভুল পৃষ্ঠা খোলা হয় না। */
+   মুশাব্বাহ না — পুরো একটি আয়াত, অথবা লম্বা আয়াতের মাঝখানের যেই অংশটা
+   লেখা/তেলাওয়াত করা হয়েছে সেই অংশটা দিলেই সেই আয়াত/অংশটি যে পারা ও
+   পৃষ্ঠায় আছে, হাফেজি মুসহাফের সেই পৃষ্ঠাটিই সরাসরি সামনে খুলে যায়।
+   টিক-মার্ক বসে ঠিক খোঁজা অংশটার শুরুতেই আর অংশটার শব্দগুলো হাইলাইট হয় —
+   অংশটা আয়াতের শুরু থেকে না হয়ে মাঝখান থেকে হলেও টিক সেখানেই বসে,
+   আয়াতের শুরুতে নয়; অংশটা অন্য পৃষ্ঠায় থাকলে সেই পৃষ্ঠাটাই খোলে।
+   মেলানো হয় মুশাব্বাহর একই হরকত-মুক্ত নিয়মে, তাই হরকত ছাড়া লিখলেও
+   চলে। একই আয়াত/অংশ একাধিক জায়গায় থাকলে (যেমন আর-রাহমানের পুনরাবৃত্ত
+   আয়াত) সবগুলো পারা-পৃষ্ঠাসহ তালিকায় আসে — যেটিতে চাপ দেওয়া হবে সেই
+   পৃষ্ঠাটি খুলবে। হুবহু মিল না পেলে কাছাকাছি আয়াত দেখানো হয়, নিজে
+   থেকে ভুল পৃষ্ঠা খোলা হয় না। */
 function directNorm(raw){
   return normalizeArabic(raw).replace(/[0-9٠-٩۝﴿﴾()]/g," ").replace(/\s+/g," ").trim();
 }
@@ -4555,45 +4593,201 @@ function findDirectContains(q,normFn){
     return n.indexOf(nq)>-1||(n.length>=12&&nq.indexOf(n)>-1);
   });
 }
-function directPageInfo(g){
+function directPageInfo(g,pageOverride){
   if(!window.HAFIZI_PAGE_META||!window.HAFIZI_PAGE_STARTS)return null;
-  var page=pageOfGlobal(g);
+  var page=pageOverride||pageOfGlobal(g);
   var juz=window.HAFIZI_PAGE_META[page-1][0];
   var pn=hfPageNumbers(page,juz);
   return {page:page,para:juz,paraPage:pn.paraPage,paraCount:pn.paraCount,dispPage:pn.disp};
 }
-function directInfoText(e){
+function directInfoText(e,pageOverride){
   var s=SURAHS[e.s-1];
   var t="সূরা "+s[2]+" · আয়াত "+bn(e.a);
-  var pi=directPageInfo(e.g);
+  var pi=directPageInfo(e.g,pageOverride);
   if(pi){
     t+=" · পারা "+bn(pi.para);
     if(pi.dispPage>0)t+=" · পৃষ্ঠা "+bn(pi.dispPage)+" (পারার পৃষ্ঠা "+bn(pi.paraPage)+"/"+bn(pi.paraCount)+")";
   }
   return t;
 }
+/* ---- খোঁজা অংশটা আয়াতের ভিতরে ঠিক কোথায়, আর মুসহাফের পৃষ্ঠায় কোন
+   শব্দগুলোতে আছে তা বের করা ----
+   পৃষ্ঠার লেখা ইন্দো-পাক লিপিতে, আয়াতের লেখা উসমানি লিপিতে — বানানের
+   ছোটখাটো তফাত (দাগার আলিফ, ى/ي, ة/ه, বাড়তি ওয়াকফ-চিহ্ন) থাকায় দুই
+   পক্ষকেই ধাপে ধাপে সরল করে মেলানো হয়: (০) হরকত-চিহ্ন বাদ, (১) আলিফ ও
+   একক হামজাও বাদ, (২) ওয়াও/ইয়াও বাদ দিয়ে শুধু ব্যঞ্জন-কাঠামো (যেমন
+   إبراهيم বনাম ابرٰهم)। ফাঁক (স্পেস) বাদ দিয়ে মেলানো হয়, তাই শব্দ জোড়া/
+   আলাদা লেখা থাকলেও (يا أيها বনাম يٰأيها) অংশটা পাওয়া যায়। */
+function segNorm(s,tier){
+  var v=(s||"")
+    .replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640\u0674-\u0677\u0614-\u0617\u08D3-\u08FF\u034F\u061C\u200E\u200F\u202A-\u202E]/g,"")
+    .replace(/[ٱآأإ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/ؤ/g,"و").replace(/ئ/g,"ي")
+    .replace(/[^ء-ي]/g,"");
+  if(tier>=1)v=v.replace(/[اء]/g,"");
+  if(tier>=2)v=v.replace(/[وي]/g,"").replace(/ه/g,"ت");
+  return v;
+}
+function segCollapse(str,keys){
+  var out="",ok=[];
+  for(var i=0;i<str.length;i++){
+    var ch=str[i];
+    if((ch==="و"||ch==="ي")&&out.length&&out[out.length-1]===ch)continue;
+    out+=ch;if(keys)ok.push(keys[i]);
+  }
+  return keys?{str:out,keys:ok}:out;
+}
+function ayahWordList(e){
+  return e.ar.split(" ").filter(function(w){return directNorm(w)});
+}
+/* খোঁজা লেখাটা এই আয়াতের ঠিক কোন শব্দগুলো — সেই অংশটুকু আয়াতের মূল
+   লেখা থেকে কেটে ফেরত দেওয়া হয়, যাতে পৃষ্ঠায় ঠিক সেই অংশেই টিক বসে।
+   ভয়েসে বললে বলা অংশটাই সরাসরি আসে (বক্সে পুরো আয়াত বসলেও)। */
+function segmentPhraseFor(e,q,voiceSeg){
+  if(voiceSeg&&voiceSeg.g===e.g&&voiceSeg.phrase)return voiceSeg.phrase;
+  var words=ayahWordList(e);
+  var fns=[directNorm,directLoose,function(s){return segNorm(s,2)}];
+  for(var f=0;f<fns.length;f++){
+    var fn=fns[f],str="",widx=[];
+    words.forEach(function(w,wi){
+      var n=fn(w).replace(/ /g,"");
+      for(var i=0;i<n.length;i++){str+=n[i];widx.push(wi)}
+    });
+    var c=segCollapse(str,widx);str=c.str;widx=c.keys;
+    var qn=segCollapse(fn(q).replace(/ /g,""));
+    if(qn.length<3)continue;
+    var idx=str.indexOf(qn);
+    if(idx>-1)return words.slice(widx[idx],widx[idx+qn.length-1]+1).join(" ");
+    if(str.length>=12&&qn.indexOf(str)>-1)return e.ar;
+  }
+  /* বানানে সামান্য ভুল থাকলে কাছাকাছি শব্দ মিলিয়ে অংশটা আন্দাজ করা —
+     তালিকা থেকে আয়াত বেছে নিলেও টিকটা খোঁজা অংশের কাছেই বসবে */
+  var qw=directLoose(q).split(" ").filter(function(w){return w});
+  var ew=words.map(function(w){return directLoose(w)});
+  var used={},matched=0,lo=-1,hi=-1;
+  qw.forEach(function(w){
+    for(var k=0;k<ew.length;k++){
+      if(used[k])continue;
+      if(voiceWordMatch(w,ew[k])){used[k]=1;matched++;if(lo<0||k<lo)lo=k;if(k>hi)hi=k;break}
+    }
+  });
+  if(matched>=2&&qw.length&&matched/qw.length>=0.5&&lo>-1)return words.slice(lo,hi+1).join(" ");
+  return "";
+}
+function segFindInLine(page,li,phrase,tier,fromTok,last){
+  var toks=hfLineTokens(window.HAFIZI_LINES[page-1][li]);
+  var str="",keys=[];
+  toks.forEach(function(t,ti){
+    if(fromTok&&ti<fromTok)return;
+    var n=segNorm(t,tier);
+    for(var i=0;i<n.length;i++){str+=n[i];keys.push(ti)}
+  });
+  var c=segCollapse(str,keys);str=c.str;keys=c.keys;
+  var pn=segCollapse(segNorm(phrase,tier));
+  if(!pn)return -1;
+  var idx=last?str.lastIndexOf(pn):str.indexOf(pn);
+  return idx>-1?keys[idx]:-1;
+}
+function segMarkerTok(page,li,ayahNo){
+  var toks=hfLineTokens(window.HAFIZI_LINES[page-1][li]);
+  var pat="۝"+arNum(ayahNo);
+  for(var i=0;i<toks.length;i++){
+    var idx=toks[i].indexOf(pat);
+    if(idx>-1&&!/[٠-٩]/.test(toks[i].charAt(idx+pat.length)))return i;
+  }
+  return -1;
+}
+/* অংশটা মুসহাফের কোন পৃষ্ঠার কোন লাইনের কোন শব্দগুলোতে আছে তা বের করা।
+   খোঁজা হয় শুধু এই আয়াতের সীমানার ভিতরে (আয়াত শুরুর লাইন থেকে পরের
+   আয়াত শুরুর লাইন পর্যন্ত), যাতে একই অংশ অন্য আয়াতে থাকলেও ভুল জায়গায়
+   টিক না বসে। ফেরত: {marks, tickKey, page, pages} অথবা না পেলে null। */
+function locateSegmentMarks(e,phrase){
+  if(!phrase||!window.HAFIZI_LINES||!window.HAFIZI_AYAH_LINE||!mushIndex)return null;
+  var startLoc=window.HAFIZI_AYAH_LINE[e.g];
+  if(!startLoc)return null;
+  var endLoc=e.g<6236?window.HAFIZI_AYAH_LINE[e.g+1]:[610,window.HAFIZI_LINES[609].length-1];
+  var p0=startLoc[0],p1=endLoc[0],effLine=startLoc[1];
+  /* সূরার প্রথম আয়াতের লেখায় বিসমিল্লাহও থাকে — পৃষ্ঠায় সেটা আলাদা লাইনে,
+     তাই খোঁজার সীমানা বিসমিল্লাহর লাইন থেকে শুরু হয় */
+  if(e.a===1){
+    while(effLine>0){
+      var lt=hfLineType(window.HAFIZI_LINES[p0-1][effLine-1]);
+      if(lt==="bismillah"||lt==="header")effLine--;else break;
+    }
+  }
+  for(var tier=0;tier<=2;tier++){
+    var pn=segCollapse(segNorm(phrase,tier));
+    if(pn.length<(tier===2?4:3))continue;
+    /* আয়াত শুরুর শব্দের অবস্থান — একই লাইনে আগের আয়াতের শেষাংশ থাকলে
+       সেটা বাদ দিয়ে, যাতে অংশটা আগের আয়াতে মিলে না যায় */
+    var startTok=-1;
+    if(e.a>1&&e.g>1){
+      var pm=segMarkerTok(p0,effLine,mushIndex[e.g-2].a);
+      if(pm>-1&&segFindInLine(p0,effLine,ayahWordList(e).slice(0,2).join(" "),tier,pm+1,false)===pm+1)startTok=pm+1;
+    }
+    if(startTok<0)startTok=segFindInLine(p0,effLine,ayahWordList(e).slice(0,3).join(" "),tier,0,false);
+    /* আয়াত শেষের সীমানা — পরের আয়াতের শব্দ যেন অংশের ভিতরে না আসে */
+    var endTok=-1;
+    if(e.g<6236){
+      var ne=mushIndex[e.g];
+      var em=segMarkerTok(endLoc[0],endLoc[1],e.a);
+      if(em>-1&&(em+1>=hfLineTokens(window.HAFIZI_LINES[endLoc[0]-1][endLoc[1]]).length
+        ||segFindInLine(endLoc[0],endLoc[1],ayahWordList(ne).slice(0,2).join(" "),tier,em+1,false)===em+1))endTok=em+1;
+      else endTok=segFindInLine(endLoc[0],endLoc[1],ayahWordList(ne).slice(0,3).join(" "),tier,0,true);
+    }
+    var str="",keys=[];
+    for(var p=p0;p<=p1;p++){
+      var lines=window.HAFIZI_LINES[p-1];
+      for(var li=0;li<lines.length;li++){
+        if(p===p0&&li<effLine)continue;
+        if(p===p1&&li>endLoc[1])continue;
+        if(hfLineType(lines[li])==="header")continue;
+        var toks=hfLineTokens(lines[li]);
+        for(var ti=0;ti<toks.length;ti++){
+          if(p===p0&&li===effLine&&startTok>-1&&ti<startTok)continue;
+          if(e.g<6236&&p===endLoc[0]&&li===endLoc[1]&&endTok>-1&&ti>=endTok)continue;
+          var n=segNorm(toks[ti],tier);
+          for(var i=0;i<n.length;i++){str+=n[i];keys.push(p+":"+li+":"+ti)}
+        }
+      }
+    }
+    var c=segCollapse(str,keys);str=c.str;keys=c.keys;
+    var idx=str.indexOf(pn);
+    if(idx>-1){
+      var marks={},pages={};
+      for(var j=idx;j<idx+pn.length;j++){marks[keys[j]]=1;pages[keys[j].split(":")[0]]=1}
+      return {marks:marks,tickKey:keys[idx],page:+keys[idx].split(":")[0],pages:pages};
+    }
+  }
+  return null;
+}
 function openDirectAyah(){
   /* শুনতে থাকা অবস্থায় “আয়াতের পৃষ্ঠাটি খুলুন” চাপলে শোনা শেষ হয়ে বলা
-     আয়াতটাই বসে সরাসরি তার পৃষ্ঠা খুলবে — মুশাব্বাহর “খুঁজুন”-এর মতোই */
+     আয়াত/অংশটাই বসে সরাসরি তার পৃষ্ঠা খুলবে — মুশাব্বাহর “খুঁজুন”-এর মতোই */
   if(mushListening&&mushVoiceTarget==="direct"){finishMushVoice();return}
   var raw=(document.getElementById("mushDirectQuery").value||"").trim();
   var info=document.getElementById("mushDirectInfo"),box=document.getElementById("mushDirectResults");
   box.innerHTML="";
-  if(!raw){info.textContent="আগে উপরের বক্সে পুরো আয়াতটি আরবিতে লিখুন, অথবা মাইক্রোফোনে আয়াতটি বলুন।";return}
+  if(!raw){info.textContent="আগে উপরের বক্সে আয়াতটি বা লম্বা আয়াতের যেই অংশটা খুঁজছেন সেটা আরবিতে লিখুন, অথবা মাইক্রোফোনে সেই অংশটা তেলাওয়াত করে বলুন।";return}
   var q=directNorm(raw);
-  if(q.replace(/ /g,"").length<4){info.textContent="আয়াতটি আরেকটু পুরো করে লিখুন — অন্তত কয়েকটি শব্দ লিখলে ঠিক পৃষ্ঠাটি পাওয়া যাবে।";return}
-  info.textContent="আয়াতটি খুঁজছি…";
+  if(q.replace(/ /g,"").length<4){info.textContent="আরেকটু পুরো করে লিখুন/বলুন — অন্তত কয়েকটি শব্দ হলেই ঠিক অংশটা টিক-মার্কসহ পাওয়া যাবে।";return}
+  /* ভয়েসে বলা অংশটা তখনই ব্যবহার হবে যখন বক্সের লেখা বদলানো হয়নি —
+     লেখা বদলে ফেললে টিক বসবে নতুন লেখা অংশ অনুযায়ীই */
+  var voiceSeg=(directVoiceSeg&&directVoiceSeg.boxText===raw)?directVoiceSeg:null;
+  if(!voiceSeg)directVoiceSeg=null;
+  info.textContent="আয়াত/অংশটি খুঁজছি…";
   ensureMushIndex(function(ok){
     if(!ok){info.textContent="কুরআনের লেখা লোড করা যায়নি — আবার চেষ্টা করুন।";return}
     loadDataFile("assets/quran-hafizi.js","HAFIZI_LINES",function(){
-      doDirectAyahSearch(q,info,box);
+      doDirectAyahSearch(q,info,box,voiceSeg);
     });
   });
 }
-function doDirectAyahSearch(q,info,box){
+function doDirectAyahSearch(q,info,box,voiceSeg){
+  directLastQuery=q;directLastVoiceSeg=voiceSeg||null;directSegCache={};
   /* আগে হুবহু পুরো আয়াতের মিল (সব ধাপে), তারপর আংশিক মিল — নইলে পুরো
      আয়াতুল কুরসি লিখলেও তার শুরুর অংশটুকুই যে আয়াত (আলে ইমরান ২) সেটি
-     আগে এসে ভুল পৃষ্ঠা খুলে যেত */
+     আগে এসে ভুল পৃষ্ঠা খুলে যেত। আংশিক মিল মানেই লম্বা আয়াতের মাঝখানের
+     অংশ — তখন টিক বসবে ঠিক সেই অংশের উপরেই। */
   var spaceless=function(s){return directLoose(s).replace(/ /g,"")};
   var hits=findDirectExact(q,directNorm);
   if(!hits.length)hits=findDirectExact(q,directLoose);
@@ -4601,9 +4795,12 @@ function doDirectAyahSearch(q,info,box){
   if(!hits.length)hits=findDirectContains(q,directNorm);
   if(!hits.length)hits=findDirectContains(q,directLoose);
   if(!hits.length)hits=findDirectContains(q,spaceless);
-  if(hits.length===1){info.textContent="";openDirectAyahPage(hits[0]);return}
+  /* শেষ ধাপে শুধু ব্যঞ্জন-কাঠামো মিলিয়ে — সাধারণ বানানে লেখা মাঝখানের
+     অংশও (যেমন إحداهما বনাম মুসহাফের إِحْدَىٰهُمَا) যেন সরাসরি মিলে যায় */
+  if(!hits.length&&segNorm(q,2).length>=12)hits=findDirectContains(q,function(x){return segNorm(x,2)});
+  if(hits.length===1){info.textContent="";openDirectAyahPage(hits[0],segmentPhraseFor(hits[0],q,voiceSeg));return}
   if(hits.length>1){
-    info.textContent="এই আয়াতটি কুরআনে "+bn(hits.length)+" জায়গায় আছে — কোনটির পৃষ্ঠা খুলবেন, বেছে নিন:";
+    info.textContent="এই আয়াত/অংশটি কুরআনে "+bn(hits.length)+" জায়গায় আছে — কোনটির পৃষ্ঠা খুলবেন, বেছে নিন:";
     renderDirectResults(hits.slice(0,60),box);
     return;
   }
@@ -4618,28 +4815,39 @@ function doDirectAyahSearch(q,info,box){
   });
   scored.sort(function(x,y){return y.score-x.score});
   if(scored.length){
-    info.textContent="হুবহু এই আয়াতটি পাওয়া যায়নি — বানান মিলিয়ে দেখুন। কাছাকাছি আয়াতগুলো থেকে বেছে নিলে সেই পৃষ্ঠাটি টিক-মার্কসহ খুলবে:";
+    info.textContent="হুবহু এই আয়াত/অংশটি পাওয়া যায়নি — বানান মিলিয়ে দেখুন। কাছাকাছি আয়াতগুলো থেকে বেছে নিলে সেই পৃষ্ঠায় খোঁজা অংশে টিক-মার্কসহ খুলবে:";
     renderDirectResults(scored.slice(0,12).map(function(x){return x.e}),box);
   }else{
-    info.textContent="এই আয়াতটি পাওয়া যায়নি — বানান ঠিক করে পুরো আয়াতটি আবার লিখুন। হরকত ছাড়া লিখলেও চলবে।";
+    info.textContent="এই আয়াত/অংশটি পাওয়া যায়নি — বানান ঠিক করে আবার লিখুন বা বলুন। হরকত ছাড়া লিখলেও চলবে, লম্বা আয়াতের মাঝখানের অংশ হলেও চলবে।";
   }
 }
 function renderDirectResults(list,box){
   box.innerHTML=list.map(function(e){
     var s=SURAHS[e.s-1];
-    return '<button class="mush-result" onclick="openDirectAyahByGlobal('+e.g+')" aria-label="'+esc(directInfoText(e))+'">'
+    /* তালিকাতেই খোঁজা অংশটা যে পৃষ্ঠায় আছে সেই পৃষ্ঠা দেখানো হয় —
+       অংশটা আয়াতের শুরুর পৃষ্ঠা থেকে অন্য পৃষ্ঠায় হলেও */
+    var phrase=segmentPhraseFor(e,directLastQuery,directLastVoiceSeg);
+    var loc=(phrase&&window.HAFIZI_LINES)?locateSegmentMarks(e,phrase):null;
+    directSegCache[e.g]={phrase:phrase,loc:loc};
+    var info=directInfoText(e,loc?loc.page:null);
+    return '<button class="mush-result" onclick="openDirectAyahByGlobal('+e.g+')" aria-label="'+esc(info)+'">'
       +'<span class="mr-head"><b>'+bn(e.s)+". "+esc(s[2])+'</b><span class="mr-ayah">আয়াত '+bn(e.a)+'</span></span>'
       +'<span class="mr-ar arabic">'+esc(e.ar)+'</span>'
-      +'<span class="mr-meta">✓ '+esc(directInfoText(e))+'</span>'
+      +'<span class="mr-meta">✓ '+esc(info)+'</span>'
       +'</button>';
   }).join("");
 }
 function openDirectAyahByGlobal(g){
   for(var i=0;i<mushIndex.length;i++){
-    if(mushIndex[i].g===g){openDirectAyahPage(mushIndex[i]);return}
+    if(mushIndex[i].g===g){
+      var c=directSegCache[g];
+      if(c)openDirectAyahPage(mushIndex[i],c.phrase,c.loc,true);
+      else openDirectAyahPage(mushIndex[i],segmentPhraseFor(mushIndex[i],directLastQuery,directLastVoiceSeg));
+      return;
+    }
   }
 }
-function openDirectAyahPage(e){
+function openDirectAyahPage(e,phrase,loc,locReady){
   go("reader");
   showReaderUI(true);
   document.getElementById("mushafPageHost").innerHTML='<div class="loading">হাফেজি মুসহাফের পাতা তৈরি হচ্ছে…</div>';
@@ -4650,10 +4858,24 @@ function openDirectAyahPage(e){
       goBack("mushabbah");
       return;
     }
+    /* টিক-মার্ক খোঁজা অংশের উপরেই: অংশটা যে পৃষ্ঠায় শুরু হয়েছে সেই
+       পৃষ্ঠাটাই খোলে (আয়াতের শুরুর পৃষ্ঠা নয়), অংশের শব্দগুলো হাইলাইট
+       হয় আর অংশের শুরুতেই ✓ টিক বসে। অংশটা কোনো কারণে পৃষ্ঠায় না
+       মিললে আগের মতো আয়াতের লাইনে টিক বসে। */
+    var segLoc=locReady?loc:(phrase?locateSegmentMarks(e,phrase):null);
     mushaf.target=e.g;
     mushaf.tick=e.g;
-    renderMushafPage(pageOfGlobal(e.g),0);
-    toast("✓ "+directInfoText(e));
+    var page;
+    if(segLoc){
+      mushaf.segMarks=segLoc.marks;mushaf.segTickKey=segLoc.tickKey;mushaf.segPages=segLoc.pages;
+      page=segLoc.page;
+    }else{
+      clearMushafSeg();
+      page=pageOfGlobal(e.g);
+    }
+    renderMushafPage(page,0);
+    toast("✓ "+directInfoText(e,segLoc?segLoc.page:null)
+      +(segLoc&&phrase&&phrase!==e.ar?" · খোঁজা অংশে ✓ টিক-মার্ক":""));
   });
 }
 
