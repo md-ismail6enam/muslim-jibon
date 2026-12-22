@@ -9,8 +9,8 @@
    আপডেটের নিয়ম: মূল ফাইলগুলোর একটিও ক্যাশ করা না গেলে নতুন সংস্করণটি চালুই
    হয় না — আগের ভালো সংস্করণটাই চলতে থাকে, তাই আপডেটের কারণে অফলাইন ভাঙে না।
    পুরনো ক্যাশও মোছা হয় কেবল তখনই, যখন নতুন ক্যাশে মূল পেজটি সত্যিই আছে। */
-var SHELL_CACHE = "quran-app-shell-20261222-update62";
-var APP_VERSION = "1.3.50";
+var SHELL_CACHE = "quran-app-shell-20261222-update63";
+var APP_VERSION = "1.3.51";
 
 /* অ্যাপের ভিতরের “আপডেট করুন” বোতাম থেকে বার্তা এলে অপেক্ষমাণ নতুন সংস্করণটি
    সাথে সাথে চালু হয় — এভাবেই ডাউনলোড করা অ্যাপের ভিতর থেকেই আপডেট প্রয়োগ হয় */
@@ -23,6 +23,9 @@ var CORE_FILES = [
   "./quran-ar.js",
   "./quran-bn.js",
   "./quran-hafizi.js",
+  "./dua-data.js",
+  "./qa-data.js",
+  "./name-data.js",
   "./SutonnyMJ-Regular.woff2",
   "./SutonnyMJ-Bold.woff2",
   "./DigitalKhattIndoPak.ttf",
@@ -167,8 +170,12 @@ self.addEventListener("fetch", function (event) {
            পেজটাই আসে — নতুন সংস্করণ প্রকাশ হলেই তা নিজে থেকে পৌঁছে যায় (আগে
            ক্যাশের পুরনো পেজটাই আগে দেওয়া হতো, তাই ইনস্টল করা কপিতে আপডেট
            পৌঁছাত না)। পাওয়া নতুন পেজটি ক্যাশেও রেখে দেওয়া হয়, আর নেটওয়ার্ক
-           ব্যর্থ হলে বা অফলাইনে থাকলে ক্যাশের পেজটাই চলে — অফলাইন আগের মতোই। */
-        return fetch(req).then(function (resp) {
+           ব্যর্থ হলে বা অফলাইনে থাকলে ক্যাশের পেজটাই চলে — অফলাইন আগের মতোই।
+           তবে ধীর নেটে নেটওয়ার্কের জন্য অনন্ত অপেক্ষা নয়: সাড়ে তিন সেকেন্ডে
+           পেজ না এলে ক্যাশের পেজটাই সাথে সাথে খুলে যায় (নেটওয়ার্কের উত্তর
+           পেছনে এসে ক্যাশ হালনাগাদ করে দেয়) — নইলে ধীর নেটে অ্যাপ খুলতেই
+           আটকে গিয়ে "Something went wrong" দেখাত। */
+        var network = fetch(req).then(function (resp) {
           if (resp && resp.ok && !resp.redirected) {
             cache.put(req, resp.clone());
             cache.put("../index.html", resp.clone());
@@ -188,6 +195,13 @@ self.addEventListener("fetch", function (event) {
           }
           return cached.then(function (hit) { return hit || resp; });
         }).catch(function () { return cached; });
+        var slow = new Promise(function (resolve) {
+          setTimeout(function () { resolve(null); }, 3500);
+        });
+        return Promise.race([network, slow]).then(function (resp) {
+          if (resp) return resp;
+          return cached.then(function (hit) { return hit || network; });
+        });
       })
     );
     return;
