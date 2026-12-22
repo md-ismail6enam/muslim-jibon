@@ -63,9 +63,9 @@ function toggleTheme(){
 /* =============== অ্যাপের সংস্করণ (আপডেট সিস্টেম) ===============
    এই দুটি মান sw.js-এর SHELL_CACHE-এর সাথে মিলিয়ে বদলাতে হয় — নতুন সংস্করণ
    প্রকাশ হলেই ব্রাউজার নতুন সার্ভিস ওয়ার্কার পেয়ে আপডেট চিনতে পারে। */
-window.APP_VERSION="1.3.40";
-window.APP_VERSION_BN="১.৩.৪০";
-window.APP_SHELL_VER="quran-app-shell-20261222-update52";
+window.APP_VERSION="1.3.41";
+window.APP_VERSION_BN="১.৩.৪১";
+window.APP_SHELL_VER="quran-app-shell-20261222-update53";
 window.__updReg=null;        /* সার্ভিস ওয়ার্কার রেজিস্ট্রেশন (আপডেট চেকের জন্য) */
 window.__updWaiting=null;    /* ডাউনলোড হয়ে অপেক্ষমাণ নতুন সংস্করণ থাকলে এখানে থাকে */
 window.__updHadController=false;
@@ -852,8 +852,15 @@ nav.bottom button.on::after{content:"";width:26px;height:3px;border-radius:3px;b
 .mush-search-row .search{margin-bottom:0;width:100%;box-sizing:border-box;padding-left:56px;text-align:right;font-size:21px;line-height:1.6}
 .mush-search-btn{flex:none}
 /* সার্চ বক্সের ভিতরে মাইক্রোফোন — চাপ দিলে ভয়েসে আয়াত বলা যাবে */
-.mush-mic-btn{position:absolute;left:7px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:none;border-radius:50%;background:var(--green-800);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0;box-shadow:0 2px 8px rgba(10,77,46,.35)}
-.mush-mic-btn svg{width:21px;height:21px}
+.mush-mic-btn{position:absolute;left:6px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:2px solid var(--gold);border-radius:50%;background:var(--green-800);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0;box-shadow:0 2px 8px rgba(10,77,46,.35);z-index:2}
+.mush-mic-btn svg{width:24px;height:24px}
+/* বড় মাইক্রোফোন বাটন — সার্চ বক্সের ঠিক নিচে, লেখাসহ, যেন চোখে পড়ে।
+   একবার চাপ দিলেই শোনা চালু; চেপে ধরে রাখতে হয় না। */
+.mush-mic-big{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;box-sizing:border-box;margin:0 0 10px;padding:14px 14px;border:2px solid var(--gold);border-radius:14px;background:var(--green-800);color:#fff;font-size:16.5px;font-weight:800;line-height:1.45;text-align:center;cursor:pointer;box-shadow:0 3px 10px rgba(10,77,46,.35)}
+.mush-mic-big svg{width:26px;height:26px;flex:none}
+.mush-mic-big:active{transform:scale(.985)}
+.mush-mic-big.listening{background:#c62828;animation:mushMicPulse 1.1s ease-out infinite}
+@media (prefers-reduced-motion: reduce){.mush-mic-big.listening{animation:none}}
 .mush-mic-btn:active{transform:translateY(-50%) scale(.94)}
 .mush-mic-btn.listening{background:#c62828;animation:mushMicPulse 1.1s ease-out infinite}
 @keyframes mushMicPulse{0%{box-shadow:0 0 0 0 rgba(198,40,40,.45)}100%{box-shadow:0 0 0 15px rgba(198,40,40,0)}}
@@ -1555,7 +1562,8 @@ img{-webkit-user-drag:none}
       </div>
       <button class="btn mush-search-btn" onclick="runMushSearch()">🔍 খুঁজুন</button>
     </div>
-    <p class="mush-voice-status" id="mushVoiceStatus" role="status" aria-live="polite">🎙️ লিখেও খুঁজতে পারবেন, আবার বক্সের ভিতরের মাইক্রোফোনে চাপ দিয়ে আয়াত বললেও হবে — বলা আয়াত কুরআনের হুবহু লেখায় জের-জবর-নুক্তাসহ বসবে। (ভয়েসের জন্য ইন্টারনেট লাগবে)</p>
+    <button type="button" class="mush-mic-big" id="mushMicBigBtn" onclick="toggleMushVoice()" aria-label="মাইক্রোফোনে আয়াত বলুন — একবার চাপ দিলেই চালু হবে" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/></svg><span id="mushMicBigLabel">🎙️ মাইক্রোফোনে আয়াত বলুন — একবার চাপ দিলেই চালু হবে, চেপে ধরে রাখতে হবে না</span></button>
+    <p class="mush-voice-status" id="mushVoiceStatus" role="status" aria-live="polite">🎙️ লিখেও খুঁজতে পারবেন, আবার মাইক্রোফোন বাটনে একবার চাপ দিয়ে আয়াত বললেও হবে — চেপে ধরে রাখতে হবে না। বলা শেষ হলে নিজে নিজেই হয়ে যাবে; চাইলে আবার মাইক্রোফোনে বা “খুঁজুন”-এ চাপ দিলেও হবে। বলা আয়াত কুরআনের হুবহু লেখায় জের-জবর-নুক্তাসহ বসবে। (ভয়েসের জন্য ইন্টারনেট লাগবে)</p>
     <p style="margin:2px 2px 6px;font-weight:700;font-size:14.5px;color:var(--muted)">জনপ্রিয় শব্দ — এক চাপেই ফলাফল:</p>
     <div class="chips" id="mushChips"></div>
     <div class="mush-count" id="mushCount" role="status" aria-live="polite"></div>
@@ -4013,17 +4021,31 @@ function mushChip(btn){
    কুরআনের মূল লেখা থেকে হরকতসহ কেটে বসানো হয়। মিল একদম না পেলে বক্সে অস্পষ্ট লেখা বসানো হয় না,
    শুধু আবার স্পষ্ট করে বলতে বলা হয়। */
 var mushRec=null,mushListening=false,mushVoiceDone=false,mushVoiceErrored=false;
+/* একবার চাপেই চালু — চেপে ধরে রাখতে হয় না। বলা থামলে নিজে নিজেই শেষ হয়ে
+   সার্চ হবে; চাইলে আবার মাইক্রোফোনে চাপ দিলে বা “খুঁজুন” চাপলেও তখনই শেষ হয়ে সার্চ হবে। */
+var mushHeardParts=[],mushHeardInterim="",mushLastAlts=[],mushSilenceTimer=null,mushVoiceApplied=false;
+var MUSH_MIC_HINT="🎙️ লিখেও খুঁজতে পারবেন, আবার মাইক্রোফোন বাটনে একবার চাপ দিয়ে আয়াত বললেও হবে — চেপে ধরে রাখতে হবে না। বলা শেষ হলে নিজে নিজেই হয়ে যাবে; চাইলে আবার মাইক্রোফোনে বা “খুঁজুন”-এ চাপ দিলেও হবে। বলা আয়াত কুরআনের হুবহু লেখায় জের-জবর-নুক্তাসহ বসবে। (ভয়েসের জন্য ইন্টারনেট লাগবে)";
 function mushVoiceStatus(msg){
   var el=document.getElementById("mushVoiceStatus");
   if(el)el.textContent=msg;
 }
 function setMushMicUI(on){
   var btn=document.getElementById("mushMicBtn");
-  if(!btn)return;
-  btn.classList.toggle("listening",on);
-  btn.setAttribute("aria-pressed",on?"true":"false");
-  btn.setAttribute("aria-label",on?"শোনা বন্ধ করুন":"মাইক্রোফোনে আয়াত বলুন");
-  btn.title=on?"শোনা বন্ধ করুন":"মাইক্রোফোনে আয়াত বলুন";
+  if(btn){
+    btn.classList.toggle("listening",on);
+    btn.setAttribute("aria-pressed",on?"true":"false");
+    btn.setAttribute("aria-label",on?"শোনা শেষ করে খুঁজুন":"মাইক্রোফোনে আয়াত বলুন — একবার চাপ দিলেই চালু হবে");
+    btn.title=on?"শোনা শেষ করে খুঁজুন":"মাইক্রোফোনে আয়াত বলুন";
+  }
+  var big=document.getElementById("mushMicBigBtn"),lbl=document.getElementById("mushMicBigLabel");
+  if(big){
+    big.classList.toggle("listening",on);
+    big.setAttribute("aria-pressed",on?"true":"false");
+    big.setAttribute("aria-label",on?"শুনছি — বলা শেষ হলে আবার চাপ দিন":"মাইক্রোফোনে আয়াত বলুন — একবার চাপ দিলেই চালু হবে");
+  }
+  if(lbl)lbl.textContent=on
+    ?"🔴 শুনছি… আয়াতটি বলুন — বলা শেষ হলে আবার এই বাটনে বা “খুঁজুন”-এ চাপ দিন (থামলেই নিজে নিজেও হয়ে যাবে)"
+    :"🎙️ মাইক্রোফোনে আয়াত বলুন — একবার চাপ দিলেই চালু হবে, চেপে ধরে রাখতে হবে না";
 }
 /* শোনা লেখা পরিষ্কার করা: উর্দু হরফ থাকলে আরবি হরফে বদলে দেওয়া, বাকি সব বাদ */
 function cleanVoiceArabic(s){
@@ -4203,63 +4225,106 @@ function applyMushVoice(transcripts){
     mushVoiceStatus("🎙️ কথাটা কোনো আয়াতের সাথে স্পষ্ট মেলেনি, তাই বক্সে কিছু বসানো হয়নি। মাইক্রোফোনে আবার চাপ দিয়ে ধীরে-স্পষ্ট করে আয়াতটি বলুন — হুবহু আয়াত জের-জবরসহ বসবে।");
   });
 }
-function toggleMushVoice(){
-  if(mushListening){
-    if(mushRec)try{mushRec.stop()}catch(e){}
-    return;
+/* শোনা কথার সম্ভাব্য রূপগুলো — মূলটা আগে, তারপর শেষ অংশের বিকল্প শোনাগুলো */
+function mushHeardCandidates(){
+  var base=mushHeardParts.join(" ").trim();
+  var full=(base+" "+mushHeardInterim).trim();
+  var out=[];
+  if(full)out.push(full);
+  if(mushLastAlts.length>1&&mushHeardParts.length){
+    var head=mushHeardParts.slice(0,-1).join(" ").trim();
+    for(var i=1;i<mushLastAlts.length;i++){
+      var v=(head+" "+mushLastAlts[i]).trim();
+      if(v&&out.indexOf(v)===-1)out.push(v);
+    }
   }
+  return out;
+}
+/* শোনা শেষ করা — তিনভাবেই হয়: (১) বলা থামলে নিজে নিজে, (২) আবার মাইক্রোফোনে
+   চাপ দিলে, (৩) “খুঁজুন”-এ চাপ দিলে। শেষ হলেই শোনা আয়াত বসে সার্চ চলে। */
+function finishMushVoice(){
+  if(!mushListening)return;
+  clearTimeout(mushSilenceTimer);mushSilenceTimer=null;
+  mushListening=false;setMushMicUI(false);
+  if(mushRec)try{mushRec.stop()}catch(e){}
+  var cands=mushHeardCandidates();
+  if(cands.length&&!mushVoiceApplied){
+    mushVoiceApplied=true;mushVoiceDone=true;
+    applyMushVoice(cands);
+  }else if(!cands.length&&!mushVoiceErrored){
+    mushVoiceStatus("🎙️ কিছু শোনা যায়নি — মাইক্রোফোনে একবার চাপ দিয়ে আয়াতটি বলুন। চেপে ধরে রাখতে হবে না।");
+  }
+}
+function toggleMushVoice(){
+  /* শুনতে থাকলে আবার চাপ = বলা শেষ, তখনই আয়াত বসে সার্চ হবে */
+  if(mushListening){finishMushVoice();return}
   var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(!SR){
     mushVoiceStatus("🎙️ এই ফোন/ব্রাউজারে ভয়েসে বলার সুবিধা নেই — লিখে খুঁজুন, অথবা Chrome ব্রাউজারে খুলে মাইক্রোফোন ব্যবহার করুন।");
     return;
   }
-  mushVoiceDone=false;mushVoiceErrored=false;
+  mushVoiceDone=false;mushVoiceErrored=false;mushVoiceApplied=false;
+  mushHeardParts=[];mushHeardInterim="";mushLastAlts=[];
+  clearTimeout(mushSilenceTimer);mushSilenceTimer=null;
   mushRec=new SR();
   mushRec.lang="ar-SA"; /* আরবি — উর্দু নয় */
   mushRec.interimResults=true;
-  mushRec.continuous=false;
+  mushRec.continuous=true; /* একবার চাপেই চলতে থাকবে — চেপে ধরে রাখতে হবে না */
   mushRec.maxAlternatives=5;
   mushRec.onstart=function(){
     mushListening=true;setMushMicUI(true);
-    mushVoiceStatus("🎙️ শুনছি… আয়াতটি বলুন। বলা শেষ হলে নিজে নিজেই বসে যাবে; থামাতে আবার মাইক্রোফোনে চাপ দিন।");
+    mushVoiceStatus("🎙️ শুনছি… আয়াতটি বলুন। চেপে ধরে রাখতে হবে না — বলা শেষ হলে নিজে নিজেই বসে সার্চ হবে; চাইলে আবার মাইক্রোফোনে বা “খুঁজুন”-এ চাপ দিন।");
   };
   mushRec.onresult=function(ev){
-    var interim="",alts=null;
+    var interim="";
     for(var i=ev.resultIndex;i<ev.results.length;i++){
       var r=ev.results[i];
       if(r.isFinal){
-        alts=[];
-        for(var j=0;j<r.length;j++)alts.push(r[j].transcript);
+        mushHeardParts.push(r[0].transcript);
+        mushLastAlts=[];
+        for(var j=0;j<r.length;j++)mushLastAlts.push(r[j].transcript);
       }else{
         interim+=r[0].transcript;
       }
     }
-    if(alts&&alts.length){
-      mushVoiceDone=true;
-      applyMushVoice(alts);
-    }else if(interim){
-      /* শোনার মাঝের লেখা বক্সে বসে না (হরকতছাড়া থাকে বলে) — শুধু অবস্থা লাইনে দেখায়,
-         বলা শেষ হলে বক্সে কুরআনের হুবহু হরকতসহ আয়াতই বসে */
-      var c=cleanVoiceArabic(interim);
-      if(c)mushVoiceStatus("🎙️ শুনছি… "+c);
-    }
+    mushHeardInterim=interim;
+    /* শোনার মাঝের লেখা বক্সে বসে না (হরকতছাড়া থাকে বলে) — শুধু অবস্থা লাইনে দেখায়,
+       বলা শেষ হলে বক্সে কুরআনের হুবহু হরকতসহ আয়াতই বসে */
+    var heard=cleanVoiceArabic((mushHeardParts.join(" ")+" "+interim).trim());
+    if(heard)mushVoiceStatus("🎙️ শুনছি… "+heard);
+    /* বলা থামলেই (আড়াই সেকেন্ডের মতো চুপ থাকলেই) নিজে নিজে শেষ হয়ে সার্চ হবে */
+    clearTimeout(mushSilenceTimer);
+    mushSilenceTimer=setTimeout(finishMushVoice,2600);
   };
   mushRec.onerror=function(ev){
-    mushVoiceErrored=true;
     if(ev.error==="not-allowed"||ev.error==="service-not-allowed"){
-      mushVoiceStatus("🎙️ মাইক্রোফোনের অনুমতি দেওয়া হয়নি — অনুমতি চাইলে “Allow” চাপ দিন, তারপর আবার মাইক্রোফোনে চাপ দিয়ে আয়াত বলুন।");
-    }else if(ev.error==="no-speech"){
-      mushVoiceStatus("🎙️ কিছু শোনা যায়নি — মাইক্রোফোনে আবার চাপ দিয়ে আয়াতটি বলুন।");
+      mushVoiceErrored=true;
+      mushVoiceStatus("🎙️ মাইক্রোফোনের অনুমতি দেওয়া হয়নি — অনুমতি চাইলে “Allow” চাপ দিন, তারপর আবার মাইক্রোফোনে একবার চাপ দিয়ে আয়াত বলুন।");
     }else if(ev.error==="network"){
+      mushVoiceErrored=true;
       mushVoiceStatus("🎙️ ভয়েস শোনার জন্য ইন্টারনেট লাগে — ইন্টারনেট চালু করে আবার চেষ্টা করুন। লিখে খোঁজা অফলাইনেই চলবে।");
-    }else if(ev.error!=="aborted"){
+    }else if(ev.error==="no-speech"){
+      if(!mushHeardCandidates().length){
+        mushVoiceErrored=true;
+        mushVoiceStatus("🎙️ কিছু শোনা যায়নি — মাইক্রোফোনে একবার চাপ দিয়ে আয়াতটি বলুন। চেপে ধরে রাখতে হবে না।");
+      }
+    }else if(ev.error!=="aborted"&&!mushHeardCandidates().length){
+      mushVoiceErrored=true;
       mushVoiceStatus("🎙️ ভয়েস শোনা যায়নি — আরেকবার মাইক্রোফোনে চাপ দিয়ে চেষ্টা করুন, অথবা লিখে খুঁজুন।");
     }
   };
   mushRec.onend=function(){
+    clearTimeout(mushSilenceTimer);mushSilenceTimer=null;
+    var wasListening=mushListening;
     mushListening=false;setMushMicUI(false);
-    if(!mushVoiceDone&&!mushVoiceErrored){
-      mushVoiceStatus("🎙️ লিখেও খুঁজতে পারবেন, আবার বক্সের ভিতরের মাইক্রোফোনে চাপ দিয়ে আয়াত বললেও হবে — বলা আয়াত কুরআনের হুবহু লেখায় জের-জবর-নুক্তাসহ বসবে। (ভয়েসের জন্য ইন্টারনেট লাগবে)");
+    if(mushVoiceApplied||mushVoiceDone)return;
+    var cands=mushHeardCandidates();
+    if(cands.length){
+      /* ব্রাউজার নিজে থামিয়ে দিলেও শোনা আয়াতটা বসে সার্চ হবে */
+      mushVoiceApplied=true;mushVoiceDone=true;
+      applyMushVoice(cands);
+    }else if(!mushVoiceErrored&&wasListening){
+      mushVoiceStatus(MUSH_MIC_HINT);
     }
   };
   try{mushRec.start()}catch(e){
@@ -4268,6 +4333,8 @@ function toggleMushVoice(){
   }
 }
 function runMushSearch(){
+  /* শুনতে থাকা অবস্থায় “খুঁজুন” চাপলে শোনা শেষ হয়ে বলা আয়াতটাই বসে সার্চ হবে */
+  if(mushListening){finishMushVoice();return}
   var raw=(document.getElementById("mushQuery").value||"").trim();
   var cnt=document.getElementById("mushCount"),box=document.getElementById("mushResults"),more=document.getElementById("mushMore");
   if(!raw){cnt.textContent="";more.style.display="none";mushResults=[];box.innerHTML='<div class="surah-list-empty">উপরে আরবি শব্দ বা বাক্যাংশ লিখুন — যেমন <span class="arabic" style="font-size:19px">الحمد لله</span><br><span style="font-size:14px">পুরো কুরআনের ৬,২৩৬ আয়াতের ভেতর থেকে সেই শব্দ আছে এমন সব আয়াত এখানে এক লিস্টে আসবে। যেকোনো ফলাফলে চাপ দিলে সেই সূরার সেই আয়াতে নিয়ে যাওয়া হবে।</span></div>';return}
