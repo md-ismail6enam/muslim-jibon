@@ -63,9 +63,9 @@ function toggleTheme(){
 /* =============== অ্যাপের সংস্করণ (আপডেট সিস্টেম) ===============
    এই দুটি মান sw.js-এর SHELL_CACHE-এর সাথে মিলিয়ে বদলাতে হয় — নতুন সংস্করণ
    প্রকাশ হলেই ব্রাউজার নতুন সার্ভিস ওয়ার্কার পেয়ে আপডেট চিনতে পারে। */
-window.APP_VERSION="1.3.43";
-window.APP_VERSION_BN="১.৩.৪৩";
-window.APP_SHELL_VER="quran-app-shell-20261222-update55";
+window.APP_VERSION="1.3.44";
+window.APP_VERSION_BN="১.৩.৪৪";
+window.APP_SHELL_VER="quran-app-shell-20261222-update56";
 window.__updReg=null;        /* সার্ভিস ওয়ার্কার রেজিস্ট্রেশন (আপডেট চেকের জন্য) */
 window.__updWaiting=null;    /* ডাউনলোড হয়ে অপেক্ষমাণ নতুন সংস্করণ থাকলে এখানে থাকে */
 window.__updHadController=false;
@@ -1573,6 +1573,7 @@ img{-webkit-user-drag:none}
     </div>
     <button type="button" class="mush-mic-big" id="mushMicBigBtn" onclick="toggleMushVoice()" aria-label="মাইক্রোফোনে আয়াত বলুন — একবার চাপ দিলেই চালু হবে" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/></svg><span id="mushMicBigLabel">🎙️ মাইক্রোফোনে আয়াত বলুন — একবার চাপ দিলেই চালু হবে, চেপে ধরে রাখতে হবে না</span></button>
     <p class="mush-voice-status" id="mushVoiceStatus" role="status" aria-live="polite">🎙️ লিখেও খুঁজতে পারবেন, আবার মাইক্রোফোন বাটনে একবার চাপ দিয়ে আয়াত বললেও হবে — চেপে ধরে রাখতে হবে না। বলা শেষ হলে নিজে নিজেই হয়ে যাবে; চাইলে আবার মাইক্রোফোনে বা “খুঁজুন”-এ চাপ দিলেও হবে। বলা আয়াত কুরআনের হুবহু লেখায় জের-জবর-নুক্তাসহ বসবে। (ভয়েসের জন্য ইন্টারনেট লাগবে)</p>
+    <button type="button" class="mush-mic-big" id="mushChromeBtn" style="display:none" onclick="openMicInChrome()">🌐 Chrome-এ খুলে মাইক্রোফোন ব্যবহার করুন</button>
     <p style="margin:2px 2px 6px;font-weight:700;font-size:14.5px;color:var(--muted)">জনপ্রিয় শব্দ — এক চাপেই ফলাফল:</p>
     <div class="chips" id="mushChips"></div>
     <div class="mush-count" id="mushCount" role="status" aria-live="polite"></div>
@@ -1601,6 +1602,7 @@ img{-webkit-user-drag:none}
         </div>
         <button type="button" class="mush-mic-big" id="mushDirectMicBigBtn" onclick="toggleMushVoice('direct')" aria-label="মাইক্রোফোনে আয়াত বলুন — একবার চাপ দিলেই চালু হবে" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/></svg><span id="mushDirectMicBigLabel">🎙️ মাইক্রোফোনে আয়াত বলুন — একবার চাপ দিলেই চালু হবে, চেপে ধরে রাখতে হবে না</span></button>
         <p class="mush-voice-status" id="mushDirectVoiceStatus" role="status" aria-live="polite">🎙️ লিখেও খুঁজতে পারবেন, আবার মাইক্রোফোন বাটনে একবার চাপ দিয়ে আয়াত বললেও হবে — চেপে ধরে রাখতে হবে না। বলা শেষ হলে নিজে নিজেই আয়াতের পৃষ্ঠা খুলে যাবে; চাইলে আবার মাইক্রোফোনে বা “আয়াতের পৃষ্ঠাটি খুলুন”-এ চাপ দিলেও হবে। বলা আয়াত কুরআনের হুবহু লেখায় জের-জবর-নুক্তাসহ বসবে। (ভয়েসের জন্য ইন্টারনেট লাগবে)</p>
+        <button type="button" class="mush-mic-big" id="mushDirectChromeBtn" style="display:none" onclick="openMicInChrome()">🌐 Chrome-এ খুলে মাইক্রোফোন ব্যবহার করুন</button>
         <button class="btn mush-direct-open" onclick="openDirectAyah()">✅ আয়াতের পৃষ্ঠাটি খুলুন</button>
         <p class="mush-direct-info" id="mushDirectInfo" role="status" aria-live="polite"></p>
         <div id="mushDirectResults"></div>
@@ -4299,13 +4301,48 @@ function mushHeardCandidates(){
   }
   return out;
 }
+/* =============== মাইক্রোফোন কেন কাজ করছিল না — মূল কারণ ও সমাধান ===============
+   (১) ইনস্টল করা APK অ্যাপের ভিতরের WebView-তে ব্রাউজারের ভয়েস-শোনার
+       সুবিধা (webkitSpeechRecognition) থাকেই না, আর APK-তে মাইক্রোফোনের
+       অনুমতিও (RECORD_AUDIO) নেই — তাই অ্যাপের ভিতরে মাইকে চাপ দিলে কিছুই
+       হতো না। সেখানে এখন পরিষ্কার বার্তাসহ Chrome-এ খোলার বাটন আসে
+       (Chrome-এ ভয়েস শোনা যায়), আর ভবিষ্যতের APK-তে নেটিভ ভয়েস ব্রিজ
+       (window.QuranAppNative.startVoice) থাকলে এই পেজ নিজে থেকেই সেটা
+       ব্যবহার করবে — তখন অ্যাপের ভিতরেই মাইক চলবে।
+   (২) Chrome-এও শোনা মাঝপথে নিজে নিজে বন্ধ হয়ে যেত: continuous=true
+       দিলেও Android Chrome এক বাক্য পরেই, বা বলা শুরু করতে একটু দেরি
+       হলেই (no-speech) শোনা শেষ করে দিত, আর পেজ নীরবে আগের অবস্থায়
+       ফিরে যেত — আয়াত বলা হলেও কিছুই উঠত না। এখন একবার চাপ দিলে
+       পুরো একটি "শোনার সেশন" খোলে: ব্রাউজার মাঝপথে থামিয়ে দিলে শোনা
+       নিজে নিজে আবার চালু হয়, বলা থামলে (২.৬ সেকেন্ড চুপ) বা আবার
+       মাইক/খুঁজুনে চাপ দিলেই শেষ হয়ে আয়াত বসে সার্চ/পৃষ্ঠা খোলে। */
+var mushVoiceSession=0;      /* প্রতিটি শোনার সেশনের নম্বর — পুরনো ইভেন্ট বাদ দিতে */
+var mushVoiceOpen=false;     /* সেশন খোলা আছে কিনা (ব্রাউজার থামলেও সেশন থাকে) */
+var mushVoiceDeadline=0;     /* এই সময়ের পর আর নিজে নিজে আবার চালু হবে না */
+var mushVoiceRestarts=0;     /* সেশনের ভিতরে কতবার নিজে নিজে আবার চালু হলো */
+var mushVoiceNetRetries=0;   /* network ত্রুটিতে কতবার আবার চেষ্টা হলো */
+var mushVoicePendingError="";/* onerror-এ পাওয়া ত্রুটি — onend-এ সিদ্ধান্ত হয় */
+var mushVoiceRestartTimer=null;
+function mushListeningStatus(){
+  mushVoiceStatus(mushVoiceTarget==="direct"
+    ?"🎙️ শুনছি… আয়াতটি বলুন। চেপে ধরে রাখতে হবে না — বলা শেষ হলে নিজে নিজেই বসে আয়াতের পৃষ্ঠা খুলে যাবে; চাইলে আবার মাইক্রোফোনে বা “আয়াতের পৃষ্ঠাটি খুলুন”-এ চাপ দিন।"
+    :"🎙️ শুনছি… আয়াতটি বলুন। চেপে ধরে রাখতে হবে না — বলা শেষ হলে নিজে নিজেই বসে সার্চ হবে; চাইলে আবার মাইক্রোফোনে বা “খুঁজুন”-এ চাপ দিন।");
+}
+function mushVoiceCleanupUI(){
+  mushListening=false;setMushMicUI(false);
+}
 /* শোনা শেষ করা — তিনভাবেই হয়: (১) বলা থামলে নিজে নিজে, (২) আবার মাইক্রোফোনে
    চাপ দিলে, (৩) “খুঁজুন”-এ চাপ দিলে। শেষ হলেই শোনা আয়াত বসে সার্চ চলে। */
 function finishMushVoice(){
-  if(!mushListening)return;
+  if(!mushListening&&!mushVoiceOpen)return;
+  mushVoiceOpen=false;
   clearTimeout(mushSilenceTimer);mushSilenceTimer=null;
-  mushListening=false;setMushMicUI(false);
+  clearTimeout(mushVoiceRestartTimer);mushVoiceRestartTimer=null;
+  mushVoiceCleanupUI();
   if(mushRec)try{mushRec.stop()}catch(e){}
+  if(window.QuranAppNative&&typeof window.QuranAppNative.stopVoice==="function"){
+    try{window.QuranAppNative.stopVoice()}catch(e){}
+  }
   var cands=mushHeardCandidates();
   if(cands.length&&!mushVoiceApplied){
     mushVoiceApplied=true;mushVoiceDone=true;
@@ -4314,35 +4351,93 @@ function finishMushVoice(){
     mushVoiceStatus("🎙️ কিছু শোনা যায়নি — মাইক্রোফোনে একবার চাপ দিয়ে আয়াতটি বলুন। চেপে ধরে রাখতে হবে না।");
   }
 }
-function toggleMushVoice(target){
-  /* শুনতে থাকলে আবার চাপ = বলা শেষ, তখনই আয়াত বসে সার্চ/পৃষ্ঠা খোলা হবে */
-  if(mushListening){finishMushVoice();return}
-  mushVoiceTarget=target==="direct"?"direct":"mush";
-  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SR){
-    mushVoiceStatus("🎙️ এই ফোন/ব্রাউজারে ভয়েসে বলার সুবিধা নেই — লিখে খুঁজুন, অথবা Chrome ব্রাউজারে খুলে মাইক্রোফোন ব্যবহার করুন।");
-    return;
-  }
-  mushVoiceDone=false;mushVoiceErrored=false;mushVoiceApplied=false;
-  mushHeardParts=[];mushHeardInterim="";mushLastAlts=[];
+/* অপশন বদলালে শোনা পুরোপুরি বন্ধ — অন্য প্যানেলে গিয়ে হঠাৎ সার্চ হবে না */
+function cancelMushVoice(){
+  mushVoiceOpen=false;mushVoiceSession++;
   clearTimeout(mushSilenceTimer);mushSilenceTimer=null;
-  mushRec=new SR();
-  mushRec.lang="ar-SA"; /* আরবি — উর্দু নয় */
-  mushRec.interimResults=true;
-  mushRec.continuous=true; /* একবার চাপেই চলতে থাকবে — চেপে ধরে রাখতে হবে না */
-  mushRec.maxAlternatives=5;
-  mushRec.onstart=function(){
+  clearTimeout(mushVoiceRestartTimer);mushVoiceRestartTimer=null;
+  mushVoiceApplied=true;mushVoiceDone=true;
+  mushVoiceCleanupUI();
+  if(mushRec)try{mushRec.abort()}catch(e){}
+  if(window.QuranAppNative&&typeof window.QuranAppNative.stopVoice==="function"){
+    try{window.QuranAppNative.stopVoice()}catch(e){}
+  }
+}
+/* শোনা অংশ জমা করা — Android Chrome মাঝে মাঝে একই অংশ দুইবার পাঠায়,
+   তাই হুবহু একই অংশ আবার এলে দ্বিতীয়বার জমা হয় না */
+function mushHeardPush(text){
+  var t=(text||"").trim();if(!t)return;
+  var last=mushHeardParts.length?mushHeardParts[mushHeardParts.length-1].trim():"";
+  if(cleanVoiceArabic(t)&&cleanVoiceArabic(t)===cleanVoiceArabic(last))return;
+  mushHeardParts.push(t);
+}
+function mushHeardShown(){
+  var heard=cleanVoiceArabic((mushHeardParts.join(" ")+" "+mushHeardInterim).trim());
+  if(heard)mushVoiceStatus("🎙️ শুনছি… "+heard);
+  /* কিছু শোনা গেলেই সেশনের সময় বাড়ে — লম্বা আয়াত মাঝপথে কেটে যাবে না */
+  mushVoiceDeadline=Math.max(mushVoiceDeadline,Date.now()+30000);
+  clearTimeout(mushSilenceTimer);
+  mushSilenceTimer=setTimeout(finishMushVoice,2600);
+}
+/* APK-র নেটিভ ভয়েস ব্রিজ (ভবিষ্যৎ APK-তে থাকলে): পেজ
+   QuranAppNative.startVoice("mush"|"direct") ডাকে, নেটিভ দিক
+   QuranAppVoiceResult(লেখা, isFinal) / QuranAppVoiceError(কোড) ডাকে */
+window.QuranAppVoiceResult=function(text,isFinal){
+  if(!mushVoiceOpen)return;
+  if(isFinal){mushHeardPush(text);mushHeardInterim=""}
+  else mushHeardInterim=text||"";
+  mushHeardShown();
+};
+window.QuranAppVoiceError=function(code){
+  if(!mushVoiceOpen)return;
+  mushVoiceOpen=false;mushVoiceErrored=true;mushVoiceCleanupUI();
+  if(code==="not-allowed"||code==="permission"){
+    mushVoiceStatus("🎙️ মাইক্রোফোনের অনুমতি দেওয়া হয়নি — অনুমতি চাইলে “Allow” চাপ দিন, তারপর আবার মাইক্রোফোনে একবার চাপ দিয়ে আয়াত বলুন।");
+  }else if(code==="network"){
+    mushVoiceStatus("🎙️ ভয়েস শোনার জন্য ইন্টারনেট লাগে — ইন্টারনেট চালু করে আবার চেষ্টা করুন। লিখে খোঁজা অফলাইনেই চলবে।");
+  }else{
+    mushVoiceStatus("🎙️ ভয়েস শোনা যায়নি — আরেকবার মাইক্রোফোনে চাপ দিয়ে চেষ্টা করুন, অথবা লিখে খুঁজুন।");
+  }
+};
+/* এই ব্রাউজার/অ্যাপের ভিতরে ভয়েস শোনার সুবিধা না থাকলে (যেমন APK-র
+   WebView) মৃত বার্তা না দিয়ে Chrome-এ খোলার বাটন দেখানো হয় — Chrome-এ
+   একই পেজে মাইক্রোফোন কাজ করে, সরাসরি মুশাব্বাহ পেজেই খুলবে */
+function showMicChromeFallback(){
+  mushVoiceStatus("🎙️ এই অ্যাপ/ব্রাউজারের ভিতরে ভয়েস শোনার সুবিধা নেই, তাই এখানে মাইক্রোফোন চলবে না। নিচের বাটনে চাপ দিলে একই অ্যাপ Chrome ব্রাউজারে খুলবে — সেখানে মাইক্রোফোনে আয়াত বলা যাবে। লিখে খোঁজা এখানেই আগের মতো চলবে।");
+  var btn=document.getElementById(mushVoiceTarget==="direct"?"mushDirectChromeBtn":"mushChromeBtn");
+  if(btn)btn.style.display="flex";
+}
+function openMicInChrome(){
+  var url=(window.LIVE_APP_URL||"https://md-ismail6enam.github.io/muslim-jibon")
+    +"/#v="+(mushVoiceTarget==="direct"?"mushabbah-direct":"mushabbah");
+  try{location.href="googlechrome://navigate?url="+encodeURIComponent(url)}catch(e){}
+  setTimeout(function(){
+    if(document.visibilityState==="visible"){
+      mushVoiceStatus("🎙️ Chrome নিজে থেকে না খুললে Chrome ব্রাউজার খুলে এই লিংকটি লিখুন: "+url+" — সেখানে মুশাব্বাহ পেজে মাইক্রোফোনে আয়াত বলা যাবে।");
+    }
+  },1600);
+}
+function startMushRec(session){
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR||session!==mushVoiceSession||!mushVoiceOpen)return;
+  mushVoicePendingError="";
+  var rec=new SR();mushRec=rec;
+  rec.lang="ar-SA"; /* আরবি — উর্দু নয় */
+  rec.interimResults=true;
+  rec.continuous=true; /* একবার চাপেই চলতে থাকবে — চেপে ধরে রাখতে হবে না */
+  rec.maxAlternatives=5;
+  rec.onstart=function(){
+    if(session!==mushVoiceSession||!mushVoiceOpen)return;
     mushListening=true;setMushMicUI(true);
-    mushVoiceStatus(mushVoiceTarget==="direct"
-      ?"🎙️ শুনছি… আয়াতটি বলুন। চেপে ধরে রাখতে হবে না — বলা শেষ হলে নিজে নিজেই বসে আয়াতের পৃষ্ঠা খুলে যাবে; চাইলে আবার মাইক্রোফোনে বা “আয়াতের পৃষ্ঠাটি খুলুন”-এ চাপ দিন।"
-      :"🎙️ শুনছি… আয়াতটি বলুন। চেপে ধরে রাখতে হবে না — বলা শেষ হলে নিজে নিজেই বসে সার্চ হবে; চাইলে আবার মাইক্রোফোনে বা “খুঁজুন”-এ চাপ দিন।");
+    if(!mushHeardParts.length&&!mushHeardInterim)mushListeningStatus();
   };
-  mushRec.onresult=function(ev){
+  rec.onresult=function(ev){
+    if(session!==mushVoiceSession||!mushVoiceOpen)return;
     var interim="";
     for(var i=ev.resultIndex;i<ev.results.length;i++){
       var r=ev.results[i];
       if(r.isFinal){
-        mushHeardParts.push(r[0].transcript);
+        mushHeardPush(r[0].transcript);
         mushLastAlts=[];
         for(var j=0;j<r.length;j++)mushLastAlts.push(r[j].transcript);
       }else{
@@ -4352,48 +4447,105 @@ function toggleMushVoice(target){
     mushHeardInterim=interim;
     /* শোনার মাঝের লেখা বক্সে বসে না (হরকতছাড়া থাকে বলে) — শুধু অবস্থা লাইনে দেখায়,
        বলা শেষ হলে বক্সে কুরআনের হুবহু হরকতসহ আয়াতই বসে */
-    var heard=cleanVoiceArabic((mushHeardParts.join(" ")+" "+interim).trim());
-    if(heard)mushVoiceStatus("🎙️ শুনছি… "+heard);
-    /* বলা থামলেই (আড়াই সেকেন্ডের মতো চুপ থাকলেই) নিজে নিজে শেষ হয়ে সার্চ হবে */
-    clearTimeout(mushSilenceTimer);
-    mushSilenceTimer=setTimeout(finishMushVoice,2600);
+    mushHeardShown();
   };
-  mushRec.onerror=function(ev){
-    if(ev.error==="not-allowed"||ev.error==="service-not-allowed"){
-      mushVoiceErrored=true;
-      mushVoiceStatus("🎙️ মাইক্রোফোনের অনুমতি দেওয়া হয়নি — অনুমতি চাইলে “Allow” চাপ দিন, তারপর আবার মাইক্রোফোনে একবার চাপ দিয়ে আয়াত বলুন।");
-    }else if(ev.error==="network"){
-      mushVoiceErrored=true;
-      mushVoiceStatus("🎙️ ভয়েস শোনার জন্য ইন্টারনেট লাগে — ইন্টারনেট চালু করে আবার চেষ্টা করুন। লিখে খোঁজা অফলাইনেই চলবে।");
-    }else if(ev.error==="no-speech"){
-      if(!mushHeardCandidates().length){
-        mushVoiceErrored=true;
-        mushVoiceStatus("🎙️ কিছু শোনা যায়নি — মাইক্রোফোনে একবার চাপ দিয়ে আয়াতটি বলুন। চেপে ধরে রাখতে হবে না।");
+  rec.onerror=function(ev){
+    if(session!==mushVoiceSession)return;
+    mushVoicePendingError=ev.error||"";
+  };
+  rec.onend=function(){
+    if(session!==mushVoiceSession)return;
+    if(!mushVoiceOpen||mushVoiceApplied||mushVoiceDone)return;
+    var err=mushVoicePendingError;mushVoicePendingError="";
+    if(err==="not-allowed"||err==="service-not-allowed"){
+      mushVoiceOpen=false;mushVoiceErrored=true;mushVoiceCleanupUI();
+      mushVoiceStatus("🎙️ মাইক্রোফোনের অনুমতি দেওয়া হয়নি — অনুমতি চাইলে “Allow” চাপ দিন। আগে “Block” করে থাকলে Chrome-এর সাইট সেটিংস থেকে মাইক্রোফোন Allow করে আবার মাইকে চাপ দিন।");
+      return;
+    }
+    if(err==="network"){
+      mushVoiceNetRetries++;
+      if(mushVoiceNetRetries>3){
+        mushVoiceOpen=false;mushVoiceErrored=true;mushVoiceCleanupUI();
+        if(mushHeardCandidates().length){finishMushVoice();return}
+        mushVoiceStatus("🎙️ ভয়েস শোনার জন্য ইন্টারনেট লাগে — ইন্টারনেট চালু করে আবার চেষ্টা করুন। লিখে খোঁজা অফলাইনেই চলবে।");
+        return;
       }
-    }else if(ev.error!=="aborted"&&!mushHeardCandidates().length){
-      mushVoiceErrored=true;
-      mushVoiceStatus("🎙️ ভয়েস শোনা যায়নি — আরেকবার মাইক্রোফোনে চাপ দিয়ে চেষ্টা করুন, অথবা লিখে খুঁজুন।");
+    }
+    /* ব্রাউজার নিজে থামিয়ে দিলেও সেশন শেষ নয় — সময় থাকলে শোনা নিজে
+       নিজে আবার চালু হয় (বলা শুরু করতে দেরি হলেও, মাঝপথে থামলেও)।
+       বলা থামার টাইমার (২.৬ সেকেন্ড) চলতেই থাকে, সেটাই শেষে সার্চ করবে। */
+    if(Date.now()<mushVoiceDeadline&&mushVoiceRestarts<60){
+      mushVoiceRestarts++;
+      clearTimeout(mushVoiceRestartTimer);
+      mushVoiceRestartTimer=setTimeout(function(){startMushRec(session)},err==="network"?900:350);
+      return;
+    }
+    /* সময় শেষ — যা শোনা গেছে তা দিয়েই সার্চ, কিছুই না শোনা গেলে বার্তা */
+    mushVoiceOpen=false;
+    if(mushHeardCandidates().length){mushListening=true;finishMushVoice()}
+    else{
+      mushVoiceCleanupUI();
+      mushVoiceStatus("🎙️ কিছু শোনা যায়নি — মাইক্রোফোনে একবার চাপ দিয়ে আয়াতটি বলুন। চেপে ধরে রাখতে হবে না।");
     }
   };
-  mushRec.onend=function(){
-    clearTimeout(mushSilenceTimer);mushSilenceTimer=null;
-    var wasListening=mushListening;
-    mushListening=false;setMushMicUI(false);
-    if(mushVoiceApplied||mushVoiceDone)return;
-    var cands=mushHeardCandidates();
-    if(cands.length){
-      /* ব্রাউজার নিজে থামিয়ে দিলেও শোনা আয়াতটা বসে সার্চ হবে */
-      mushVoiceApplied=true;mushVoiceDone=true;
-      applyMushVoice(cands);
-    }else if(!mushVoiceErrored&&wasListening){
-      mushVoiceStatus(mushVoiceTarget==="direct"?DIRECT_MIC_HINT:MUSH_MIC_HINT);
+  try{rec.start()}catch(e){
+    /* আগের শোনা পুরোপুরি শেষ হওয়ার আগেই চালু চেষ্টা হলে একটু পরে আবার */
+    if(mushVoiceOpen&&Date.now()<mushVoiceDeadline&&mushVoiceRestarts<60){
+      mushVoiceRestarts++;
+      clearTimeout(mushVoiceRestartTimer);
+      mushVoiceRestartTimer=setTimeout(function(){startMushRec(session)},600);
+    }else{
+      mushVoiceOpen=false;mushVoiceCleanupUI();
+      mushVoiceStatus("🎙️ ভয়েস চালু করা যায়নি — আরেকবার চেষ্টা করুন, অথবা লিখে খুঁজুন।");
     }
-  };
-  try{mushRec.start()}catch(e){
-    mushListening=false;setMushMicUI(false);
-    mushVoiceStatus("🎙️ ভয়েস চালু করা যায়নি — আরেকবার চেষ্টা করুন, অথবা লিখে খুঁজুন।");
   }
 }
+function toggleMushVoice(target){
+  /* শুনতে থাকলে আবার চাপ = বলা শেষ, তখনই আয়াত বসে সার্চ/পৃষ্ঠা খোলা হবে */
+  if(mushListening||mushVoiceOpen){finishMushVoice();return}
+  mushVoiceTarget=target==="direct"?"direct":"mush";
+  var chromeBtn=document.getElementById(mushVoiceTarget==="direct"?"mushDirectChromeBtn":"mushChromeBtn");
+  if(chromeBtn)chromeBtn.style.display="none";
+  mushVoiceDone=false;mushVoiceErrored=false;mushVoiceApplied=false;
+  mushHeardParts=[];mushHeardInterim="";mushLastAlts=[];
+  clearTimeout(mushSilenceTimer);mushSilenceTimer=null;
+  clearTimeout(mushVoiceRestartTimer);mushVoiceRestartTimer=null;
+  /* APK-তে নেটিভ ভয়েস ব্রিজ থাকলে সেটাই — অ্যাপের ভিতরেই মাইক চলবে */
+  if(window.QuranAppNative&&typeof window.QuranAppNative.startVoice==="function"){
+    mushVoiceSession++;mushVoiceOpen=true;
+    mushVoiceDeadline=Date.now()+45000;
+    mushListening=true;setMushMicUI(true);mushListeningStatus();
+    try{window.QuranAppNative.startVoice(mushVoiceTarget)}
+    catch(e){mushVoiceOpen=false;mushVoiceCleanupUI();showMicChromeFallback()}
+    return;
+  }
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){showMicChromeFallback();return}
+  mushVoiceSession++;
+  mushVoiceOpen=true;
+  mushVoiceRestarts=0;mushVoiceNetRetries=0;mushVoicePendingError="";
+  /* বলা শুরু করতে ৪৫ সেকেন্ড পর্যন্ত অপেক্ষা — এর মধ্যে ব্রাউজার যতবারই
+     থামাক, শোনা নিজে নিজে আবার চালু হবে; কিছু শোনা গেলে সময় আরও বাড়ে */
+  mushVoiceDeadline=Date.now()+45000;
+  /* চাপের সাথে সাথেই লাল “শুনছি” অবস্থা — ব্রাউজারের onstart-এর অপেক্ষা নয় */
+  mushListening=true;setMushMicUI(true);mushListeningStatus();
+  startMushRec(mushVoiceSession);
+}
+/* Chrome-এ খোলা লিংক (#v=mushabbah / #v=mushabbah-direct) সরাসরি
+   মুশাব্বাহ পেজেই আসে, যাতে মাইক্রোফোনের জন্য আবার খুঁজতে না হয় */
+document.addEventListener("DOMContentLoaded",function(){
+  var h=location.hash||"";
+  if(h==="#v=mushabbah"||h==="#v=mushabbah-direct"){
+    try{
+      go("mushabbah");
+      if(h==="#v=mushabbah-direct"){
+        var sel=document.getElementById("mushModeSel");
+        if(sel)sel.value="directAyah";
+        setMushMode("directAyah");
+      }
+    }catch(e){}
+  }
+});
 function runMushSearch(){
   /* শুনতে থাকা অবস্থায় “খুঁজুন” চাপলে শোনা শেষ হয়ে বলা আয়াতটাই বসে সার্চ হবে */
   if(mushListening){finishMushVoice();return}
@@ -4491,12 +4643,7 @@ function mushParaInternalPage(para,page){
 function setMushMode(mode){
   /* শুনতে থাকা অবস্থায় অপশন বদলালে শোনা বন্ধ হয়ে যাবে — অন্য প্যানেলে গিয়ে
      হঠাৎ সার্চ/পৃষ্ঠা খুলে যাবে না */
-  if(mushListening){
-    clearTimeout(mushSilenceTimer);mushSilenceTimer=null;
-    mushListening=false;mushVoiceApplied=true;mushVoiceDone=true;
-    if(mushRec)try{mushRec.abort()}catch(e){}
-    setMushMicUI(false);
-  }
+  if(mushListening||mushVoiceOpen)cancelMushVoice();
   document.getElementById("mushAyahPanel").style.display=mode==="ayah"?"block":"none";
   document.getElementById("mushParaPanel").style.display=mode==="paraPage"?"block":"none";
   document.getElementById("mushDirectPanel").style.display=mode==="directAyah"?"block":"none";
