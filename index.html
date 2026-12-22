@@ -79,9 +79,9 @@ function toggleTheme(){
 /* =============== অ্যাপের সংস্করণ (আপডেট সিস্টেম) ===============
    এই দুটি মান sw.js-এর SHELL_CACHE-এর সাথে মিলিয়ে বদলাতে হয় — নতুন সংস্করণ
    প্রকাশ হলেই ব্রাউজার নতুন সার্ভিস ওয়ার্কার পেয়ে আপডেট চিনতে পারে। */
-window.APP_VERSION="1.3.52";
-window.APP_VERSION_BN="১.৩.৫২";
-window.APP_SHELL_VER="quran-app-shell-20261222-update64";
+window.APP_VERSION="1.3.53";
+window.APP_VERSION_BN="১.৩.৫৩";
+window.APP_SHELL_VER="quran-app-shell-20261222-update65";
 window.__updReg=null;        /* সার্ভিস ওয়ার্কার রেজিস্ট্রেশন (আপডেট চেকের জন্য) */
 window.__updWaiting=null;    /* ডাউনলোড হয়ে অপেক্ষমাণ নতুন সংস্করণ থাকলে এখানে থাকে */
 window.__updHadController=false;
@@ -152,9 +152,17 @@ if(!window.__embeddedPreview&&"serviceWorker" in navigator&&(location.protocol==
         });
       });
     };
-    navigator.serviceWorker.register("assets/sw.js",{scope:"./"}).then(__trackReg).catch(function(){
-      try{navigator.serviceWorker.register("assets/sw.js").then(__trackReg).catch(function(){})}catch(e){}
-    });
+    /* রেজিস্টার পেজ লোড শেষ হওয়ার পর — সাথে সাথে রেজিস্টার করলে সার্ভিস
+       ওয়ার্কার পেছনে পুরো অ্যাপের অফলাইন ক্যাশ (~৬.৫ MB) টানতে থাকে, ধীর
+       নেটে লাইভ পেজে পৌঁছেই হোম খোলা আটকে সাদা হয়ে যেত। হোম আগে খুলবে,
+       ক্যাশ তারপর পেছনে হবে — অফলাইন আগের মতোই থাকবে। */
+    var __regSw=function(){
+      navigator.serviceWorker.register("assets/sw.js",{scope:"./"}).then(__trackReg).catch(function(){
+        try{navigator.serviceWorker.register("assets/sw.js").then(__trackReg).catch(function(){})}catch(e){}
+      });
+    };
+    if(document.readyState==="complete")setTimeout(__regSw,4000);
+    else window.addEventListener("load",function(){setTimeout(__regSw,4000)});
   }catch(e){}
 }
 </script>
@@ -1563,7 +1571,7 @@ img{-webkit-user-drag:none}
       <div class="wg-brand">
         <div class="wg-clock"><span data-wg="clock">--:--:--</span> <span class="wg-ap" data-wg="clockap"></span></div>
         <div class="wg-place" data-wg="place">সিলেট, বাংলাদেশ</div>
-        <button class="wg-refresh" onclick="wgRefresh(this)" aria-label="রিফ্রেশ করুন — নতুন আপডেট থাকলে নিজে থেকে আপডেট হবে" title="রিফ্রেশ / আপডেট চেক"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 3.5V8h-4.5"/></svg></button>
+        <button class="wg-refresh" onclick="wgRefresh(this)" aria-label="রিফ্রেশ করুন — নতুন আপডেট থাকলে আপডেট বাটন দেখাবে" title="রিফ্রেশ / আপডেট চেক"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 3.5V8h-4.5"/></svg></button>
       </div>
     </div>
     <div class="wg-prayers" data-wg="prayers"></div>
@@ -1629,9 +1637,9 @@ img{-webkit-user-drag:none}
       <span class="ub-ic" id="updBarIcon" aria-hidden="true">🔄</span>
       <span class="ub-txt">
         <span class="ub-title">অ্যাপ আপডেট · সংস্করণ <span id="updVerLabel">১.৩.২১</span></span>
-        <span class="ub-status" id="updBarStatus" role="status" aria-live="polite">অটো-আপডেট চালু আছে</span>
+        <span class="ub-status" id="updBarStatus" role="status" aria-live="polite">নতুন সংস্করণ এলে বাটন দেখাবে</span>
       </span>
-      <label class="ub-auto" title="অটো-আপডেট চালু থাকলে নতুন সংস্করণ এলেই নিজে থেকে আপডেট হয়ে যাবে"><input type="checkbox" id="updAutoTop" checked onchange="setAutoUpdate(this.checked)"> অটো</label>
+      <label class="ub-auto" title="অটো-চেক চালু থাকলে নতুন সংস্করণ এলে বাটন দেখাবে — চাপ দিলেই কেবল আপডেট হবে"><input type="checkbox" id="updAutoTop" checked onchange="setAutoUpdate(this.checked)"> অটো</label>
       <button class="ub-btn" id="updBarBtn" onclick="onUpdateBarBtn()">আপডেট চেক করুন</button>
     </div>
   </div>
@@ -2179,7 +2187,7 @@ img{-webkit-user-drag:none}
           <div class="wg-brand">
             <div class="wg-clock"><span data-wg="clock">--:--:--</span> <span class="wg-ap" data-wg="clockap"></span></div>
             <div class="wg-place" data-wg="place">সিলেট, বাংলাদেশ</div>
-            <button class="wg-refresh" onclick="wgRefresh(this)" aria-label="রিফ্রেশ করুন — নতুন আপডেট থাকলে নিজে থেকে আপডেট হবে" title="রিফ্রেশ / আপডেট চেক"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 3.5V8h-4.5"/></svg></button>
+            <button class="wg-refresh" onclick="wgRefresh(this)" aria-label="রিফ্রেশ করুন — নতুন আপডেট থাকলে আপডেট বাটন দেখাবে" title="রিফ্রেশ / আপডেট চেক"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 3.5V8h-4.5"/></svg></button>
           </div>
         </div>
         <div class="wg-prayers" data-wg="prayers"></div>
@@ -2209,14 +2217,14 @@ img{-webkit-user-drag:none}
 
     <div class="card update-card" id="updateCard">
       <h2>🔄 অ্যাপ আপডেট</h2>
-      <p style="margin-top:0">এখন থেকে নতুন ফিচার এলে <b>আবার ডাউনলোড করতে হবে না</b> — এই অ্যাপের ভিতর থেকেই আপডেট হয়ে যাবে। অটো-আপডেট চালু থাকলে নতুন সংস্করণ এলেই নিজে থেকে ডাউনলোড হয়ে প্রয়োগ হয়ে যাবে; চাইলে নিচের বোতামে চাপ দিয়ে নিজে থেকেও যেকোনো সময় আপডেট করে নিতে পারবেন। <b>APK দিয়ে ইনস্টল করা হলেও</b> নিচের “APK অটো-আপডেট” চালু থাকলে অ্যাপ নিজে থেকে লাইভ সংস্করণ যাচাই করে আপডেট হয়ে যাবে — আবার APK ডাউনলোড করতে হবে না। আপডেটে আপনার <b>বুকমার্ক, শেষ পড়া ও সেটিংস মুছবে না</b>।</p>
-      <p class="update-status" id="updateStatus">আপডেটের অবস্থা: এখনো চেক করা হয়নি — অ্যাপ খুললেই নিজে থেকে চেক হয়।</p>
+      <p style="margin-top:0">নতুন ফিচার এলে <b>আবার ডাউনলোড করতে হবে না</b> — নতুন সংস্করণ তৈরি হলে উপরে “এখনই আপডেট করুন” বাটন দেখাবে, <b>বাটনে চাপ দিলেই কেবল</b> আপডেট হবে; অ্যাপ কখনো নিজে থেকে আপডেট নিতে গিয়ে বের হয়ে যাবে না। <b>APK দিয়ে ইনস্টল করা হলেও</b> একই নিয়ম — বাটন দেখালে চাপ দিলেই আপডেট, আবার APK ডাউনলোড করতে হবে না। আপডেটে আপনার <b>বুকমার্ক, শেষ পড়া ও সেটিংস মুছবে না</b>।</p>
+      <p class="update-status" id="updateStatus">আপডেটের অবস্থা: এখনো চেক করা হয়নি — নতুন সংস্করণ এলে বাটন দেখাবে, চাপ দিলেই আপডেট হবে।</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button class="btn gold" id="updCheckBtn" onclick="checkForUpdate(true)">🔄 আপডেট চেক করুন</button>
         <button class="btn" id="updApplyBtn" style="display:none;background:#fff;color:#073d26" onclick="applyUpdate()">⬆️ এখনই আপডেট করুন</button>
       </div>
-      <div class="switch-row" style="margin-top:6px"><label for="updAutoSettings" style="display:flex;align-items:center;gap:9px;font-weight:700"><input type="checkbox" id="updAutoSettings" checked onchange="setAutoUpdate(this.checked)"> অটো-আপডেট — নতুন সংস্করণ এলেই নিজে থেকে আপডেট হবে</label></div>
-      <div class="switch-row"><label for="updApkAutoSettings" style="display:flex;align-items:center;gap:9px;font-weight:700"><input type="checkbox" id="updApkAutoSettings" checked onchange="setApkAutoUpdate(this.checked)"> 📦 APK অটো-আপডেট — APK দিয়ে ইনস্টল করা অ্যাপেও নতুন সংস্করণ এলেই নিজে থেকে আপডেট হবে</label></div>
+      <div class="switch-row" style="margin-top:6px"><label for="updAutoSettings" style="display:flex;align-items:center;gap:9px;font-weight:700"><input type="checkbox" id="updAutoSettings" checked onchange="setAutoUpdate(this.checked)"> অটো-চেক — নতুন সংস্করণ এলে বাটন দেখাবে, চাপ দিলেই কেবল আপডেট হবে</label></div>
+      <div class="switch-row"><label for="updApkAutoSettings" style="display:flex;align-items:center;gap:9px;font-weight:700"><input type="checkbox" id="updApkAutoSettings" checked onchange="setApkAutoUpdate(this.checked)"> 📦 APK অটো-চেক — APK অ্যাপেও নতুন সংস্করণ এলে বাটন দেখাবে, চাপ দিলেই কেবল আপডেট হবে</label></div>
       <p class="update-meta">বর্তমান সংস্করণ: <span id="updVerLabel2">১.৩.২১</span> · শেষ চেক: <span id="updLastCheck">এখনো হয়নি</span></p>
       <p class="update-meta" id="updModeLine" style="margin-top:2px">বর্তমান মাধ্যম: যাচাই হচ্ছে…</p>
       <p style="margin-bottom:0;font-size:14px;color:#eaf5ee">ℹ️ আপডেট চেক করতে একবার ইন্টারনেট লাগে; আপডেট হয়ে গেলে অ্যাপ আবার আগের মতোই অফলাইনে চলবে। ফোনে ইনস্টল করা (PWA) অ্যাপে হোক বা APK দিয়ে ইনস্টল করা অ্যাপে হোক — এই আপডেট সরাসরি অ্যাপের ভিতরেই পৌঁছায়, নতুন করে APK বা লিংক ডাউনলোডের দরকার নেই। APK থেকে আপডেট হলে অ্যাপটি লাইভ সংস্করণে চলে যায় — বুকমার্ক, শেষ পড়া ও সেটিংস সাথে নিয়েই যায়, আর এরপর থেকে সব আপডেট সরাসরি সেখানেই আসে।</p>
@@ -5536,7 +5544,7 @@ function wgToggleMore(btn){var card=btn;while(card&&!(card.classList&&card.class
 function wgToggleMore2(btn){var card=btn;while(card&&!(card.classList&&card.classList.contains("wg-card")))card=card.parentElement;if(!card)return;var more=card.querySelector(".wg-more2");if(!more)return;var open=more.classList.toggle("open");btn.setAttribute("aria-expanded",open?"true":"false");var ch=btn.querySelector(".wg-chev");if(ch)ch.textContent=open?"▴ লুকান":"▾ সব দেখুন"}
 /* উইজেটের গোল রিফ্রেশ বোতাম — চাপ দিলে আইকন ঘোরে, নামাজের সময় নতুন করে লোড
    হয়ে উইজেট আবার আঁকা হয়, আর আপডেট চেক চলে: নতুন সংস্করণ থাকলে
-   অটো-আপডেট ব্যবস্থাই নিজে থেকে তা প্রয়োগ করে ডিসপ্লেতে দেখায়। */
+   আপডেট বাটন দেখায় — নিজে থেকে কিছু প্রয়োগ হয় না। */
 function wgRefresh(btn){
   if(btn){btn.classList.add("spinning");btn.disabled=true;setTimeout(function(){btn.classList.remove("spinning");btn.disabled=false},900)}
   _wgPrayKey="";
@@ -5951,15 +5959,17 @@ window.addEventListener("load",function(){setTimeout(refreshInstallUI,300)});
    কাজের নীতি: অ্যাপটি সার্ভিস ওয়ার্কার দিয়ে চলে। নতুন সংস্করণ প্রকাশ হলে
    ব্রাউজার নতুন সার্ভিস ওয়ার্কারটি পেছনে ডাউনলোড করে — এই অংশটি সেটি চিনে
    উপরের আপডেট বারে ও সেটিংসের আপডেট কার্ডে জানিয়ে দেয়।
-   • অটো-আপডেট চালু (ডিফল্ট): নতুন সংস্করণ তৈরি হলেই নিজে থেকে প্রয়োগ হয়ে
-     পেজ একবার রিলোড হয় — ব্যবহারকারীকে কিছুই করতে হয় না, আবার ডাউনলোডও নয়।
+   • অটো-চেক চালু (ডিফল্ট): নতুন সংস্করণ তৈরি হলে শুধু “এখনই আপডেট করুন”
+     বাটন দেখায় — অ্যাপ কখনো নিজে থেকে রিলোড/নেভিগেট করে না। ব্যবহারকারী
+     বাটনে চাপ দিলেই কেবল আপডেট প্রয়োগ হয়। (আগে নিজে থেকে আপডেট নিতে
+     গিয়ে ধীর নেটে সাদা হয়ে অ্যাপ থেকে বেরিয়ে যেত — সেই পথ বন্ধ।)
    • হাতে আপডেট: উপরের বারের বা সেটিংসের “আপডেট চেক করুন” বোতামে চাপ দিলে
      সাথে সাথে নতুন সংস্করণ খোঁজা হয়; পাওয়া গেলে “এখনই আপডেট করুন” বোতামে
      এক চাপেই প্রয়োগ হয়।
    • APK অটো-আপডেট (ডিফল্ট চালু): APK-এর ভিতরে সার্ভিস ওয়ার্কার চলে না, তাই
      সেখানে অ্যাপটি লাইভ ঠিকানা থেকে ছোট্ট version.js ফাইলটি এনে সংস্করণ
-     মিলিয়ে দেখে। নতুন সংস্করণ থাকলে অ্যাপটি নিজে থেকেই (বা “এখনই আপডেট
-     করুন” চাপে) লাইভ সংস্করণে চলে যায় — বুকমার্ক, শেষ পড়া ও সেটিংস
+     মিলিয়ে দেখে। নতুন সংস্করণ থাকলে শুধু “এখনই আপডেট করুন” বাটন দেখায়;
+     চাপ দিলেই কেবল লাইভ সংস্করণে যাওয়া হয় — বুকমার্ক, শেষ পড়া ও সেটিংস
      ঠিকানার সাথে পাঠিয়ে দেওয়া হয়, তাই কিছুই হারায় না। লাইভ সংস্করণে
      যাওয়ার পর সার্ভিস ওয়ার্কার চালু হয়ে যায়, ফলে এরপরের সব আপডেট
      সরাসরি সেখানেই আসে এবং অ্যাপ আগের মতোই অফলাইনে চলে। অফলাইনে থাকলে
@@ -6047,12 +6057,12 @@ function setAutoUpdate(on){
   upd.auto=!!on;
   ["updAutoTop","updAutoSettings"].forEach(function(id){var c=document.getElementById(id);if(c)c.checked=upd.auto});
   if(upd.auto){
-    toast("✅ অটো-আপডেট চালু — নতুন ফিচার এলেই নিজে থেকে যোগ হয়ে যাবে");
-    if(upd.available)applyUpdate();
+    toast("✅ অটো-চেক চালু — নতুন সংস্করণ এলে বাটন দেখাবে, চাপ দিলেই আপডেট হবে");
+    if(upd.available)setUpdUI("available","🎉 নতুন আপডেট তৈরি আছে — আপডেট করতে “এখনই আপডেট করুন” বাটনে চাপ দিন");
     else checkForUpdate(false);
   }else{
-    toast("অটো-আপডেট বন্ধ — আপডেট পেতে “আপডেট চেক করুন” চাপুন");
-    setUpdUI(upd.available?"available":"idle",upd.available?"নতুন আপডেট পাওয়া গেছে — “এখনই আপডেট করুন” চাপুন":"অটো-আপডেট বন্ধ আছে — হাতে চেক করে আপডেট করুন");
+    toast("অটো-চেক বন্ধ — আপডেট পেতে “আপডেট চেক করুন” চাপুন");
+    setUpdUI(upd.available?"available":"idle",upd.available?"নতুন আপডেট পাওয়া গেছে — “এখনই আপডেট করুন” চাপুন":"অটো-চেক বন্ধ আছে — হাতে চেক করে আপডেট করুন");
   }
 }
 /* =============== APK অটো-আপডেট ===============
@@ -6169,11 +6179,11 @@ function setApkAutoUpdate(on){
   var c=document.getElementById("updApkAutoSettings");if(c)c.checked=upd.apkAuto;
   try{localStorage.setItem("quranAppApkAutoV1",upd.apkAuto?"1":"0")}catch(e){}
   if(upd.apkAuto){
-    toast("✅ APK অটো-আপডেট চালু — APK-এর অ্যাপেও নতুন সংস্করণ এলেই নিজে থেকে আপডেট হবে");
-    if(upd.liveVersion){if(upd.available)applyUpdate();else markUpdateAvailable()}
+    toast("✅ APK অটো-চেক চালু — নতুন সংস্করণ এলে বাটন দেখাবে, চাপ দিলেই আপডেট হবে");
+    if(upd.liveVersion)markUpdateAvailable();
     else if(isApkShell())checkForUpdate(false);
   }else{
-    toast("APK অটো-আপডেট বন্ধ — APK-এর অ্যাপে আপডেট পেতে “এখনই আপডেট করুন” চাপতে হবে");
+    toast("APK অটো-চেক বন্ধ — APK-এর অ্যাপে আপডেট পেতে “আপডেট চেক করুন” চাপতে হবে");
   }
 }
 /* আপডেট হয়ে লাইভ সংস্করণে যাওয়ার সময় বুকমার্ক, শেষ পড়া ও সেটিংস সাথে
@@ -6262,7 +6272,7 @@ function checkApkUpdate(manual){
     }else if(liveShellDiffers()){
       /* সংস্করণ নম্বর একই থাকলেও খোলসের নাম বদলেছে — মানে এখানে নতুন করে
          প্রকাশ হয়েছে; লাইভ কপিতে গেলেই হালনাগাদ সংস্করণটাই চলবে, তাই
-         এটাও আপডেট হিসেবেই ধরা হয় (অটো চালু থাকলে নিজে থেকেই হয়ে যায়) */
+         এটাও আপডেট হিসেবেই ধরা হয় (বাটন দেখায়, চাপ দিলেই আপডেট হয়) */
       upd.liveVersion=live;
       markUpdateAvailable("🎉 নতুন আপডেট পাওয়া গেছে! আপডেট হলেই নতুন সংস্করণ যোগ হয়ে যাবে — আবার APK ডাউনলোড লাগবে না");
     }else{
@@ -6276,20 +6286,13 @@ function markUpdateAvailable(msg){
   if(upd.applying)return;
   if(upd.available){setUpdUI("available",msg||"🎉 নতুন আপডেট পাওয়া গেছে! “এখনই আপডেট করুন” চাপলেই নতুন ফিচার যোগ হয়ে যাবে — আবার ডাউনলোড লাগবে না");return}
   upd.available=true;
+  /* আপডেট থাকলে শুধু বাটন দেখানো হয় — অ্যাপ কখনো নিজে থেকে রিলোড বা
+     লাইভ ঠিকানায় নেভিগেট করে না। আগে অটো-আপডেট নিজে থেকে প্রয়োগ হতে
+     গিয়ে ধীর নেটে “আপডেট হচ্ছে” দেখিয়ে সাদা হয়ে অ্যাপ থেকে বেরিয়ে যেত।
+     এখন ব্যবহারকারী “এখনই আপডেট করুন” বাটনে চাপ দিলেই কেবল আপডেট হয়,
+     নইলে অ্যাপ যেখানে আছে সেখানেই স্থিরভাবে চলতে থাকে। */
   setUpdUI("available",msg||"🎉 নতুন আপডেট পাওয়া গেছে! “এখনই আপডেট করুন” চাপলেই নতুন ফিচার যোগ হয়ে যাবে — আবার ডাউনলোড লাগবে না");
-  if(upd.auto&&!window.__embeddedPreview&&(!isApkShell()||upd.apkAuto)){
-    if(updGuardBlocked()){
-      /* একই আপডেট অটো-ভাবে দুইবার চেষ্টা হয়েও মেলেনি — আর নিজে থেকে
-         কোথাও যাওয়া হবে না, অ্যাপের ভিতরেই থাকা হবে (বেরিয়ে যাওয়া বন্ধ) */
-      setUpdUI("available","🎉 নতুন আপডেট তৈরি আছে — আপডেট করতে “এখনই আপডেট করুন” বোতামে চাপ দিন");
-      toast("নতুন আপডেট তৈরি — বোতামে চাপ দিলেই আপডেট হবে");
-    }else{
-      toast("🎉 নতুন আপডেট এসেছে — অটো-আপডেট চালু থাকায় নিজে থেকেই আপডেট হচ্ছে…");
-      setTimeout(function(){applyUpdate()},900);
-    }
-  }
-  else if(isApkShell()&&upd.auto&&!upd.apkAuto)toast("🎉 নতুন আপডেট পাওয়া গেছে — APK অটো-আপডেট বন্ধ থাকায় “এখনই আপডেট করুন” বোতামে চাপ দিন");
-  else toast("🎉 নতুন আপডেট পাওয়া গেছে — উপরের “এখনই আপডেট করুন” বোতামে চাপ দিন");
+  toast("🎉 নতুন আপডেট তৈরি — “এখনই আপডেট করুন” বাটনে চাপ দিলেই আপডেট হবে");
 }
 /* নতুন সার্ভিস ওয়ার্কার তৈরি হলে হেডের রেজিস্ট্রেশন এখানে খবর দেয় */
 window.__onSwUpdateReady=function(){markUpdateAvailable()};
@@ -6344,7 +6347,8 @@ if("serviceWorker" in navigator){
     /* একই সেশনে আপডেটের রিলোড একবারই — বারবার রিলোড হয়ে অ্যাপ থেকে
        বেরিয়ে যাওয়া বন্ধ; লুপ-রোধ আটকে থাকলেও নিজে থেকে রিলোড নয় */
     if(updSessionReloaded())return;
-    if(upd.applying||(upd.auto&&!updGuardBlocked())){upd.reloaded=true;updMarkSessionReload();location.reload()}
+    /* শুধু ব্যবহারকারী আপডেট বাটনে চাপ দেওয়ার পরই রিলোড — নিজে থেকে কখনো নয় */
+    if(upd.applying){upd.reloaded=true;updMarkSessionReload();location.reload()}
   });
 }
 function onUpdateBarBtn(){
@@ -6356,6 +6360,11 @@ function checkForUpdate(manual){
   /* APK-এর খোলসে চললে লাইভ-সংস্করণ যাচাইয়ের পথে চেক হয়, নইলে সার্ভিস
      ওয়ার্কারের পথে — দুই পথই একই বার ও কার্ডে ফল দেখায় */
   if(isApkShell()){checkApkUpdate(manual);return}
+  /* নিজে থেকে হওয়া চেকে শুধু ছোট্ট version.js মিলিয়ে দেখা হয় — সার্ভিস
+     ওয়ার্কার ডাউনলোড/ক্যাশ টানা হয় না, তাই ধীর নেটে পেজ আটকায় না।
+     নতুন সংস্করণ থাকলে বাটন দেখায়; বাটনে চাপ দিলে (বা হাতে চেক করলে)
+     তখনই পুরো আপডেটের পথ চলে। */
+  if(!manual){fallbackVersionCheck(false);return}
   checkSwUpdate(manual);
 }
 /* অ্যাপে ফিরে এলে / অনলাইনে ফিরলে অটো-চেক — ঘন ঘন নয়, আর আপডেট
@@ -6374,6 +6383,7 @@ function autoRecheckUpdate(){
    না গেলে স্বয়ংক্রিয় চেকে বারটি আগের শান্ত অবস্থাতেই থাকে — ভুল
    “এরর” দেখিয়ে ব্যবহারকারীকে বিভ্রান্ত করা হয় না। */
 function fallbackVersionCheck(manual){
+  upd.checking=true;
   probeLiveVersion(function(live){
     upd.checking=false;upd.lastCheck=new Date();
     if(live&&cmpVer(live,window.APP_VERSION||"0.0.0")>0){
@@ -6391,7 +6401,7 @@ function fallbackVersionCheck(manual){
       setUpdUI("error","আপডেট চেক করা যায়নি — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন");
       toast("আপডেট চেক করা যায়নি — আবার চেষ্টা করুন");
     }else{
-      setUpdUI("idle","অটো-আপডেট চালু আছে · সংস্করণ "+(window.APP_VERSION_BN||""));
+      setUpdUI("idle","নতুন সংস্করণ এলে বাটন দেখাবে · সংস্করণ "+(window.APP_VERSION_BN||""));
     }
   });
 }
@@ -6424,7 +6434,7 @@ function checkSwUpdate(manual){
       var m=/quran-app-shell-[A-Za-z0-9-]+/.exec(txt);
       if(m&&window.APP_SHELL_VER&&m[0]!==window.APP_SHELL_VER){
         upd.checking=false;upd.lastCheck=new Date();
-        markUpdateAvailable("🎉 সার্ভারে নতুন সংস্করণ পাওয়া গেছে — প্রয়োগ করা হচ্ছে…");
+        markUpdateAvailable("🎉 সার্ভারে নতুন সংস্করণ পাওয়া গেছে — “এখনই আপডেট করুন” চাপুন");
         if(!upd.auto){/* হাতে প্রয়োগের জন্য ওয়ার্কারটি আবার টানা হয় */}
         if(window.__updReg)window.__updReg.update().catch(function(){});
       }else{
@@ -6450,10 +6460,10 @@ window.addEventListener("load",function(){
   try{var ap=localStorage.getItem("quranAppApkAutoV1");if(ap!==null)upd.apkAuto=(ap==="1")}catch(e){}
   var ac=document.getElementById("updApkAutoSettings");if(ac)ac.checked=upd.apkAuto;
   var ml=document.getElementById("updModeLine");
-  if(ml)ml.textContent="বর্তমান মাধ্যম: "+(isApkShell()?"📦 APK অ্যাপ (APK অটো-আপডেট প্রযোজ্য)":("serviceWorker" in navigator?"📱 ইনস্টল করা অ্যাপ / ব্রাউজার":"🌐 ব্রাউজার"));
+  if(ml)ml.textContent="বর্তমান মাধ্যম: "+(isApkShell()?"📦 APK অ্যাপ":("serviceWorker" in navigator?"📱 ইনস্টল করা অ্যাপ / ব্রাউজার":"🌐 ব্রাউজার"));
   /* আপডেট হয়ে এসে থাকলে সাথে আসা বুকমার্ক/সেটিংস বসানো */
   importStateBridge();
-  setUpdUI("idle",(isApkShell()?("APK অটো-আপডেট "+(upd.apkAuto?"চালু":"বন্ধ")+" আছে"):"অটো-আপডেট চালু আছে")+" · সংস্করণ "+(window.APP_VERSION_BN||""));
+  setUpdUI("idle","নতুন সংস্করণ এলে বাটন দেখাবে, চাপ দিলেই আপডেট হবে · সংস্করণ "+(window.APP_VERSION_BN||""));
   if(!window.__embeddedPreview)setTimeout(function(){if(window.__updWaiting)markUpdateAvailable();else checkForUpdate(false)},2500);
   setInterval(function(){if(navigator.onLine!==false)autoRecheckUpdate()},30*60*1000);
 });
@@ -6789,12 +6799,12 @@ function qaCalc(expr){
      প্রিভিউতে দোয়া/প্রশ্ন-উত্তর/নামের তালিকা সংশ্লিষ্ট পেজে গেলেই লোড হয়
      (ensureDuaData/ensureQaData/ensureNameData), তাই কিছুই হারায় না।
      ডেটা-সাশ্রয়ী মোডেও পেছনে টানা হয় না। */
-  var __saveData=false;try{__saveData=!!(navigator.connection&&navigator.connection.saveData)}catch(e){}
+  var __saveData=false;try{var __conn=navigator.connection;__saveData=!!(__conn&&(__conn.saveData||/2g|3g/.test(__conn.effectiveType||"")))}catch(e){}
   if(!__saveData&&!window.__embeddedPreview)setTimeout(function(){
     ensureDuaData(function(){ensureQaData(function(){ensureNameData(function(){
       loadDataFile("assets/quran-hafizi.js","HAFIZI_LINES",function(){});loadQuranFile("ar",function(){loadQuranFile("bn",function(){})});
     })})});
-  },3500);
+  },12000);
 })();
 </script>
 <script>
