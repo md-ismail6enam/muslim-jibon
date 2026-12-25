@@ -256,9 +256,17 @@ function toast(msg){var t=document.getElementById("toast");t.textContent=msg;t.c
    হিস্ট্রিতে হাতই দেয় না (পাহারা-ধাপ পেজ-নিরপেক্ষ বলে আগের মতোই থাকে),
    তাই সেখানে দেরিতে আসা popstate-এর কারণে দ্বিতীয়বার পেছনে যাওয়ার
    (ডাবল-স্টেপ) সুযোগও নেই।
-   হোমে থাকলে প্রথম ব্যাকে "বের হতে আবার ব্যাক চাপুন" বার্তা আসে ও
-   পাহারা-ধাপ আবার বসে; পরের ব্যাকে পাহারা-ধাপ আর বসানো হয় না — তখনই
-   কেবল ব্রাউজার/খোলস অ্যাপ থেকে বের হতে পারে।
+   হোমে থাকলে প্রথম ব্যাকে "বের হতে আবার ব্যাক চাপুন" বার্তা আসে, আর
+   পাহারা-ধাপটি ইচ্ছে করেই আর বসানো হয় না — তাই ঠিক পরের ব্যাকেই
+   ব্রাউজার/খোলস অ্যাপ থেকে বের হতে পারে (তৃতীয় চাপ লাগে না)। সতর্ক
+   বার্তার পর কয়েক সেকেন্ড পেরিয়ে গেলে বা অন্য পেজে গেলে সতর্ক ধাপটি
+   আবার নতুন করে প্রস্তুত হয়ে যায়।
+   স্ট্যাক কোনো কারণে আসল খোলা পেজের সাথে না মিললে (স্ক্রিপ্ট দেরিতে
+   লোড, খোলস পেজ ফিরিয়ে আনা ইত্যাদি) ব্যাকের মুহূর্তেই স্ট্যাকটি খোলা
+   পেজ অনুযায়ী মিলিয়ে নেওয়া হয় — ভেতরের পেজ থেকে ব্যাক কখনোই
+   সরাসরি বাইরে যেতে পারে না, আগে তার আগের পেজেই ফেরে। হোম বোতামে
+   হোমে এলে স্ট্যাক গোড়ায় ফিরে যায়, যাতে হোম থেকে ব্যাক চাপলে আবার
+   ভেতরের পেজে ফিরে না যায়।
    যেসব পরিবেশে history.pushState কাজ করে না (কিছু অ্যাপের ভিতরের
    ওয়েবভিউতে হিস্ট্রি API বন্ধ থাকে) সেখানে হ্যাশ-ভিত্তিক হিস্ট্রি চলে —
    প্রতিটি পেজ বদলে #v=পেজ এন্ট্রি তৈরি হয়; সেখানেও প্রতিটি ব্যাকে
@@ -280,6 +288,25 @@ var navArmed=false; /* পাহারা-ধাপ বসানো আছে �
 var navArmVerified=false;
 var navBackPending=0; /* হ্যাশ মোডে goBack-এর নিজে-করা ধাপের পর দেরিতে আসা hashchange উপেক্ষার চিহ্ন */
 var homeGuardUsed=false; /* হোমে পৌঁছে প্রথম ব্যাকের সতর্ক ধাপ একবার ব্যবহৃত হয়েছে কিনা */
+var homeGuardAt=0; /* সতর্ক বার্তা কখন দেখানো হয়েছে — পুরানো হয়ে গেলে আবার সতর্ক করা হয় */
+function homeGuardFresh(){
+  return homeGuardUsed&&(Date.now()-homeGuardAt<4000);
+}
+function navCurrentView(){
+  var a=document.querySelector(".view.active");
+  return a?a.id.replace("view-",""):null;
+}
+/* স্ট্যাকের মাথা আসল খোলা পেজের সাথে না মিললে স্ট্যাক মিলিয়ে নেওয়া হয়:
+   হোম → (আগের পেজ) → খোলা পেজ। এতে স্ট্যাক যেভাবেই এলোমেলো হোক,
+   ভেতরের পেজ থেকে ব্যাক আগে আগের পেজেই ফিরবে, সরাসরি বাইরে নয়। */
+function navHealStack(){
+  var cur=navCurrentView();
+  if(!cur)return;
+  if(navStack[navStack.length-1]===cur)return;
+  if(cur==="home"){navStack=["home"];return}
+  var parent=(cur==="reader"||cur==="mushabbah")?"quran":"home";
+  navStack=parent==="home"?["home",cur]:["home",parent,cur];
+}
 function navHashView(){
   var m=/^#v=([a-z-]+)$/.exec(location.hash||"");
   return m?m[1]:null;
@@ -292,23 +319,30 @@ function navGuardInPlace(){
 }
 function navArm(){
   if(navMode!=="state")return;
-  if(navArmed&&navGuardInPlace())return; /* পাহারা-ধাপ সত্যিই জায়গায় থাকলে কিছু করার নেই */
+  if(navGuardInPlace()){navArmed=true;navArmVerified=true;return} /* পাহারা-ধাপ সত্যিই জায়গায় আছে */
   navArmed=false;
   try{history.pushState({qv:"guard"},"")}
   catch(e){navMode="hash";navSetHash(navStack[navStack.length-1]);return}
   if(navGuardInPlace()){
     navArmed=true;navArmVerified=true;
-  }else if(!navArmVerified){
+  }else{
     /* pushState ত্রুটি না দিলেও পাহারা-ধাপ বসেনি (কোনো কোনো ওয়েবভিউতে এমন
-       হয়) — এই খোলসে স্টেট মোডের উপর ভরসা করা যায় না, হ্যাশ মোডই ভরসা */
+       হয়) — আগে একবার বসে থাকলেও এখন ধাপটি নেই, তাই এই অবস্থায় স্টেট
+       মোডে থেকে গেলে পরের ব্যাকেই ভেতরের পেজ থেকে সরাসরি বের হয়ে যেত।
+       সাথে সাথে হ্যাশ মোডে চলে যাওয়া হয়, যেখানে প্রতিটি পেজের হ্যাশ
+       এন্ট্রিই ব্যাক ধরে রাখে। */
     navMode="hash";navSetHash(navStack[navStack.length-1]);
   }
-  /* আগে যাচাই হয়ে থাকলে এবার না বসলেও স্টেট মোডই থাকে — navArmed বন্ধই
-     রইল, যাতে পরের পেজ-বদল, popstate বা pageshow-তে আবার বসানোর চেষ্টা হয় */
 }
 try{
-  history.replaceState({qv:"home"},"");navMode="state";
-  navArm(); /* হোমের উপরেই পাহারা-ধাপ বসানো হয় */
+  if(navGuardInPlace()){
+    /* index.html-এর হালকা শুরুর স্ক্রিপ্ট মূল স্ক্রিপ্ট লোডের আগেই
+       পাহারা-ধাপ বসিয়ে রেখেছে — সেটাই গ্রহণ করা হয়, বাড়তি ধাপ নয় */
+    navMode="state";navArmed=true;navArmVerified=true;
+  }else{
+    history.replaceState({qv:"home"},"");navMode="state";
+    navArm(); /* হোমের উপরেই পাহারা-ধাপ বসানো হয় */
+  }
 }
 catch(e){
   navMode="hash";
@@ -394,34 +428,45 @@ function go(id,fromPop){
   if(id==="qibla")startCompass();else stopCompass();
   if(id==="audio"){if(!tilawatResume)loadTilawatResume();renderResumeCard();if(typeof refreshOfflineUI==="function")refreshOfflineUI()}
   window.scrollTo({top:0});
-  if(!fromPop&&navStack[navStack.length-1]!==id){
-    if(id!=="home")homeGuardUsed=false; /* অন্য পেজে গেলে হোমের সতর্ক ধাপ আবার নতুন করে প্রস্তুত থাকে */
-    navStack.push(id);
-    /* পেজ বদলে হিস্ট্রিতে নতুন এন্ট্রি লাগে না — পাহারা-ধাপই সব ব্যাক সামলায়।
-       হ্যাশ মোডে শুধু প্রতিটি পেজের জন্য একটি করে হ্যাশ এন্ট্রি তৈরি হয় */
-    if(navMode==="state")navArm();
-    else if(navMode==="hash")navSetHash(id);
+  if(!fromPop){
+    if(id==="home"&&navMode==="state"){
+      /* হোম বোতাম/টাইলে হোমে এলে স্ট্যাক গোড়ায় ফিরে যায় — হোম থেকে
+         ব্যাক চাপলে আবার ভেতরের পেজে ফেরা নয়, সতর্ক বার্তার পর বের হওয়া।
+         (হ্যাশ মোডে প্রতিটি পেজের আলাদা এন্ট্রি থাকে বলে সেখানে হোমও
+         একটি ধাপ হিসেবেই বসে, ব্যাক সেই ধাপগুলো ধরেই ফেরে।) */
+      navStack=["home"];homeGuardUsed=false;
+      navArm();
+    }else if(navStack[navStack.length-1]!==id){
+      homeGuardUsed=false; /* অন্য পেজে গেলে হোমের সতর্ক ধাপ আবার নতুন করে প্রস্তুত থাকে */
+      navStack.push(id);
+      /* পেজ বদলে হিস্ট্রিতে নতুন এন্ট্রি লাগে না — পাহারা-ধাপই সব ব্যাক সামলায়।
+         হ্যাশ মোডে শুধু প্রতিটি পেজের জন্য একটি করে হ্যাশ এন্ট্রি তৈরি হয় */
+      if(navMode==="state")navArm();
+      else if(navMode==="hash")navSetHash(id);
+    }else if(navMode==="state"){
+      navArm(); /* একই পেজে আবার এলেও পাহারা-ধাপ জায়গায় আছে কিনা যাচাই হয় */
+    }
   }
 }
 window.addEventListener("popstate",function(e){
   if(navMode==="hash"){navHashSync();return} /* হ্যাশ মোডে মূল খবর hashchange দেয়; কোনো ওয়েবভিউ শুধু popstate পাঠালে তা দিয়েও এক ধাপ মেলানো হয় */
   var st=e&&e.state;
-  if(st&&st.qv==="guard"){navArmed=true;return} /* ফরোয়ার্ড চেপে পাহারা-ধাপে ফিরে এসেছে — কোনো পেজ বদল নয় */
+  if(st&&st.qv==="guard"){navArmed=true;homeGuardUsed=false;return} /* ফরোয়ার্ড চেপে পাহারা-ধাপে ফিরে এসেছে — কোনো পেজ বদল নয় */
   /* পাহারা-ধাপ খরচ হয়েছে — এখন স্ট্যাক থেকে ঠিক এক ধাপই পেছনে যাওয়া হয়,
      পৌঁছানো এন্ট্রি যাই হোক; তারপর পাহারা-ধাপ আবার বসানো হয় */
   navArmed=false;
+  navHealStack(); /* স্ট্যাক এলোমেলো থাকলেও খোলা পেজের আগের পেজেই ফেরা হয় */
   if(navStack.length>1){
     navStack.pop();
     var navTarget=navStack[navStack.length-1];
     navArm(); /* পাহারা-ধাপ আগে বসানো হয় — পেজ বদলানোর ভিতরে কোনো ত্রুটি
                  হলেও পাহারা থেকে যায়, পরের ব্যাক সরাসরি বের হতে পারে না */
     try{go(navTarget,true)}catch(err){}
-  }else if(!homeGuardUsed){
-    /* হোমে থাকা অবস্থায় ব্যাক: সরাসরি বেরিয়ে না গিয়ে সতর্ক বার্তা —
-       পাহারা-ধাপ আবার বসে, এর পরের ব্যাকেই কেবল বের হওয়া যায় */
-    homeGuardUsed=true;
+  }else if(!homeGuardFresh()){
+    /* হোমে থাকা অবস্থায় প্রথম ব্যাক: সরাসরি বেরিয়ে না গিয়ে সতর্ক বার্তা।
+       পাহারা-ধাপ আর বসানো হয় না, তাই ঠিক পরের ব্যাকেই বের হওয়া যায় */
+    homeGuardUsed=true;homeGuardAt=Date.now();
     toast("আপনি হোমে আছেন — বের হতে চাইলে আবার ব্যাক চাপুন");
-    navArm();
   }
   /* হোমে সতর্ক ধাপ ব্যবহার হয়ে গেলে পাহারা-ধাপ আর বসানো হয় না */
 });
@@ -430,23 +475,21 @@ window.addEventListener("popstate",function(e){
 function navHashSync(){
   if(navMode!=="hash")return;
   var v=navHashView();
+  if(navBackPending&&Date.now()-navBackPending<1200){navBackPending=0;return} /* goBack নিজে ধাপ নিয়ে নিয়েছে — দেরিতে আসা এই বদলটি তারই প্রতিধ্বনি */
+  navHealStack(); /* স্ট্যাক এলোমেলো থাকলেও খোলা পেজের আগের পেজেই ফেরা হয় */
   var top=navStack[navStack.length-1];
   if(v===top)return; /* নিজের বসানো হ্যাশ বা বর্তমান পেজেরই হ্যাশ — কিছু করার নেই */
-  if(navBackPending&&Date.now()-navBackPending<1200){navBackPending=0;return} /* goBack নিজে ধাপ নিয়ে নিয়েছে — দেরিতে আসা এই বদলটি তারই প্রতিধ্বনি */
   if(navStack.length>1){
     navStack.pop();
     var nt=navStack[navStack.length-1];
     try{go(nt,true)}catch(err){}
     if(navHashView()!==nt)navSetHash(nt); /* বর্তমান ধাপে নতুন টপের হ্যাশ বসিয়ে হিস্ট্রি মেলানো হয় */
-  }else if(v!==null){
-    /* হোমে থাকা অবস্থায় অন্য হ্যাশে এসেছে (যেমন ফরোয়ার্ড) — হোমেই থাকা হয় */
-    navSetHash("home");
-  }else if(!homeGuardUsed){
-    /* হ্যাশ একদম মুছে যাওয়া মানে হিস্ট্রির একদম গোড়ার ধাপ — হোমে প্রথম
-       ব্যাকের সতর্ক ধাপ: বার্তা দিয়ে হোমের হ্যাশ আবার বসানো হয় */
-    homeGuardUsed=true;
+  }else if(!homeGuardFresh()){
+    /* হোমে থাকা অবস্থায় ব্যাক: সরাসরি বেরিয়ে না গিয়ে সতর্ক বার্তা।
+       নতুন হ্যাশ এন্ট্রি বসানো হয় না (বসালে ব্যাক ঘুরে ঘুরে একই জায়গায়
+       ফিরত) — ঠিক পরের ব্যাকেই হিস্ট্রি শেষ হয়ে বের হওয়া যায় */
+    homeGuardUsed=true;homeGuardAt=Date.now();
     toast("আপনি হোমে আছেন — বের হতে চাইলে আবার ব্যাক চাপুন");
-    navSetHash("home");
   }
 }
 window.addEventListener("hashchange",navHashSync);
@@ -454,19 +497,23 @@ window.addEventListener("hashchange",navHashSync);
    পাহারা-ধাপ সত্যিই জায়গায় আছে কিনা আবার যাচাই হয় — ওয়েবভিউ কোনো
    কারণে ধাপটি হারিয়ে থাকলে তা আবার বসে যায়, যাতে ভেতরের পেজ থেকে
    ব্যাক চাপলে সরাসরি বাইরে যাওয়া না যায় */
-window.addEventListener("pageshow",function(){if(navMode==="state")navArm()});
+window.addEventListener("pageshow",function(){navRearmIfNeeded()});
 /* পাহারা-ধাপ কোনো কারণে হারিয়ে গেলে পরের ছোঁয়া/ফোকাসেই আবার বসে যায় —
    যাতে ভেতরের পেজ থেকে ফোনের ব্যাক চাপলে সরাসরি বাইরে যাওয়া না যায়।
-   হোমে সতর্ক ধাপ ব্যবহার হয়ে গেলে আর বসানো হয় না, নইলে বের হওয়ার
-   পথটাই আটকে যেত। */
+   হোমে সতর্ক বার্তা সদ্য দেখানো হয়ে থাকলে আর বসানো হয় না, নইলে বের
+   হওয়ার পথটাই আটকে যেত; বার্তাটি পুরানো হয়ে গেলে আবার বসে, যাতে
+   অনেক পরে ব্যাক চাপলে আবার সতর্ক বার্তা দিয়েই বের হতে হয়। */
 function navRearmIfNeeded(){
-  if(navMode==="state"&&(navStack.length>1||!homeGuardUsed))navArm();
+  if(navMode!=="state")return;
+  navHealStack();
+  if(navStack.length>1||!homeGuardFresh())navArm();
 }
 document.addEventListener("visibilitychange",function(){if(!document.hidden)navRearmIfNeeded()});
 window.addEventListener("focus",navRearmIfNeeded);
 document.addEventListener("pointerdown",navRearmIfNeeded,{passive:true});
 /* পেজের ভেতরের ‹ বোতাম: ফোনের ব্যাকের মতোই এক ধাপ পেছনে যায় */
 function goBack(fallback){
+  navHealStack(); /* স্ট্যাক এলোমেলো থাকলেও খোলা পেজের আগের পেজেই ফেরা হয় */
   if(navStack.length>1){
     if(navMode==="hash"){
       /* হ্যাশ মোডে প্রতিটি পেজের আলাদা এন্ট্রি আছে — history.back() এক ধাপই ফেরে */
@@ -487,6 +534,7 @@ function goBack(fallback){
          তাই সরাসরি স্ট্যাক থেকে এক ধাপ ফিরলেই হয়; দেরিতে আসা popstate
          দ্বিতীয় ধাপ নেওয়ার কোনো সুযোগই পায় না */
       navStack.pop();
+      navArm(); /* পাহারা-ধাপ জায়গায় আছে কিনা যাচাই — না থাকলে আবার বসে */
       try{go(navStack[navStack.length-1],true)}catch(err){}
     }
   }else if(fallback&&navStack[navStack.length-1]!==fallback){
@@ -499,6 +547,7 @@ function goBack(fallback){
    বার্তা দিয়ে true ফেরে; তার পরের ব্যাকে false ফেরে — তখনই কেবল খোলস
    অ্যাপ থেকে বের হতে পারে, মাঝের কোনো পেজ থেকে বা প্রথম চাপে নয়। */
 function quranAppStepBack(){
+  navHealStack(); /* স্ট্যাক এলোমেলো থাকলেও খোলা পেজের আগের পেজেই ফেরা হয় */
   if(navStack.length>1){
     /* ভিতরে কোনো ত্রুটি হলেও তা খোলসের কাছে পৌঁছাতে দেওয়া হয় না — ত্রুটি
        পৌঁছালে খোলস "ব্যাক সামলানো হয়নি" ধরে নিয়ে ভেতরের পেজ থেকেই সরাসরি
@@ -508,8 +557,8 @@ function quranAppStepBack(){
   }
   /* হোমে থাকলে প্রথম ব্যাকে সরাসরি বের হতে দেওয়া হয় না — সতর্ক বার্তার
      এক ধাপ পরেই কেবল false ফেরে, তখন খোলস বের হতে পারে */
-  if(!homeGuardUsed){
-    homeGuardUsed=true;
+  if(!homeGuardFresh()){
+    homeGuardUsed=true;homeGuardAt=Date.now();
     try{toast("আপনি হোমে আছেন — বের হতে চাইলে আবার ব্যাক চাপুন")}catch(e){}
     return true;
   }
@@ -1150,6 +1199,7 @@ function bindMushafSwipe(){
   /* আরবি ফন্ট দেরিতে লোড হলে লাইনের উচ্চতা বদলায় — তখন পৃষ্ঠা আবার স্ক্রিনে ফিট করো */
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){if(mushafVisible())fitMushafPage()});
   document.addEventListener("keydown",function(e){
+    if(e.altKey||e.metaKey||e.ctrlKey)return; /* Alt+← ব্রাউজারের ব্যাক — পৃষ্ঠা উল্টানো নয় */
     if(!document.getElementById("view-reader").classList.contains("active"))return;
     if(document.getElementById("mushafWrap").style.display==="none")return;
     if(e.key==="ArrowLeft")mushafMove(1);else if(e.key==="ArrowRight")mushafMove(-1);
