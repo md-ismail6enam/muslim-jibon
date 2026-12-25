@@ -1,0 +1,1390 @@
+/* কোরআন অ্যাপ — পুরো স্টাইল (সব পেজের)।
+   হোম পেজ ও উইজেটের স্টাইল index.html-এর ভিতরেই আছে, যাতে ধীর নেটেও
+   চ্যাটের কার্ডে হোম পেজ সাথে সাথে খোলে; এই ফাইলটি হোম দেখা যাওয়ার
+   পরপরই পেছনে লোড হয়ে বাকি সব পেজের স্টাইল যোগ করে। */
+:root{
+  --green-950:#04231a; --green-900:#062e1f; --green-800:#0a4d2e; --green-700:#0e6b3e; --green-600:#149150;
+  --gold:#e9c46a; --gold-2:#f4d47c; --cream:#fdf8ec; --paper:#fffdf6; --ink:#14231c; --muted:#5c6f65;
+  --card:#ffffff; --line:#e5ddc8; --soft:#eef6f0; --accent:#0e6b3e; --danger:#b3261e;
+  --shadow:0 6px 22px rgba(4,35,26,.13);
+  --arabic-size:28px; --trans-size:16px; --arabic-ink:#666666;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --cream:#0d1f18; --paper:#10261d; --card:#132c21; --ink:#eef5ef; --arabic-ink:#eef5ef; --muted:#a9bdb2; --line:#274435; --soft:#173527; --shadow:0 6px 22px rgba(0,0,0,.4); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@font-face{font-family:"SutonnyMJ";src:url("SutonnyMJ-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"SutonnyMJ";src:url("SutonnyMJ-Bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+body{margin:0;font-family:"SutonnyMJ","Hind Siliguri",system-ui,sans-serif;background:var(--cream);color:var(--ink);padding-bottom:86px}
+.num{font-weight:700;font-size:1.2em;letter-spacing:.4px;color:var(--green-900);white-space:nowrap}
+@media (prefers-color-scheme: dark){.num{color:var(--gold-2)}}
+button,[role="button"],select,input,summary{min-height:40px}
+button{font-family:inherit;cursor:pointer}
+.arabic{font-family:"Scheherazade New","Amiri Quran",serif;direction:rtl}
+img{max-width:100%}
+.view{display:none;animation:fade .25s ease}
+.view.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.view{animation:none}}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#03170f 0%,#063d27 55%,#0a5c38 100%);color:#fff;padding:14px 18px 92px}
+.hero::after{content:"";position:absolute;inset:auto -10% -30px -10%;height:90px;background:radial-gradient(ellipse at 50% 100%,rgba(233,196,106,.28),transparent 70%)}
+.stars{position:absolute;inset:0;opacity:.7;background-image:radial-gradient(1.5px 1.5px at 12% 22%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 32% 12%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 58% 18%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 78% 8%,#fff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 88% 30%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 44% 30%,#fff 50%,transparent 51%)}
+.moon{position:absolute;top:20px;right:22px;width:58px;height:58px;border-radius:50%;box-shadow:-14px 6px 0 0 #f7d774;transform:rotate(-18deg)}
+.bismillah{text-align:center;font-size:30px;color:var(--gold-2);margin:2px 0 2px;text-shadow:0 2px 14px rgba(244,212,124,.4)}
+.bismillah-line{text-align:center;color:var(--gold);letter-spacing:6px;font-size:12px;margin-bottom:8px}
+.hero h1{margin:0;font-size:32px;font-weight:700;text-align:left}
+.hero .tag{opacity:.92;font-size:15px;margin:4px 0 0;line-height:1.55}
+.mosque{position:absolute;right:-6px;bottom:26px;width:210px;opacity:.96;pointer-events:none}
+.hijri-chip{display:inline-block;margin-top:10px;background:rgba(255,255,255,.14);border:1px solid rgba(244,212,124,.5);color:#ffe9a8;padding:6px 14px;border-radius:999px;font-size:15.5px;font-weight:700;letter-spacing:.3px}
+.date-lines{display:inline-block;margin-top:8px;background:rgba(255,255,255,.14);border:1px solid rgba(244,212,124,.5);color:#ffe9a8;padding:9px 20px;border-radius:16px;line-height:1.55;text-align:center;min-width:min(290px,100%)}
+.date-lines>div{text-align:center}
+.date-lines .d-hijri{font-size:17px;font-weight:800;letter-spacing:.3px}
+.date-lines .d-greg,.date-lines .d-bn{font-size:15px;font-weight:600;color:#fff3d6}
+.app-logo{display:flex;flex-direction:column;align-items:center;gap:6px;margin-bottom:8px}
+.app-logo img{width:84px;height:84px;object-fit:cover;border-radius:18px;border:3px solid var(--gold);box-shadow:0 10px 28px rgba(0,0,0,.45),0 0 0 5px rgba(233,196,106,.18);background:#fff}
+.app-logo .logo-name{font-size:17px;font-weight:700;color:var(--gold-2);letter-spacing:.3px}
+.install-icon-row{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.install-icon-row img{width:72px;height:72px;object-fit:cover;border-radius:16px;border:2px solid var(--gold);background:#fff;flex:none;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+.install-icon-row p{margin:0}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px}
+.hero-inner{max-width:760px;margin:0 auto;position:relative;z-index:2}
+
+/* ---------- HOME FRAME (হোম স্ক্রিন — একটাই বড় ফ্রেম, সব কনটেন্ট তার ভিতরে) ---------- */
+#view-home{padding:12px 10px 8px}
+.home-frame{position:relative;width:100%;max-width:788px;margin:0 auto;background:var(--cream);border:2px solid #c9a227;border-radius:26px;overflow:hidden;box-shadow:0 0 0 4px rgba(233,196,106,.30),0 0 0 6px rgba(10,77,46,.55),0 18px 42px rgba(4,35,26,.28)}
+.home-frame::before{content:"";position:absolute;inset:6px;border:1.5px solid rgba(201,162,39,.55);border-radius:20px;pointer-events:none;z-index:40}
+.home-frame::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:41;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpath d='M10 1 L19 10 L10 19 L1 10 Z' fill='%23e9c46a' stroke='%230a4d2e' stroke-width='1.5'/%3E%3Ccircle cx='10' cy='10' r='2.6' fill='%230a4d2e'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpath d='M10 1 L19 10 L10 19 L1 10 Z' fill='%23e9c46a' stroke='%230a4d2e' stroke-width='1.5'/%3E%3Ccircle cx='10' cy='10' r='2.6' fill='%230a4d2e'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpath d='M10 1 L19 10 L10 19 L1 10 Z' fill='%23e9c46a' stroke='%230a4d2e' stroke-width='1.5'/%3E%3Ccircle cx='10' cy='10' r='2.6' fill='%230a4d2e'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpath d='M10 1 L19 10 L10 19 L1 10 Z' fill='%23e9c46a' stroke='%230a4d2e' stroke-width='1.5'/%3E%3Ccircle cx='10' cy='10' r='2.6' fill='%230a4d2e'/%3E%3C/svg%3E");background-repeat:no-repeat;background-size:18px 18px;background-position:left 7px top 7px,right 7px top 7px,left 7px bottom 7px,right 7px bottom 7px}
+.home-frame .wrap{padding-bottom:12px}
+@media(max-width:560px){#view-home{padding:10px 8px 6px}.home-frame{border-radius:22px}.home-frame::before{inset:5px;border-radius:17px}}
+@media (prefers-color-scheme: dark){.home-frame{box-shadow:0 0 0 4px rgba(233,196,106,.18),0 0 0 6px rgba(233,196,106,.35),0 18px 42px rgba(0,0,0,.55)}}
+
+/* ---------- CARDS ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:16px;margin-bottom:14px}
+.prayer-card{margin-top:-72px;position:relative;z-index:3}
+.prayer-strip{margin-top:-64px;position:relative;z-index:3;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:7px 12px 6px;margin-bottom:10px;font-size:15.5px;font-weight:600;line-height:1.5;color:var(--ink)}
+.prayer-strip-top{display:flex;align-items:center;gap:9px}
+.prayer-strip .prayer-strip-ic{font-size:19px;flex:none;line-height:1}
+.prayer-strip #homePrayerText{flex:1;text-align:center}
+.prayer-strip #homePrayerText b{color:var(--accent)}
+.prayer-strip .src-note{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-top:2px;letter-spacing:.2px}
+@media (prefers-color-scheme: dark){.prayer-strip #homePrayerText b{color:var(--gold-2)}}
+.home-prayer-times{margin-top:5px;padding-top:5px;border-top:1px solid var(--line)}
+.home-other-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.home-prayer-times .hpt{text-align:center;padding:5px 1px 4px;border-radius:9px;background:var(--soft);line-height:1.3;min-width:0}
+.home-prayer-times .hpt span{display:block;font-size:12.5px;font-weight:600;color:var(--muted);white-space:nowrap}
+.home-prayer-times .hpt b{display:block;font-size:13.5px;font-weight:700;letter-spacing:.2px;color:var(--green-900);white-space:nowrap;margin-top:1px}
+.home-prayer-times .hpt.next{background:var(--green-800);box-shadow:0 2px 8px rgba(10,77,46,.25)}
+.home-prayer-times .hpt.next span{color:#ffe9a8}
+.home-prayer-times .hpt.next b{color:#fff}
+@media (prefers-color-scheme: dark){.home-prayer-times .hpt b{color:var(--gold-2)}.home-prayer-times .hpt.next b{color:#fff}}
+.home-current{margin-top:4px;background:linear-gradient(120deg,var(--green-800),var(--green-700));border:1.5px solid var(--gold);border-radius:10px;padding:7px 10px 8px;color:#fff;text-align:center;line-height:1.45;box-shadow:0 2px 8px rgba(10,77,46,.25)}
+.home-current .hc-label{display:block;font-size:13px;font-weight:700;color:#ffe9a8;letter-spacing:.2px}
+.home-current .hc-name{font-size:16.5px;font-weight:800;color:#fff}
+.home-current .hc-times{display:block;font-size:14px;font-weight:600;margin-top:1px}
+.home-current .hc-times .num{color:#fff;font-size:1.12em}
+.home-current .hc-times .hc-sep{color:var(--gold-2);font-weight:800;padding:0 2px}
+/* ---------- হোম স্ক্রিনে সেহরি ও ইফতার — নামাজের বক্সেই সরাসরি দেখা যায় ---------- */
+.home-si-row{display:grid;grid-template-columns:repeat(2,1fr);gap:4px;margin-top:5px}
+.home-si-row .hsi{text-align:center;padding:6px 2px 5px;border-radius:9px;background:var(--soft);border:1.5px solid rgba(201,162,39,.6);line-height:1.3;min-width:0}
+.home-si-row .hsi span{display:block;font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap}
+.home-si-row .hsi b{display:block;font-size:15px;font-weight:800;letter-spacing:.2px;color:var(--green-900);white-space:nowrap;margin-top:1px}
+@media (prefers-color-scheme: dark){.home-si-row .hsi b{color:var(--gold-2)}}
+.card h2{margin:0 0 10px;font-size:19px;color:var(--green-800)}
+@media (prefers-color-scheme: dark){.card h2{color:var(--gold-2)}}
+.prayer-grid{display:grid;grid-template-columns:repeat(5,1fr);text-align:center;gap:4px}
+.prayer-grid .p{padding:8px 2px;border-radius:12px}
+.prayer-grid .p.now{background:var(--green-800);color:#fff}
+.prayer-grid .p b{display:block;font-size:18.5px;font-weight:700;letter-spacing:.3px;margin-top:2px}
+.prayer-grid .p span{font-size:13px;opacity:.85}
+.next-bar{margin-top:12px;background:var(--soft);border-radius:12px;padding:11px 12px;text-align:center;font-weight:600;color:var(--accent);font-size:16.5px}
+/* ---------- LIVE CLOCK + দেশ/জেলা সিলেক্ট (নামাজের ওয়াক্ত পৃষ্ঠা) ---------- */
+.live-clock{background:linear-gradient(135deg,var(--green-800),var(--green-700));border:1.5px solid var(--gold);border-radius:14px;padding:12px 14px 11px;text-align:center;color:#fff;margin-bottom:12px;box-shadow:0 3px 10px rgba(10,77,46,.25)}
+.live-clock .lc-place{font-size:14.5px;font-weight:600;color:#ffe9a8}
+.live-clock .lc-time{font-size:40px;font-weight:800;letter-spacing:1.5px;line-height:1.2;margin:2px 0;font-variant-numeric:tabular-nums;color:#fff}
+.live-clock .lc-ap{font-size:19px;font-weight:700;color:var(--gold-2)}
+.live-clock .lc-date{font-size:14px;font-weight:600;color:#eaf5ee}
+.loc-selects{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.loc-selects .field{margin-bottom:12px}
+/* ---------- হোমের নামাজের বক্স: লাইভ ঘড়ি + দেশ/জেলা ড্রপডাউন (ডিরেক্ট, চাপ দিয়ে অন্য পৃষ্ঠায় নয়) ---------- */
+.home-clock{margin-top:7px;background:linear-gradient(120deg,var(--green-800),var(--green-700));border:1.5px solid var(--gold);border-radius:11px;padding:7px 10px 8px;text-align:center;color:#fff;line-height:1.3;box-shadow:0 2px 8px rgba(10,77,46,.22)}
+.home-clock .hc-place{font-size:13px;font-weight:600;color:#ffe9a8}
+.home-clock .hc-time{font-size:30px;font-weight:800;letter-spacing:1px;line-height:1.15;font-variant-numeric:tabular-nums;color:#fff}
+.home-clock .hc-time .hc-ap{font-size:15px;font-weight:700;color:var(--gold-2)}
+.home-loc{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;text-align:left}
+.home-loc .field{margin-bottom:0}
+.home-loc .field label{display:block;font-weight:700;font-size:13px;margin-bottom:4px;color:var(--ink)}
+.home-loc .field select{width:100%;padding:9px 10px;border:1.5px solid var(--line);border-radius:10px;font-size:15px;font-family:inherit;background:var(--card);color:var(--ink)}
+.home-full-link{display:block;width:100%;margin-top:9px;padding:8px 10px;background:var(--soft);border:1px solid var(--line);border-radius:10px;font-family:inherit;font-size:13.5px;font-weight:700;color:var(--accent);cursor:pointer;text-align:center;scroll-margin-bottom:110px}
+.home-full-link:active{opacity:.75}
+@media(max-width:380px){.home-loc{grid-template-columns:1fr}.home-clock .hc-time{font-size:26px}}
+/* ---------- হোম — পুরো হোমপেজ ঠিক এক স্ক্রিনে (উপরে-নিচে স্ক্রল একদম বন্ধ) ----------
+   হোম খোলা থাকলে পুরো পেজটাই স্ক্রিনের উচ্চতায় আটকে থাকে (body 100dvh /
+   --app-h), নিচের নেভিগেশনের জন্য ঠিক তার মাপের জায়গা ছাড়া থাকে, আর
+   ফ্রেমের ভিতরের সব অংশ (হিরো, নামাজের বক্স, শেষ পড়া, সেবার টাইল)
+   স্ক্রিনের উচ্চতা অনুযায়ী নিজে নিজে একটু ছোট-বড় হয় (svh-ভিত্তিক clamp) —
+   ফলে কোনো অংশ স্ক্রিনের বাইরে যায় না, ভিতরে স্ক্রলও হয় না, আর একটা
+   আরেকটার উপরে ওঠে না বা কেটে যায় না। জায়গা কম হলে সবার আগে সেবার
+   টাইলের গ্রিডটাই চেপে ছোট হয় (flex-shrink), বাকি অংশ নিজের মাপেই থাকে।
+   :has না চলা পুরনো ব্রাউজারের জন্য নিচে নির্দিষ্ট height হিসাবটাও আছে,
+   আর JS-এর home-lock ক্লাসও একই কাজ করে। */
+body:has(#view-home.active){height:100vh;height:100dvh;height:var(--app-h,100dvh);overflow:hidden;overscroll-behavior:none;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:calc(70px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+body:has(#view-home.active) .update-bar{flex:none}
+body:has(#view-home.active) #view-home{flex:1 1 auto;height:auto}
+#view-home{height:calc(100vh - 76px);height:calc(100dvh - 76px);height:calc(var(--app-h,100dvh) - 76px - env(safe-area-inset-top,0px));min-height:0;overflow:hidden;padding:5px 6px}
+#view-home.active{display:flex;flex-direction:column}
+#view-home .home-frame{flex:1 1 auto;width:100%;align-self:stretch;min-height:0;display:flex;flex-direction:column}
+/* হিরো: লোগো ও বিসমিল্লাহ উপরে মাঝখানে, তার নিচে বামে সালাম ও লেখা,
+   ডানে তিন লাইনের তারিখের বক্স — পাশাপাশি বসায় হিরো খাটো থাকে */
+#view-home .hero{flex:none;padding:6px 14px 34px;margin-bottom:-30px}
+#view-home .hero-inner{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:center}
+#view-home .app-logo{grid-column:1/-1;flex-direction:row;justify-content:center;align-items:center;gap:9px;margin-bottom:1px}
+#view-home .app-logo img{width:clamp(26px,4.2svh,42px);height:clamp(26px,4.2svh,42px);border-radius:11px;border-width:2px}
+#view-home .app-logo .logo-name{font-size:clamp(15px,2.2svh,17px);line-height:1.3}
+#view-home .bismillah{grid-column:1/-1;font-size:clamp(16px,2.8svh,24px);line-height:1.32;margin:0}
+#view-home .bismillah-line{grid-column:1/-1;font-size:9px;letter-spacing:5px;line-height:1.25;margin:0}
+#view-home .hero h1{grid-column:1;font-size:clamp(18px,2.7svh,24px);line-height:1.25;align-self:end}
+#view-home .hero .tag{grid-column:1;font-size:clamp(11px,1.6svh,13px);line-height:1.32;margin-top:2px;align-self:start}
+#view-home .date-lines{grid-column:2;grid-row:4/6;margin-top:3px;padding:4px 10px;line-height:1.26;min-width:0;align-self:center}
+#view-home .date-lines .d-hijri{font-size:clamp(12.5px,1.9svh,15px)}
+#view-home .date-lines .d-greg,#view-home .date-lines .d-bn{font-size:clamp(11px,1.7svh,13px)}
+#view-home .mosque{width:130px;bottom:8px}
+/* ফ্রেমের ভিতরের অংশগুলো: মাঝে সমান ফাঁক, স্ক্রল একদম বন্ধ */
+#view-home .wrap{flex:1 1 auto;min-height:0;width:100%;display:flex;flex-direction:column;justify-content:space-between;gap:clamp(3px,.8svh,8px);padding:0 10px 7px;overflow:hidden}
+#view-home .prayer-strip{flex:none;margin:0;padding:clamp(5px,.8svh,8px) 11px;font-size:14px;line-height:1.3}
+#view-home button,#view-home select{line-height:1.3}
+#view-home .prayer-strip .src-note{display:none}
+#view-home .home-clock{margin-top:0;padding:3px 10px 4px;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+#view-home .home-clock .hc-place{font-size:12.5px;line-height:1.3}
+#view-home .home-clock .hc-time{font-size:clamp(18px,3svh,26px);line-height:1.12}
+#view-home .home-clock .hc-time .hc-ap{font-size:14px}
+#view-home .home-loc{grid-template-columns:1fr 1fr;margin-top:clamp(3px,.6svh,6px);gap:7px}
+#view-home .home-loc .field{display:flex;align-items:center;gap:6px;min-width:0}
+#view-home .home-loc .field label{display:block;font-size:12px;font-weight:700;line-height:1.25;margin-bottom:0;color:var(--accent);white-space:nowrap;flex:none}
+#view-home .home-loc .field select{padding:4px 7px;font-size:14px;min-height:31px;flex:1 1 auto;min-width:0;width:auto}
+#view-home .home-full-link{padding:3px 8px;font-size:13px;min-height:25px}
+#view-home .home-prayer-times{margin-top:3px;padding-top:3px}
+#view-home .home-other-grid{gap:4px}
+#view-home .home-prayer-times .hpt{padding:2px 1px;border-radius:8px;line-height:1.22}
+#view-home .home-prayer-times .hpt span{font-size:11.5px;line-height:1.22}
+#view-home .home-prayer-times .hpt b{font-size:13px;line-height:1.22;margin-top:0}
+#view-home .home-current{margin-top:3px;padding:3px 8px 4px;line-height:1.28;border-radius:9px}
+#view-home .home-current .hc-label{display:inline;font-size:13px}
+#view-home .home-current .hc-name{font-size:15.5px}
+#view-home .home-current .hc-times{display:inline;font-size:13.5px;margin-left:4px}
+/* সেহরি ও ইফতার: নাম আর সময় এক লাইনেই পাশাপাশি */
+#view-home .home-si-row{margin-top:3px;gap:4px}
+#view-home .home-si-row .hsi{display:flex;align-items:center;justify-content:center;gap:7px;padding:4px 2px;border-radius:8px;line-height:1.25}
+#view-home .home-si-row .hsi span{display:inline;font-size:12.5px;white-space:nowrap}
+#view-home .home-si-row .hsi b{display:inline;font-size:14.5px;margin:0}
+#view-home .continue-strip{flex:none;padding:clamp(5px,.9svh,9px) 12px;margin:0;border-radius:13px;gap:9px}
+#view-home .continue-strip .cs-txt b{font-size:clamp(14.5px,2.1svh,16px);margin-bottom:0;line-height:1.3}
+#view-home .continue-strip .cs-txt span{font-size:clamp(12px,1.8svh,13px);line-height:1.3}
+#view-home .continue-strip .btn{min-height:clamp(34px,5svh,40px);padding:6px 12px;font-size:13.5px;border-radius:10px}
+#view-home .sec-title{flex:none;font-size:clamp(14.5px,2.2svh,17px);line-height:1.3;margin:0 2px}
+/* সেবার টাইল: দুই সারি সবসময় ফ্রেমের ভিতরে — জায়গা কম হলে গ্রিড চেপে
+   ছোট হয়, টাইল কেটে যায় না, একটা আরেকটার উপরেও ওঠে না */
+#view-home .hgrid{flex:1 1 188px;min-height:96px;max-height:220px;grid-template-rows:1fr 1fr;align-content:stretch;gap:clamp(6px,1.1svh,9px);margin:0;width:100%}
+#view-home .hg-tile{min-height:0;height:auto;padding:7px 3px 6px;gap:5px;font-size:clamp(11.5px,1.7svh,13.5px);border-radius:14px;justify-content:center;overflow:hidden}
+#view-home .hg-tile .hg-label{display:block;line-height:1.28;text-align:center;overflow-wrap:break-word}
+#view-home .hg-ic{width:clamp(25px,4.3svh,46px);height:clamp(25px,4.3svh,46px);border-radius:12px;flex:none}
+#view-home .hg-ic svg{width:56%;height:56%}
+/* খাটো স্ক্রিনে সাজসজ্জার লাইনটা সরে গিয়ে জায়গা ছেড়ে দেয় */
+@media(max-height:800px){
+  #view-home .bismillah-line{display:none}
+  #view-home .hero{padding-top:4px;padding-bottom:28px;margin-bottom:-24px}
+  #view-home .app-logo img{width:30px;height:30px}
+  #view-home .bismillah{font-size:20px}
+  #view-home .hero h1{font-size:19px}
+  #view-home .hero .tag{font-size:11.5px}
+  #view-home .date-lines{padding:3px 9px}
+  #view-home .home-clock .hc-time{font-size:21px}
+  #view-home .home-loc .field select{min-height:29px}
+  #view-home .home-full-link{min-height:23px;font-size:12.5px}
+  #view-home .home-prayer-times .hpt{padding:1px}
+  #view-home .home-current{padding:2px 8px 3px}
+  #view-home .home-current .hc-label,#view-home .home-current .hc-times{font-size:12.5px}
+  #view-home .home-si-row .hsi{padding:3px 2px}
+  #view-home .continue-strip{padding:5px 12px}
+  #view-home .continue-strip .btn{min-height:32px}
+  #view-home .sec-title{font-size:14.5px}
+  #view-home .hgrid{min-height:92px}
+  #view-home .hg-tile{padding:6px 3px 5px}
+}
+/* তারিখের বক্সের পিছনে মসজিদ/চাঁদ যেন লেখা ঢেকে না দেয় */
+#view-home .date-lines{background:rgba(4,35,26,.62)}
+@media(max-width:560px){#view-home .moon{top:50px;right:14px;width:34px;height:34px;box-shadow:-8px 3px 0 0 #f7d774}#view-home .mosque{width:104px;bottom:4px}}
+@media(max-height:640px){
+  #view-home .hero .tag{display:none}
+  #view-home .date-lines{padding:4px 9px;line-height:1.22}
+  #view-home .continue-strip .cs-txt span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+@media(max-height:560px){
+  #view-home .mosque{display:none}
+  #view-home .home-full-link{display:none}
+  #view-home .sec-title{display:none}
+  #view-home .hg-ic{width:24px;height:24px;border-radius:9px}
+  #view-home .hgrid{min-height:92px}
+}
+/* ফোন আড়াআড়ি (ল্যান্ডস্কেপ) ধরলে উচ্চতা এত কম যে এক স্ক্রিনে সব ধরে না —
+   তখনই শুধু ভিতরে স্ক্রল করে সব দেখা যাবে, কিছু কেটে যাবে না */
+@media(max-height:500px) and (orientation:landscape){
+  #view-home .wrap{overflow-y:auto}
+  #view-home .hgrid{flex:none;height:150px}
+}
+/* ---------- হোম-লক (জাভাস্ক্রিপ্টের ক্লাস দিয়ে) ----------
+   উপরের :has() নিয়ম পুরনো ওয়েবভিউতে না চললে হোম পেজ লম্বা হয়ে স্ক্রল
+   হতো — তাই go() প্রতিবার body-তে এই ক্লাসটি বসায়/তোলে। ক্লাস থাকলে
+   body ঠিক ডিসপ্লের উচ্চতায় (100dvh / --app-h) আটকে থাকে, হোম তার
+   ভিতরের পুরো জায়গাটুকুই পায় — পেজ কখনো ডিসপ্লের চেয়ে লম্বা হয় না,
+   স্ক্রল হয় না, সবকিছু ডিসপ্লের ভিতরেই থাকে। অন্য পেজে গেলে ক্লাস
+   উঠে যায়, সেখানে আগের মতোই স্বাভাবিক স্ক্রল চলে। */
+html.home-lock{overflow:hidden;overscroll-behavior:none}
+body.home-lock{height:100vh;height:100dvh;height:var(--app-h,100dvh);overflow:hidden;overscroll-behavior:none;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:calc(70px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+body.home-lock .update-bar{flex:none}
+body.home-lock #view-home{flex:1 1 auto;height:auto;min-height:0}
+@media(max-width:380px){.loc-selects{grid-template-columns:1fr}.live-clock .lc-time{font-size:33px}}
+@media(max-width:560px){.moon{top:74px;width:42px;height:42px;box-shadow:-10px 4px 0 0 #f7d774}.bismillah{font-size:25px;padding:0 8px}}
+.read-card{background:linear-gradient(135deg,#073d26,#0e6b3e);color:#fff;border:none}
+.read-card h2{color:#fff}
+.read-card .btn{background:var(--gold);color:#3a2a00;border:none}
+.pill{display:inline-block;background:var(--green-800);color:#fff;padding:4px 14px;border-radius:999px;font-size:13.5px;font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:6px;background:var(--green-800);color:#fff;border:none;border-radius:12px;padding:10px 18px;font-size:15.5px;font-weight:600;min-height:44px}
+.btn.gold{background:var(--gold);color:#3a2a00}
+.btn.ghost{background:var(--soft);color:var(--accent);border:1px solid var(--line)}
+.btn:active{transform:scale(.98)}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(min-width:620px){.quick{grid-template-columns:repeat(6,1fr)}}
+.quick button{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 6px 10px;font-size:14.5px;font-weight:600;color:var(--ink);box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;gap:7px;min-height:88px}
+.quick .ic{width:46px;height:46px;border-radius:50%;background:var(--soft);display:grid;place-items:center}
+.quick svg{width:26px;height:26px;stroke:var(--green-700);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* ---------- HOME ICON GRID (সব পৃষ্ঠা এক গ্রিডে — ক্রম ছবির অ্যাপের থেকে ইচ্ছা করে আলাদা) ---------- */
+.hgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 8px;margin-bottom:6px}
+@media(min-width:640px){.hgrid{grid-template-columns:repeat(6,1fr)}}
+.hg-tile{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:12px 3px 10px;display:flex;flex-direction:column;align-items:center;gap:8px;font-family:inherit;font-size:13px;font-weight:700;color:var(--ink);line-height:1.3;min-height:96px}
+.hg-tile:active{transform:scale(.96)}
+.hg-ic{width:48px;height:48px;border-radius:15px;background:var(--soft);border:1.5px solid rgba(201,162,39,.55);display:grid;place-items:center;flex:none}
+.hg-ic svg{width:26px;height:26px;stroke:var(--green-700);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-color-scheme: dark){.hg-ic svg{stroke:var(--gold-2)}}
+/* হোম গ্রিডের টাইল সাদামাটা: কার্ডের নিজের রঙ (--card), আইকন হালকা বাক্সে সবুজ/সোনালি রেখায় —
+   উপরের .hg-tile / .hg-ic মূল স্টাইলই যথেষ্ট, আলাদা রঙিন ওভাররাইড নেই। */
+@media(max-width:380px){.hgrid{gap:10px 6px}.hg-tile{font-size:12px;min-height:90px}.hg-ic{width:44px;height:44px}}
+/* ---------- শেষ পড়া — সেবাসমূহের উপরে সরু স্ট্রিপ ---------- */
+.continue-strip{display:flex;align-items:center;gap:12px;background:linear-gradient(120deg,#073d26,#0e6b3e);color:#fff;border:1.5px solid var(--gold);border-radius:16px;padding:13px 14px;margin:4px 0 2px;box-shadow:var(--shadow)}
+.continue-strip .cs-txt{flex:1;min-width:0}
+.continue-strip .cs-txt b{display:block;font-size:16px;margin-bottom:2px}
+.continue-strip .cs-txt span{font-size:13.5px;opacity:.92;line-height:1.45;display:block}
+.continue-strip .btn{flex:none;background:var(--gold);color:#3a2a00;border:none}
+.sec-title{font-size:19px;font-weight:700;margin:18px 2px 10px;color:var(--green-800)}
+@media (prefers-color-scheme: dark){.sec-title{color:var(--gold-2)}}
+.banner{display:flex;align-items:center;gap:12px;color:#fff;border:none;text-align:left;width:100%;border-radius:16px;padding:16px;font-size:16px}
+.banner small{display:block;opacity:.85;font-weight:400;font-size:13.5px;margin-top:2px}
+.banner .go{margin-left:auto;background:rgba(255,255,255,.9);color:#073d26;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;flex:none}
+/* ---------- ইসলামিক বার্তা (রমজান কর্নারের ভিতরে কার্ড-তালিকা) ---------- */
+.barta-today{background:linear-gradient(135deg,#073d26,#0e6b3e);color:#fff;border:1.5px solid var(--gold);padding:20px 18px}
+.barta-today .bt-text{font-size:25px;font-weight:700;line-height:1.65;margin:12px 0 2px}
+.barta-card .bt-msg{font-size:18.5px;line-height:1.7;margin:2px 0 0;font-weight:600}
+/* ---------- প্রশ্ন-উত্তর (রমজান কর্নারের ভিতরে — অফলাইন) ---------- */
+.qa-ask-card{background:linear-gradient(135deg,#073d26,#0e6b3e);color:#fff;border:1.5px solid var(--gold)}
+.qa-ask-card h2{color:#fff !important}
+.qa-ask-card p{color:#eaf5ee;line-height:1.6}
+.qa-search-row{display:flex;gap:8px;margin-top:10px}
+.qa-search-row input{flex:1;min-width:0;padding:13px 14px;border-radius:12px;border:1.5px solid var(--gold);font-size:16px;font-family:inherit;background:#fff;color:#14231c}
+.qa-search-row button{flex:none}
+.qa-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.qa-chip{border:1.5px solid rgba(255,255,255,.45);background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:7px 13px;font-size:13.5px;font-weight:700;min-height:36px}
+.qa-chip.on{background:var(--gold);color:#3a2a00;border-color:var(--gold)}
+.qa-cat-row{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 12px}
+.qa-cat{border:1.5px solid var(--line);background:var(--card);color:var(--accent);border-radius:999px;padding:7px 13px;font-size:13.5px;font-weight:700;min-height:36px}
+.qa-cat.on{background:var(--green-800);color:#fff;border-color:var(--green-800)}
+.qa-answer-box{display:none;margin-top:12px;background:#ffffff;color:#0d2016;border-radius:14px;padding:16px;border:2.5px solid var(--gold);box-shadow:0 4px 16px rgba(0,0,0,.35);text-align:left}
+.qa-answer-box.show{display:block}
+.qa-answer-box .qa-aq{font-weight:800;font-size:18px;color:#073d26;line-height:1.55;margin:0 0 8px}
+.qa-answer-box .qa-aa{font-size:17px;line-height:1.9;margin:0;color:#0d2016;font-weight:600}
+.qa-answer-box .qa-tag{display:inline-block;background:#0e6b3e;color:#ffffff;font-size:12.5px;font-weight:800;padding:4px 10px;border-radius:999px;margin-bottom:9px}
+.qa-item{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:8px;overflow:hidden}
+.qa-item summary{list-style:none;cursor:pointer;padding:13px 14px;font-weight:700;font-size:15.5px;line-height:1.55;display:flex;gap:8px;align-items:flex-start}
+.qa-item summary::-webkit-details-marker{display:none}
+.qa-item summary .qa-qno{flex:none;background:var(--soft);color:var(--accent);font-size:12px;font-weight:800;border-radius:999px;padding:3px 8px;margin-top:1px}
+.qa-item .qa-qhead{padding:13px 14px;font-weight:700;font-size:15.5px;line-height:1.55;display:flex;gap:8px;align-items:flex-start}
+.qa-item .qa-qhead .qa-qno{flex:none;background:var(--soft);color:var(--accent);font-size:12px;font-weight:800;border-radius:999px;padding:3px 8px;margin-top:1px}
+.qa-item .qa-ans{padding:0 14px 14px 14px;font-size:16px;line-height:1.85;color:var(--ink);font-weight:600;border-top:1px dashed var(--line);padding-top:10px}
+.qa-count{font-size:13.5px;font-weight:700;color:var(--muted);margin:4px 2px 10px}
+.qa-empty{text-align:center;color:var(--muted);padding:22px 14px;background:var(--card);border:1px dashed var(--line);border-radius:14px;line-height:1.7}
+
+/* ---------- হোম স্ক্রিন উইজেট (ফোনের ডিসপ্লেতে নামাজের সময় — মুসলিম বাংলা অ্যাপের উইজেটের ধাঁচে) ----------
+   গাঢ় কার্ডে: বড় তারিখ, লেবেলসহ আরবি (হিজরি), ইংরেজি ও বাংলা — তিন তারিখই, ডানদিকে
+   শুধু লাইভ ঘড়ি (উপরে কোনো লোগো নেই), সূর্যোদয়-সূর্যাস্ত, আর পাঁচ ওয়াক্তের প্রতিটি সময় (ছোট সাইজেও সংকুচিত
+   বিন্যাসে সব ওয়াক্ত দেখায়) — চলমান ওয়াক্ত সাদা ঘরে। একই কার্ড নামাজের ওয়াক্ত
+   পৃষ্ঠায় প্রিভিউ হিসেবেও দেখায়; হোস্ট উইজেট ভিউতে শুধু এই কার্ডটাই পুরো জায়গা জুড়ে থাকে। */
+#widget-prayer{display:none}
+.wg-card{background:linear-gradient(155deg,#262d28 0%,#171d19 60%,#10140f 100%);color:#fff;border-radius:22px;padding:11px 13px 10px;box-shadow:0 10px 26px rgba(0,0,0,.35);overflow:hidden;font-family:inherit}
+.wg-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.wg-daynum{font-size:29px;font-weight:800;line-height:1.05;color:#fff}
+.wg-hijri{font-size:14.5px;font-weight:700;line-height:1.35;margin-top:2px;color:#fff}
+.wg-bangla{font-size:12.5px;font-weight:600;line-height:1.35;color:rgba(255,255,255,.82)}
+.wg-eng{font-size:12.5px;font-weight:600;line-height:1.35;color:rgba(255,255,255,.82)}
+.wg-dlab{display:inline-block;font-size:9.5px;font-weight:800;line-height:1.7;color:#ffe9a8;background:rgba(233,196,106,.16);border:1px solid rgba(233,196,106,.55);border-radius:5px;padding:0 5px;margin-right:5px;vertical-align:1px;white-space:nowrap}
+.wg-brand{flex:none;text-align:right;min-width:86px;padding-top:4px;display:flex;flex-direction:column;align-items:flex-end}
+.wg-clock{font-size:19px;font-weight:800;color:var(--gold-2);letter-spacing:.3px;line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap}
+.wg-clock .wg-ap{font-size:12px}
+.wg-place{font-size:11px;font-weight:600;color:rgba(255,255,255,.75);white-space:nowrap;margin-top:2px}
+/* সূর্যোদয়-সূর্যাস্ত: বর্ডার নয় — সরাসরি ভরা নেভি ব্লু বাক্স, লেখা ও টাইম
+   তার ভিতরে একই লাইনে পাশাপাশি বসে (টাইম নিচে নয়); মাঝের ভাগের দাগ হালকা সাদা */
+.wg-sun{display:flex;justify-content:center;gap:0;width:fit-content;max-width:100%;margin:7px auto 0;border:none;border-radius:11px;background:#1b3a7d;overflow:hidden;font-size:13px;font-weight:600;color:#ffe9a8;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+.wg-sun span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;padding:3px 12px}
+.wg-sun span+span{border-left:2px solid rgba(255,255,255,.35)}
+.wg-sun svg{width:17px;height:17px;stroke:#f7d774;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wg-sun b{color:#fff;font-weight:800}
+.wg-prayers{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:8px}
+.wg-p{text-align:center;padding:5px 1px 4px;border-radius:11px;line-height:1.3;min-width:0}
+.wg-p svg{width:21px;height:21px;stroke:#f7d774;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block;margin:0 auto 1px}
+.wg-p .wg-pname{display:block;font-size:13px;font-weight:800;color:var(--gold-2)}
+.wg-p .wg-prange{display:block;font-size:10.5px;font-weight:600;color:rgba(255,255,255,.92);white-space:nowrap;margin-top:1px}
+.wg-p.now{background:#ffffff;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+.wg-p.now svg{stroke:var(--green-700)}
+.wg-p.now .wg-pname{color:var(--green-800)}
+.wg-p.now .wg-prange{color:#33413a}
+.wg-next{display:none}
+.wg-foot{display:none}
+/* ---------- উইজেটের নিচের শর্টকাট লেয়ার — ওয়াক্তের সারির নিচে: কুরআন, দোয়া, তাসবিহ, ক্যালেন্ডার + অন্যান্য ----------
+   পাঁচটি অপশন এক সারিতে; পঞ্চম "অন্যান্য" চাপ দিলে তার নিচে আরেকটি লেয়ার খুলে বাকি সব পৃষ্ঠা দেখায়।
+   প্রতিটি অপশন ছবি (আইকন) সহ টাইল, আর ছবির নিচে নামের লেখা — কুরআনের নিচে "কুরআন", দোয়ার নিচে "দোয়া"। */
+.wg-shortcuts{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,.16)}
+.wg-sc{min-height:0;background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.05));border:1px solid rgba(233,196,106,.4);border-radius:12px;padding:6px 1px 5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-family:inherit;font-size:11.5px;font-weight:800;color:#ffffff;text-shadow:0 0 7px rgba(255,255,255,.45),0 1px 2px rgba(0,0,0,.45);line-height:1.2;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.wg-sc svg{width:24px;height:24px;stroke:#ffe27a;fill:none;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 3px rgba(255,226,122,.45))}
+.wg-sc:active{transform:scale(.95)}
+.wg-sc.wg-other{background:linear-gradient(160deg,rgba(233,196,106,.32),rgba(233,196,106,.12));border-color:rgba(233,196,106,.7);color:#ffe9a8}
+.wg-sc .wg-chev{font-size:9px;line-height:1;color:#ffe9a8;font-weight:600}
+/* উইজেটের শর্টকাট টাইল রঙিন — আগের রঙিন নমুনার (সংস্করণ ১.৩.৪) হুবহু রঙের স্কিম:
+   প্রতিটি পৃষ্ঠার টাইলের নিজের আলাদা গ্র্যাডিয়েন্ট রঙ, লেখা সাদা, আইকন সাদা রেখায়।
+   কোন টাইল কোন জায়গায় আছে (লেয়ার, ক্রম, মধ্যখান/সাইডের অবস্থান) তা আগের মতোই —
+   শুধু রঙগুলো জায়গায় জায়গায় বসেছে। শুধু ডিসপ্লে উইজেটে; অ্যাপের হোম গ্রিড সাদামাটাই থাকে। */
+.wg-card .wg-sc{border-color:rgba(255,255,255,.35);text-shadow:0 1px 3px rgba(0,0,0,.35)}
+.wg-card .wg-sc svg{stroke:#ffffff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.3))}
+.wg-card .wg-sc .wg-chev{color:#ffffff}
+.wg-card .wg-sc img{border:1.5px solid #ffffff}
+.wg-card .wg-sc[onclick*="quran"]{background:linear-gradient(160deg,#2fbf71,#0e7a3d)}
+.wg-card .wg-sc[onclick*="dua"]{background:linear-gradient(160deg,#f4529b,#be185d)}
+.wg-card .wg-sc[onclick*="tasbih"]{background:linear-gradient(160deg,#ff9a1f,#e65100)}
+.wg-card .wg-sc[onclick*="calendar"]{background:linear-gradient(160deg,#ef4444,#b91c1c)}
+.wg-card .wg-sc[onclick*="audio"]{background:linear-gradient(160deg,#a855f7,#6d28d9)}
+.wg-card .wg-sc[onclick*="mushabbah"]{background:linear-gradient(160deg,#38a8e8,#1565c0)}
+.wg-card .wg-sc[onclick*="qibla"]{background:linear-gradient(160deg,#8b5cf6,#5b21b6)}
+.wg-card .wg-sc[onclick*="zakat"]{background:linear-gradient(160deg,#ca8a04,#854d0e)}
+.wg-card .wg-sc[onclick*="ramadan"]{background:linear-gradient(160deg,#2b4acb,#172554)}
+.wg-card .wg-sc[onclick*="prayer"]{background:linear-gradient(160deg,#0d9488,#115e59)}
+.wg-card .wg-sc[onclick*="bookmarks"]{background:linear-gradient(160deg,#be123c,#881337)}
+.wg-card .wg-sc[onclick*="names"]{background:linear-gradient(160deg,#06a8c4,#155e75)}
+.wg-card .wg-sc[onclick*="settings"]{background:linear-gradient(160deg,#64748b,#334155)}
+.wg-card .wg-sc.wg-other{background:linear-gradient(160deg,#d97706,#92400e);border-color:rgba(255,255,255,.35);color:#ffffff}
+.wg-card .wg-sc.wg-other .wg-chev{color:#ffffff}
+.wg-more{display:none;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:5px}
+.wg-more.open{display:grid}
+.wg-more .wg-sc{padding:5px 1px 4px;border-radius:11px;font-size:10.5px}
+.wg-more .wg-sc svg{width:20px;height:20px}
+/* ---------- উইজেটের দ্বিতীয় শর্টকাট লেয়ার — প্রথম লেয়ারের নিচে: তিলাওয়াত, দোয়া, মুশাব্বাহ + অন্যান্য ----------
+   চারটি অপশন এক সারিতে; চতুর্থ "অন্যান্য" চাপ দিলে তার নিচে আরেকটি লেয়ার খুলে বাকি সব পৃষ্ঠা দেখায়।
+   এখানেও প্রতিটি টাইলে ছবির নিচে নামের লেখা থাকে। */
+.wg-layer2{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:5px}
+.wg-more2{display:none;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:5px}
+.wg-more2.open{display:grid}
+.wg-more2 .wg-sc{padding:5px 1px 4px;border-radius:11px;font-size:10.5px}
+.wg-more2 .wg-sc svg{width:20px;height:20px}
+/* অ্যাপের ভিতরে প্রিভিউ (নামাজের ওয়াক্ত পৃষ্ঠা) */
+.wg-preview-note{font-size:13.5px;color:var(--muted);line-height:1.6;margin:8px 2px 0}
+/* ---------- উইজেট ভিউ: হোস্টের বাক্সে শুধু উইজেট কার্ড ---------- */
+html[data-hatch-view="widget"],html[data-hatch-view="widget"] body{height:100%}
+html[data-hatch-view="widget"] body{padding-bottom:0}
+html[data-hatch-view="widget"] .view,html[data-hatch-view="widget"] nav.bottom,html[data-hatch-view="widget"] .update-bar,html[data-hatch-view="widget"] #toast{display:none !important}
+html[data-hatch-view="widget"] #widget-prayer{display:block;height:100%}
+html[data-hatch-view="widget"] #widget-prayer .wg-card{height:100%;border-radius:20px}
+/* মাঝারি (ল্যান্ডস্কেপ ~360×168) — রেফারেন্স ছবির বিন্যাস, ১৬৮px উচ্চতায় সব লাইন ভিতরে রাখতে সংকুচিত */
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-card{padding:3px 11px 3px;border-radius:18px}
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-daynum{font-size:10.5px;line-height:1.05}
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-hijri{font-size:9px;margin-top:0;line-height:1.1}
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-eng{font-size:8px;line-height:1.1}
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-bangla{font-size:8px;line-height:1.1}
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-dlab{font-size:8px;padding:0 4px;margin-right:4px}
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-clock{font-size:12.5px}
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-brand{min-width:74px;padding-top:2px}
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-shortcuts{margin-top:1px;padding-top:1px;gap:3px}
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-sc{flex-direction:column;justify-content:center;padding:1px;border-radius:9px;font-size:9px;gap:1px;line-height:1.15}
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-sc svg{width:14px;height:14px;flex:none}
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-sc .wg-chev{display:none}
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-more{gap:4px;margin-top:3px}
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-more .wg-sc{flex-direction:column;padding:2px 1px;font-size:9px}
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-more .wg-sc svg{width:12px;height:12px}
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-layer2{gap:3px;margin-top:1px}
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-more2{gap:4px;margin-top:3px}
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-more2 .wg-sc{flex-direction:column;padding:2px 1px;font-size:9px}
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-more2 .wg-sc svg{width:12px;height:12px}
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-place{font-size:9.5px}
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-sun{margin-top:0;font-size:10px}
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-sun span{padding:0 7px}
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-sun svg{width:12px;height:12px}
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-prayers{margin-top:1px;gap:3px}
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-p{padding:0 1px;border-radius:9px;line-height:1.15}
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-p svg{width:8px;height:8px;margin-bottom:0}
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-p .wg-pname{font-size:9.5px}
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-p .wg-prange{font-size:8px;margin-top:0}
+/* ছোট (~168×168) ও ঘড়ি: আরবি, ইংরেজি, বাংলা — তিন তারিখই + লাইভ ঘড়ি + পাঁচ ওয়াক্তের
+   প্রতিটি সময় (জায়গা সংকুচিত বলে শুধু শুরুর সময়) + চলমান/পরবর্তী ওয়াক্তের কাউন্টডাউন */
+html[data-hatch-view="widget"][data-hatch-size="small"] .wg-card,html[data-hatch-view="widget"][data-hatch-size="watch"] .wg-card,html[data-hatch-view="widget"][data-hatch-size="watch_round"] .wg-card{padding:8px 9px;text-align:center}
+html[data-hatch-view="widget"][data-hatch-size="small"] .wg-shortcuts,html[data-hatch-view="widget"][data-hatch-size="small"] .wg-more,html[data-hatch-view="widget"][data-hatch-size="small"] .wg-layer2,html[data-hatch-view="widget"][data-hatch-size="small"] .wg-more2,html[data-hatch-view="widget"][data-hatch-size="small"] .wg-sun,html[data-hatch-view="widget"][data-hatch-size="small"] .wg-place,html[data-hatch-view="widget"][data-hatch-size="small"] .wg-daynum,html[data-hatch-view="widget"][data-hatch-size="small"] .wg-dlab,html[data-hatch-view="widget"][data-hatch-size="small"] .wg-p svg,html[data-hatch-view="widget"][data-hatch-size="small"] .wg-pe,
+html[data-hatch-view="widget"][data-hatch-size="watch"] .wg-shortcuts,html[data-hatch-view="widget"][data-hatch-size="watch"] .wg-more,html[data-hatch-view="widget"][data-hatch-size="watch"] .wg-layer2,html[data-hatch-view="widget"][data-hatch-size="watch"] .wg-more2,html[data-hatch-view="widget"][data-hatch-size="watch"] .wg-sun,html[data-hatch-view="widget"][data-hatch-size="watch"] .wg-place,html[data-hatch-view="widget"][data-hatch-size="watch"] .wg-daynum,html[data-hatch-view="widget"][data-hatch-size="watch"] .wg-dlab,html[data-hatch-view="widget"][data-hatch-size="watch"] .wg-p svg,html[data-hatch-view="widget"][data-hatch-size="watch"] .wg-pe,
+html[data-hatch-view="widget"][data-hatch-size="watch_round"] .wg-shortcuts,html[data-hatch-view="widget"][data-hatch-size="watch_round"] .wg-more,html[data-hatch-view="widget"][data-hatch-size="watch_round"] .wg-layer2,html[data-hatch-view="widget"][data-hatch-size="watch_round"] .wg-more2,html[data-hatch-view="widget"][data-hatch-size="watch_round"] .wg-sun,html[data-hatch-view="widget"][data-hatch-size="watch_round"] .wg-place,html[data-hatch-view="widget"][data-hatch-size="watch_round"] .wg-daynum,html[data-hatch-view="widget"][data-hatch-size="watch_round"] .wg-dlab,html[data-hatch-view="widget"][data-hatch-size="watch_round"] .wg-p svg,html[data-hatch-view="widget"][data-hatch-size="watch_round"] .wg-pe{display:none}
+html[data-hatch-view="widget"][data-hatch-size="small"] .wg-top,html[data-hatch-view="widget"][data-hatch-size="watch"] .wg-top,html[data-hatch-view="widget"][data-hatch-size="watch_round"] .wg-top{flex-direction:column;align-items:center;gap:1px}
+html[data-hatch-view="widget"][data-hatch-size="small"] .wg-dates,html[data-hatch-view="widget"][data-hatch-size="watch"] .wg-dates,html[data-hatch-view="widget"][data-hatch-size="watch_round"] .wg-dates{width:100%}
+html[data-hatch-view="widget"][data-hatch-size="small"] .wg-brand,html[data-hatch-view="widget"][data-hatch-size="watch"] .wg-brand,html[data-hatch-view="widget"][data-hatch-size="watch_round"] .wg-brand{min-width:0}
+html[data-hatch-view="widget"][data-hatch-size="small"] .wg-hijri,html[data-hatch-view="widget"][data-hatch-size="watch"] .wg-hijri,html[data-hatch-view="widget"][data-hatch-size="watch_round"] .wg-hijri{font-size:11px;margin-top:0;line-height:1.3}
+html[data-hatch-view="widget"][data-hatch-size="small"] .wg-eng,html[data-hatch-view="widget"][data-hatch-size="watch"] .wg-eng,html[data-hatch-view="widget"][data-hatch-size="watch_round"] .wg-eng{font-size:10px;margin-top:1px;line-height:1.3}
+html[data-hatch-view="widget"][data-hatch-size="small"] .wg-bangla,html[data-hatch-view="widget"][data-hatch-size="watch"] .wg-bangla,html[data-hatch-view="widget"][data-hatch-size="watch_round"] .wg-bangla{font-size:10px;margin-top:1px;line-height:1.3}
+html[data-hatch-view="widget"][data-hatch-size="small"] .wg-clock,html[data-hatch-view="widget"][data-hatch-size="watch"] .wg-clock,html[data-hatch-view="widget"][data-hatch-size="watch_round"] .wg-clock{font-size:23px;margin-top:1px}
+html[data-hatch-view="widget"][data-hatch-size="small"] .wg-prayers,html[data-hatch-view="widget"][data-hatch-size="watch"] .wg-prayers,html[data-hatch-view="widget"][data-hatch-size="watch_round"] .wg-prayers{display:grid;margin-top:5px;gap:2px}
+html[data-hatch-view="widget"][data-hatch-size="small"] .wg-p,html[data-hatch-view="widget"][data-hatch-size="watch"] .wg-p,html[data-hatch-view="widget"][data-hatch-size="watch_round"] .wg-p{padding:3px 0 2px;border-radius:8px}
+html[data-hatch-view="widget"][data-hatch-size="small"] .wg-p .wg-pname,html[data-hatch-view="widget"][data-hatch-size="watch"] .wg-p .wg-pname,html[data-hatch-view="widget"][data-hatch-size="watch_round"] .wg-p .wg-pname{font-size:9.5px;white-space:nowrap}
+html[data-hatch-view="widget"][data-hatch-size="small"] .wg-p .wg-prange,html[data-hatch-view="widget"][data-hatch-size="watch"] .wg-p .wg-prange,html[data-hatch-view="widget"][data-hatch-size="watch_round"] .wg-p .wg-prange{font-size:9px;letter-spacing:-.2px;margin-top:0}
+html[data-hatch-view="widget"][data-hatch-size="small"] .wg-next,html[data-hatch-view="widget"][data-hatch-size="watch"] .wg-next,html[data-hatch-view="widget"][data-hatch-size="watch_round"] .wg-next{display:block;margin-top:4px;font-size:11px;font-weight:700;line-height:1.45;color:#fff}
+html[data-hatch-view="widget"][data-hatch-size="small"] .wg-next b,html[data-hatch-view="widget"][data-hatch-size="watch"] .wg-next b,html[data-hatch-view="widget"][data-hatch-size="watch_round"] .wg-next b{color:var(--gold-2)}
+html[data-hatch-view="widget"][data-hatch-size="watch"] .wg-card{background:#000}
+html[data-hatch-view="widget"][data-hatch-size="watch_round"] .wg-card{background:#000;border-radius:999px;padding:16px 20px}
+html[data-hatch-view="widget"][data-hatch-size="watch_round"] .wg-hijri{font-size:10.5px}
+html[data-hatch-view="widget"][data-hatch-size="watch_round"] .wg-eng,html[data-hatch-view="widget"][data-hatch-size="watch_round"] .wg-bangla{font-size:9.5px}
+html[data-hatch-view="widget"][data-hatch-size="watch_round"] .wg-clock{font-size:20px}
+html[data-hatch-view="widget"][data-hatch-size="watch_round"] .wg-p .wg-pname{font-size:9px}
+html[data-hatch-view="widget"][data-hatch-size="watch_round"] .wg-p .wg-prange{font-size:8.5px}
+html[data-hatch-view="widget"][data-hatch-size="watch_round"] .wg-next{font-size:10px}
+/* বড় (~360×360): লম্বা করে পুরো বাক্স জুড়ে টানা নয় — আগের মতোই চ্যাপ্টা (চওড়া) কার্ড।
+   মাঝারি আকারের চ্যাপ্টা বিন্যাসটাই কিছুটা বড় করে বাক্সের মাঝখানে বসে; লেয়ারগুলো আগের
+   মতোই পরপর থাকে (তারিখ+ঘড়ি, পাঁচ ওয়াক্ত, শর্টকাট লেয়ার ১,
+   শর্টকাট লেয়ার ২, সেহরি/ইফতার, তার নিচে সূর্যোদয়-সূর্যাস্ত), উপরে-নিচের বাড়তি জায়গা স্বচ্ছ থাকে। */
+html[data-hatch-view="widget"][data-hatch-size="large"] #widget-prayer{display:flex;align-items:center}
+html[data-hatch-view="widget"][data-hatch-size="large"] #widget-prayer .wg-card{height:auto;width:100%;padding:8px 14px 7px;border-radius:20px}
+html[data-hatch-view="widget"][data-hatch-size="large"] .wg-daynum{font-size:15px;line-height:1.05}
+html[data-hatch-view="widget"][data-hatch-size="large"] .wg-hijri{font-size:12.5px;margin-top:0;line-height:1.2}
+html[data-hatch-view="widget"][data-hatch-size="large"] .wg-eng{font-size:11px;line-height:1.2}
+html[data-hatch-view="widget"][data-hatch-size="large"] .wg-bangla{font-size:11px;line-height:1.2}
+html[data-hatch-view="widget"][data-hatch-size="large"] .wg-dlab{font-size:10px;padding:0 4px;margin-right:4px}
+html[data-hatch-view="widget"][data-hatch-size="large"] .wg-clock{font-size:19px}
+html[data-hatch-view="widget"][data-hatch-size="large"] .wg-brand{min-width:110px;padding-top:2px}
+html[data-hatch-view="widget"][data-hatch-size="large"] .wg-place{font-size:11.5px}
+html[data-hatch-view="widget"][data-hatch-size="large"] .wg-sun{margin-top:4px;font-size:12.5px}
+html[data-hatch-view="widget"][data-hatch-size="large"] .wg-sun span{padding:2px 11px}
+html[data-hatch-view="widget"][data-hatch-size="large"] .wg-sun svg{width:15px;height:15px}
+html[data-hatch-view="widget"][data-hatch-size="large"] .wg-prayers{margin-top:3px;gap:5px}
+html[data-hatch-view="widget"][data-hatch-size="large"] .wg-p{padding:2px 1px;border-radius:11px;line-height:1.2}
+html[data-hatch-view="widget"][data-hatch-size="large"] .wg-p svg{width:13px;height:13px;margin-bottom:0}
+html[data-hatch-view="widget"][data-hatch-size="large"] .wg-p .wg-pname{font-size:12.5px}
+html[data-hatch-view="widget"][data-hatch-size="large"] .wg-p .wg-prange{font-size:10.5px;margin-top:0}
+html[data-hatch-view="widget"][data-hatch-size="large"] .wg-shortcuts{gap:5px;margin-top:4px;padding-top:4px}
+html[data-hatch-view="widget"][data-hatch-size="large"] .wg-sc{padding:3px 1px;border-radius:11px;font-size:12px;gap:2px;line-height:1.2}
+html[data-hatch-view="widget"][data-hatch-size="large"] .wg-sc svg{width:20px;height:20px}
+html[data-hatch-view="widget"][data-hatch-size="large"] .wg-more{gap:5px;margin-top:4px}
+html[data-hatch-view="widget"][data-hatch-size="large"] .wg-more .wg-sc{padding:3px 1px;font-size:11px}
+html[data-hatch-view="widget"][data-hatch-size="large"] .wg-more .wg-sc svg{width:17px;height:17px}
+html[data-hatch-view="widget"][data-hatch-size="large"] .wg-layer2{gap:5px;margin-top:4px}
+html[data-hatch-view="widget"][data-hatch-size="large"] .wg-more2{gap:5px;margin-top:4px}
+html[data-hatch-view="widget"][data-hatch-size="large"] .wg-more2 .wg-sc{padding:3px 1px;font-size:11px}
+html[data-hatch-view="widget"][data-hatch-size="large"] .wg-more2 .wg-sc svg{width:17px;height:17px}
+html[data-hatch-view="widget"][data-hatch-size="large"] .wg-next{display:none}
+html[data-hatch-view="widget"][data-hatch-size="large"] .wg-foot{display:flex;justify-content:center;align-items:center;gap:0;margin-top:4px}
+/* সেহরি-ইফতার: বর্ডার নয় — সরাসরি ভরা নেভি ব্লু বাক্স, লেখা ও টাইম তার ভিতরে
+   একই লাইনে পাশাপাশি বসে (টাইম নিচে নয়); মাঝের ভাগের দাগ হালকা সাদা */
+html[data-hatch-view="widget"][data-hatch-size="large"] .wg-foot div{background:#1b3a7d;border:none;text-align:center;padding:3px 10px;font-size:11.5px;font-weight:700;color:#ffe9a8;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+html[data-hatch-view="widget"][data-hatch-size="large"] .wg-foot div:first-child{border-radius:11px 0 0 11px}
+html[data-hatch-view="widget"][data-hatch-size="large"] .wg-foot div:nth-child(2){border-radius:0 11px 11px 0;border-left:2px solid rgba(255,255,255,.35)}
+html[data-hatch-view="widget"][data-hatch-size="large"] .wg-foot b{display:inline;font-size:13px;color:#fff}
+/* ---------- উইজেটে ছোট্ট গোল রিফ্রেশ বোতাম — একদম ডান সাইডের কর্নারে, টাইমের নিচে ----------
+   কার্ডের উপরের ডান কর্নারে লাইভ ঘড়ির টাইম ও জায়গার লেখার ঠিক নিচে বসে।
+   চাপ দিলে আইকনটি ঘোরে, ওয়াক্তের তথ্য নতুন করে লোড হয়, আর আপডেট থাকলে
+   অটো-আপডেট ব্যবস্থা নিজে থেকে তা ডিসপ্লেতে প্রয়োগ করে। */
+.wg-refresh{flex:0 0 30px;width:30px;height:30px;min-height:30px;aspect-ratio:1/1;align-self:flex-end;box-sizing:border-box;border-radius:50%;border:1.5px solid rgba(233,196,106,.85);background:rgba(23,29,25,.55);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.wg-refresh svg{width:16px;height:16px;stroke:#f7d774;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;display:block}
+.wg-refresh:active{transform:scale(.92)}
+.wg-refresh.spinning svg{animation:wgSpin .75s linear infinite}
+@keyframes wgSpin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.wg-refresh.spinning svg{animation:none}}
+/* উইজেটের মাপ-সংশোধন: হোম স্ক্রিনে উইজেট ছবি হিসেবে থাকে (চাপ দিলে অ্যাপ খোলে),
+   তাই টাইলগুলো বাটন নয়, সাধারণ টাইল; সব লেখা কমপক্ষে ১১px; জায়গা কম হলে
+   কম গুরুত্বপূর্ণ সারি বাদ যায়, কোনো লাইন মাঝখানে কাটে না। */
+.wg-card .wg-sc[data-go="quran"]{background:linear-gradient(160deg,#2fbf71,#0e7a3d)}
+.wg-card .wg-sc[data-go="dua"]{background:linear-gradient(160deg,#f4529b,#be185d)}
+.wg-card .wg-sc[data-go="tasbih"]{background:linear-gradient(160deg,#ff9a1f,#e65100)}
+.wg-card .wg-sc[data-go="calendar"]{background:linear-gradient(160deg,#ef4444,#b91c1c)}
+.wg-card .wg-sc[data-go="audio"]{background:linear-gradient(160deg,#a855f7,#6d28d9)}
+.wg-card .wg-sc[data-go="mushabbah"]{background:linear-gradient(160deg,#38a8e8,#1565c0)}
+.wg-card .wg-sc[data-go="qibla"]{background:linear-gradient(160deg,#8b5cf6,#5b21b6)}
+.wg-card .wg-sc[data-go="zakat"]{background:linear-gradient(160deg,#ca8a04,#854d0e)}
+.wg-card .wg-sc[data-go="ramadan"]{background:linear-gradient(160deg,#2b4acb,#172554)}
+.wg-card .wg-sc[data-go="prayer"]{background:linear-gradient(160deg,#0d9488,#115e59)}
+.wg-card .wg-sc[data-go="bookmarks"]{background:linear-gradient(160deg,#be123c,#881337)}
+.wg-card .wg-sc[data-go="names"]{background:linear-gradient(160deg,#06a8c4,#155e75)}
+.wg-card .wg-sc[data-go="settings"]{background:linear-gradient(160deg,#64748b,#334155)}
+html[data-hatch-view="widget"] .wg-chev{font-size:11px}
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-card{padding:6px 12px}
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-daynum,html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-refresh,html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-layer2,html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-more,html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-more2,html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-foot{display:none}
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-hijri{font-size:12px;line-height:1.3}
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-eng,html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-bangla{font-size:11px;line-height:1.3}
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-dlab{font-size:11px;line-height:1.35;padding:0 4px}
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-clock{font-size:17px}
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-place{font-size:11px}
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-prayers{margin-top:4px}
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-p{padding:2px 1px;line-height:1.25}
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-p svg{width:12px;height:12px}
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-p .wg-pname{font-size:11.5px}
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-p .wg-prange{font-size:11px}
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-shortcuts{margin-top:4px;padding-top:4px}
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-sc{font-size:11px;padding:3px 1px}
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-sc svg{width:16px;height:16px}
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-sun{margin-top:4px;font-size:11px}
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-sun span{padding:2px 9px}
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-sun svg{width:13px;height:13px}
+html[data-hatch-view="widget"][data-hatch-size="small"] .wg-card,html[data-hatch-view="widget"][data-hatch-size="watch"] .wg-card{padding:9px 6px}
+html[data-hatch-view="widget"][data-hatch-size="small"] .wg-refresh,html[data-hatch-view="widget"][data-hatch-size="watch"] .wg-refresh,html[data-hatch-view="widget"][data-hatch-size="watch_round"] .wg-refresh{display:none}
+html[data-hatch-view="widget"][data-hatch-size="small"] .wg-eng,html[data-hatch-view="widget"][data-hatch-size="small"] .wg-bangla,html[data-hatch-view="widget"][data-hatch-size="watch"] .wg-eng,html[data-hatch-view="widget"][data-hatch-size="watch"] .wg-bangla{font-size:11px}
+html[data-hatch-view="widget"][data-hatch-size="small"] .wg-clock,html[data-hatch-view="widget"][data-hatch-size="watch"] .wg-clock{font-size:21px}
+html[data-hatch-view="widget"][data-hatch-size="small"] .wg-prayers,html[data-hatch-view="widget"][data-hatch-size="watch"] .wg-prayers{gap:1px;margin-top:6px}
+html[data-hatch-view="widget"][data-hatch-size="small"] .wg-p .wg-pname,html[data-hatch-view="widget"][data-hatch-size="watch"] .wg-p .wg-pname{font-size:11px;letter-spacing:-.4px}
+html[data-hatch-view="widget"][data-hatch-size="small"] .wg-p .wg-prange,html[data-hatch-view="widget"][data-hatch-size="watch"] .wg-p .wg-prange{font-size:11px;letter-spacing:-.6px}
+html[data-hatch-view="widget"][data-hatch-size="watch_round"] .wg-hijri{font-size:11px}
+html[data-hatch-view="widget"][data-hatch-size="watch_round"] .wg-eng,html[data-hatch-view="widget"][data-hatch-size="watch_round"] .wg-bangla{font-size:11px}
+html[data-hatch-view="widget"][data-hatch-size="watch_round"] .wg-p .wg-pname{font-size:11px}
+html[data-hatch-view="widget"][data-hatch-size="watch_round"] .wg-p .wg-prange{display:none}
+html[data-hatch-view="widget"][data-hatch-size="watch_round"] .wg-next{font-size:11px}
+html[data-hatch-view="widget"][data-hatch-size="large"] #widget-prayer .wg-card{max-height:100%;padding:10px 14px 9px}
+html[data-hatch-view="widget"][data-hatch-size="large"] .wg-daynum{line-height:1.2;padding-top:1px}
+html[data-hatch-view="widget"][data-hatch-size="large"] .wg-dlab{font-size:11px;line-height:1.4}
+html[data-hatch-view="widget"][data-hatch-size="large"] .wg-p .wg-prange{font-size:11px}
+html[data-hatch-view="widget"][data-hatch-size="large"] .wg-sc svg{width:18px;height:18px}
+/* কোনো সারি অর্ধেক কাটা থাকবে না — জায়গা অনুযায়ী কম গুরুত্বপূর্ণ অংশ বাদ */
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-sun{display:none}
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-hijri,html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-eng,html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-bangla{line-height:1.18}
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-p svg{display:none}
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-p{padding:3px 1px;line-height:1.2}
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-sc svg{width:14px;height:14px}
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-sc img{width:14px;height:14px}
+html[data-hatch-view="widget"][data-hatch-size="small"] .wg-card,html[data-hatch-view="widget"][data-hatch-size="watch"] .wg-card{padding:7px 6px}
+html[data-hatch-view="widget"][data-hatch-size="small"] .wg-hijri,html[data-hatch-view="widget"][data-hatch-size="small"] .wg-eng,html[data-hatch-view="widget"][data-hatch-size="small"] .wg-bangla,html[data-hatch-view="widget"][data-hatch-size="watch"] .wg-hijri,html[data-hatch-view="widget"][data-hatch-size="watch"] .wg-eng,html[data-hatch-view="widget"][data-hatch-size="watch"] .wg-bangla{line-height:1.18}
+html[data-hatch-view="widget"][data-hatch-size="small"] .wg-clock,html[data-hatch-view="widget"][data-hatch-size="watch"] .wg-clock{font-size:19px;line-height:1.15}
+html[data-hatch-view="widget"][data-hatch-size="small"] .wg-p,html[data-hatch-view="widget"][data-hatch-size="watch"] .wg-p{padding:2px 0;line-height:1.2}
+html[data-hatch-view="widget"][data-hatch-size="small"] .wg-next,html[data-hatch-view="widget"][data-hatch-size="watch"] .wg-next{margin-top:3px;line-height:1.25}
+html[data-hatch-view="widget"][data-hatch-size="large"] .wg-daynum{display:none}
+html[data-hatch-view="widget"][data-hatch-size="large"] .wg-chev{display:none}
+html[data-hatch-view="widget"][data-hatch-size="large"] .wg-sc svg{width:16px;height:16px}
+html[data-hatch-view="widget"][data-hatch-size="large"] .wg-sc img{width:16px;height:16px}
+html[data-hatch-view="widget"][data-hatch-size="large"] .wg-hijri,html[data-hatch-view="widget"][data-hatch-size="large"] .wg-eng,html[data-hatch-view="widget"][data-hatch-size="large"] .wg-bangla{line-height:1.18}
+/* ছোট আকারে তিন তারিখ+ঘড়ি+পাঁচ ওয়াক্ত একসাথে ধরে না — হিজরি তারিখ, ঘড়ি,
+   পাঁচ ওয়াক্ত ও পরের ওয়াক্ত থাকে; ইংরেজি/বাংলা তারিখ মাঝারি-বড়তে থাকে */
+html[data-hatch-view="widget"][data-hatch-size="small"] .wg-eng,html[data-hatch-view="widget"][data-hatch-size="small"] .wg-bangla,html[data-hatch-view="widget"][data-hatch-size="watch"] .wg-eng,html[data-hatch-view="widget"][data-hatch-size="watch"] .wg-bangla,html[data-hatch-view="widget"][data-hatch-size="watch_round"] .wg-eng,html[data-hatch-view="widget"][data-hatch-size="watch_round"] .wg-bangla{display:none}
+/* সেহরি-ইফতার আর সূর্যোদয়-সূর্যাস্ত — দুটো জোড়াই কার্ডের মধ্যখানে, একটার সাথে
+   আরেকটা লাগানো (সেহরি শেষ হলেই ইফতার শুরু, সূর্যোদয় শেষ হলেই সূর্যাস্ত শুরু),
+   দুই সাইডে ছড়ানো নয়; প্রতিটি জোড়া একটাই দাগের (বর্ডার) ফ্রেমের ভিতরে থাকে।
+   সূর্যোদয়-সূর্যাস্তের সারি সেহরি-ইফতারের ঠিক নিচে। রিফ্রেশ বোতামটি আর এই
+   সারিতে নেই — তা উপরে ডান কর্নারে টাইমের নিচে বসে (নিচের নিয়ম)। */
+.wg-brand .wg-refresh{margin-top:4px}
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-refresh{flex-basis:20px;width:20px;height:20px;min-height:20px;margin-top:1px}
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-refresh svg{width:11px;height:11px}
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-brand{padding-top:0}
+html[data-hatch-view="widget"][data-hatch-size="small"] .wg-refresh,html[data-hatch-view="widget"][data-hatch-size="watch"] .wg-refresh,html[data-hatch-view="widget"][data-hatch-size="watch_round"] .wg-refresh{display:none}
+html[data-hatch-view="widget"][data-hatch-size="small"] .wg-brand,html[data-hatch-view="widget"][data-hatch-size="watch"] .wg-brand,html[data-hatch-view="widget"][data-hatch-size="watch_round"] .wg-brand{align-items:center}
+/* ছোট সাইজের নামে এলেও বাক্সটি আসলে চওড়া হলে (ফোনের ডিসপ্লেতে পুরো প্রস্থজুড়ে
+   বসানো উইজেট) সংকুচিত রূপটি নয় — ফাইনাল নমুনার পুরো বিন্যাসটাই দেখায়: তারিখ ও
+   লাইভ ঘড়ি, পাঁচ ওয়াক্ত, রঙিন শর্টকাটের দুই লেয়ার, সেহরি-ইফতার ও সূর্যোদয়-
+   সূর্যাস্তের ভরা নেভি ব্লু জোড়া (টাইম লেখার পাশে), ডান কর্নারে টাইমের নিচে গোল
+   রিফ্রেশ বোতাম। সত্যিকারের সরু (১৬৮px) বাক্সে আগের সংকুচিত রূপটাই থাকে। */
+@media (min-width:280px){
+html[data-hatch-view="widget"][data-hatch-size="small"] .wg-card{padding:5px 11px;text-align:left}
+html[data-hatch-view="widget"][data-hatch-size="small"] .wg-top{flex-direction:row;align-items:flex-start;gap:10px}
+html[data-hatch-view="widget"][data-hatch-size="small"] .wg-dates{width:auto}
+html[data-hatch-view="widget"][data-hatch-size="small"] .wg-daynum{display:block;font-size:14px;line-height:1.05}
+html[data-hatch-view="widget"][data-hatch-size="small"] .wg-dlab{display:inline-block;font-size:9px;padding:0 4px;margin-right:4px}
+html[data-hatch-view="widget"][data-hatch-size="small"] .wg-hijri{font-size:11.5px;margin-top:1px;line-height:1.2}
+html[data-hatch-view="widget"][data-hatch-size="small"] .wg-eng{font-size:10px;line-height:1.2}
+html[data-hatch-view="widget"][data-hatch-size="small"] .wg-bangla{font-size:10px;line-height:1.2}
+html[data-hatch-view="widget"][data-hatch-size="small"] .wg-brand{min-width:88px;align-items:flex-end;padding-top:1px}
+html[data-hatch-view="widget"][data-hatch-size="small"] .wg-clock{font-size:15.5px;margin-top:0}
+html[data-hatch-view="widget"][data-hatch-size="small"] .wg-place{display:block;font-size:10px}
+html[data-hatch-view="widget"][data-hatch-size="small"] .wg-refresh{display:inline-flex;flex-basis:22px;width:22px;height:22px;min-height:22px;margin-top:2px}
+html[data-hatch-view="widget"][data-hatch-size="small"] .wg-refresh svg{width:12px;height:12px}
+html[data-hatch-view="widget"][data-hatch-size="small"] .wg-next{display:none}
+html[data-hatch-view="widget"][data-hatch-size="small"] .wg-prayers{margin-top:4px;gap:4px}
+html[data-hatch-view="widget"][data-hatch-size="small"] .wg-p{padding:2px 1px;border-radius:9px;line-height:1.2}
+html[data-hatch-view="widget"][data-hatch-size="small"] .wg-p svg{display:block;width:12px;height:12px;margin:0 auto}
+html[data-hatch-view="widget"][data-hatch-size="small"] .wg-p .wg-pname{font-size:11px}
+html[data-hatch-view="widget"][data-hatch-size="small"] .wg-p .wg-prange{font-size:9.5px;margin-top:0}
+html[data-hatch-view="widget"][data-hatch-size="small"] .wg-shortcuts{display:grid;gap:4px;margin-top:4px;padding-top:4px}
+html[data-hatch-view="widget"][data-hatch-size="small"] .wg-sc{padding:2px 1px;border-radius:10px;font-size:10px;gap:1px;line-height:1.15}
+html[data-hatch-view="widget"][data-hatch-size="small"] .wg-sc svg{width:15px;height:15px}
+html[data-hatch-view="widget"][data-hatch-size="small"] .wg-sc img{width:15px;height:15px}
+html[data-hatch-view="widget"][data-hatch-size="small"] .wg-sc .wg-chev{display:none}
+html[data-hatch-view="widget"][data-hatch-size="small"] .wg-layer2{display:grid;gap:4px;margin-top:4px}
+html[data-hatch-view="widget"][data-hatch-size="small"] .wg-more.open{display:grid;gap:4px;margin-top:4px}
+html[data-hatch-view="widget"][data-hatch-size="small"] .wg-more2.open{display:grid;gap:4px;margin-top:4px}
+html[data-hatch-view="widget"][data-hatch-size="small"] .wg-foot{display:flex;justify-content:center;align-items:center;gap:0;margin-top:4px}
+html[data-hatch-view="widget"][data-hatch-size="small"] .wg-foot div{background:#1b3a7d;text-align:center;padding:3px 10px;font-size:11px;font-weight:700;color:#ffe9a8;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+html[data-hatch-view="widget"][data-hatch-size="small"] .wg-foot div:first-child{border-radius:11px 0 0 11px}
+html[data-hatch-view="widget"][data-hatch-size="small"] .wg-foot div:nth-child(2){border-radius:0 11px 11px 0;border-left:2px solid rgba(255,255,255,.35)}
+html[data-hatch-view="widget"][data-hatch-size="small"] .wg-foot b{display:inline;font-size:12.5px;color:#fff}
+html[data-hatch-view="widget"][data-hatch-size="small"] .wg-sun{display:flex;margin-top:4px;font-size:11px}
+html[data-hatch-view="widget"][data-hatch-size="small"] .wg-sun span{padding:2px 9px}
+html[data-hatch-view="widget"][data-hatch-size="small"] .wg-sun svg{width:13px;height:13px}
+}
+
+/* ছবির টাইল: কুরআন টাইলে আইকনের বদলে আসল কভার ছবি — বাকি টাইলের আইকনের মাপেই বসে, নিচে "কুরআন" লেখা */
+.wg-sc img{width:24px;height:24px;object-fit:cover;border-radius:6px;display:block}
+.wg-more .wg-sc img,.wg-more2 .wg-sc img{width:20px;height:20px}
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-sc img{width:14px;height:14px;border-radius:4px}
+html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-more .wg-sc img,html[data-hatch-view="widget"][data-hatch-size="medium"] .wg-more2 .wg-sc img{width:12px;height:12px}
+html[data-hatch-view="widget"][data-hatch-size="large"] .wg-sc img{width:20px;height:20px}
+html[data-hatch-view="widget"][data-hatch-size="large"] .wg-more .wg-sc img,html[data-hatch-view="widget"][data-hatch-size="large"] .wg-more2 .wg-sc img{width:17px;height:17px}
+
+/* ---------- ম্যানুয়াল থিম (কর্নারের চাঁদ বোতাম) — সিস্টেম সেটিং ছাড়াই লাইট/ডার্ক ---------- */
+html[data-theme="dark"]{--cream:#0d1f18;--paper:#10261d;--card:#132c21;--ink:#eef5ef;--arabic-ink:#eef5ef;--muted:#a9bdb2;--line:#274435;--soft:#173527;--shadow:0 6px 22px rgba(0,0,0,.4);color-scheme:dark}
+html[data-theme="light"]{--cream:#fdf8ec;--paper:#fffdf6;--card:#ffffff;--ink:#14231c;--arabic-ink:#666666;--muted:#5c6f65;--line:#e5ddc8;--soft:#eef6f0;--shadow:0 6px 22px rgba(4,35,26,.13);color-scheme:light}
+html[data-theme="dark"] .num{color:var(--gold-2)}
+html[data-theme="dark"] .home-frame{box-shadow:0 0 0 4px rgba(233,196,106,.18),0 0 0 6px rgba(233,196,106,.35),0 18px 42px rgba(0,0,0,.55)}
+html[data-theme="dark"] .prayer-strip #homePrayerText b{color:var(--gold-2)}
+html[data-theme="dark"] .home-prayer-times .hpt b{color:var(--gold-2)}
+html[data-theme="dark"] .home-prayer-times .hpt.next b{color:#fff}
+html[data-theme="dark"] .home-si-row .hsi b{color:var(--gold-2)}
+html[data-theme="dark"] .card h2{color:var(--gold-2)}
+html[data-theme="dark"] .hg-ic svg{stroke:var(--gold-2)}
+html[data-theme="dark"] .sec-title{color:var(--gold-2)}
+html[data-theme="dark"] .page-head h1{color:var(--gold-2)}
+html[data-theme="dark"] .surah-row .ar{color:var(--gold-2)}
+html[data-theme="dark"] .chip{color:var(--gold-2)}
+html[data-theme="dark"] .mush-count{color:var(--gold-2)}
+html[data-theme="dark"] .slide-ar{color:var(--gold-2)}
+html[data-theme="dark"] .car-counter{color:var(--gold-2)}
+html[data-theme="dark"] .car-nav-btn{color:var(--gold-2)}
+html[data-theme="dark"] .bismillah-reader{color:var(--gold-2)}
+html[data-theme="dark"] .hf-head .hf-side,html[data-theme="dark"] .hf-head .hf-pagenum{color:var(--gold-2)}
+html[data-theme="dark"] .hf-foot{color:var(--gold-2)}
+html[data-theme="dark"] .surah-fixed-nav .sf-label{color:var(--gold-2)}
+html[data-theme="dark"] .surah-nav-done{color:var(--gold-2)}
+html[data-theme="dark"] .mushaf-counter{color:var(--gold-2)}
+html[data-theme="dark"] details.settings-box summary{color:var(--gold-2)}
+html[data-theme="dark"] .tasbih-count{color:var(--gold-2)}
+html[data-theme="dark"] .tf-box h2{color:var(--gold-2)}
+html[data-theme="dark"] .tf-dhikr-btn small{color:var(--gold-2)}
+html[data-theme="dark"] .dua-ar{color:var(--gold-2)}
+html[data-theme="dark"] .install-status.warn{color:#fbbf24;background:#2a2110}
+html[data-theme="dark"] .install-guide h3{color:var(--gold-2)}
+html[data-theme="dark"] .ig-warn{background:#2a2110;color:#fde9c0}
+html[data-theme="dark"] .result-big{color:var(--gold-2)}
+html[data-theme="dark"] .zk-box b{color:var(--gold-2)}
+html[data-theme="dark"] table.zk th{color:var(--gold-2)}
+html[data-theme="dark"] .zk-h{color:var(--gold-2)}
+html[data-theme="dark"] .zk-foot{color:var(--gold-2)}
+html[data-theme="dark"] .cal-picker label{color:var(--gold-2)}
+html[data-theme="dark"] .hol-tag.spec{color:var(--gold-2);border-color:var(--gold-2)}
+html[data-theme="light"] .num{color:var(--green-800)}
+html[data-theme="light"] .home-frame{box-shadow:0 0 0 4px rgba(233,196,106,.30),0 0 0 6px rgba(10,77,46,.55),0 18px 42px rgba(4,35,26,.28)}
+html[data-theme="light"] .prayer-strip #homePrayerText b{color:var(--green-800)}
+html[data-theme="light"] .home-prayer-times .hpt b{color:var(--green-800)}
+html[data-theme="light"] .home-prayer-times .hpt.next span{color:#ffe9a8}
+html[data-theme="light"] .home-prayer-times .hpt.next b{color:#fff}
+html[data-theme="light"] .home-si-row .hsi b{color:var(--green-800)}
+html[data-theme="light"] .card h2{color:var(--green-800)}
+html[data-theme="light"] .hg-ic svg{stroke:var(--accent)}
+html[data-theme="light"] .sec-title{color:var(--green-800)}
+html[data-theme="light"] .page-head h1{color:var(--green-800)}
+html[data-theme="light"] .surah-row .ar{color:var(--green-800)}
+html[data-theme="light"] .chip{color:var(--green-800)}
+html[data-theme="light"] .mush-count{color:var(--green-800)}
+html[data-theme="light"] .slide-ar{color:var(--green-800)}
+html[data-theme="light"] .car-counter{color:var(--green-800)}
+html[data-theme="light"] .car-nav-btn{color:var(--green-800)}
+html[data-theme="light"] .bismillah-reader{color:var(--green-800)}
+html[data-theme="light"] .hf-head .hf-side,html[data-theme="light"] .hf-head .hf-pagenum{color:var(--green-800)}
+html[data-theme="light"] .hf-foot{color:var(--green-800)}
+html[data-theme="light"] .surah-fixed-nav .sf-label{color:var(--green-800)}
+html[data-theme="light"] .surah-nav-done{color:var(--green-800)}
+html[data-theme="light"] .mushaf-counter{color:var(--green-800)}
+html[data-theme="light"] details.settings-box summary{color:var(--green-800)}
+html[data-theme="light"] .tasbih-count{color:var(--green-800)}
+html[data-theme="light"] .tf-box h2{color:var(--green-800)}
+html[data-theme="light"] .tf-dhikr-btn small{color:var(--green-800)}
+html[data-theme="light"] .dua-ar{color:var(--green-800)}
+html[data-theme="light"] .install-status.warn{color:#92400e;background:#fef3c7}
+html[data-theme="light"] .install-guide h3{color:var(--green-800)}
+html[data-theme="light"] .ig-warn{background:#fef3c7;color:#92400e}
+html[data-theme="light"] .result-big{color:var(--green-800)}
+html[data-theme="light"] .zk-box b{color:var(--green-800)}
+html[data-theme="light"] table.zk th{color:var(--green-800)}
+html[data-theme="light"] .zk-h{color:var(--green-800)}
+html[data-theme="light"] .zk-foot{color:var(--green-800)}
+html[data-theme="light"] .cal-picker label{color:var(--green-800)}
+html[data-theme="light"] .hol-tag.spec{color:var(--green-800);border-color:var(--green-800)}
+/* উপরের চাঁদ বোতাম — নিচে নয়, একেবারে উপরে থাকে; ক্লিকে হোয়াইট, আবার ক্লিকে ডার্ক।
+   হোমে বোতামটি ফ্রেমের ভিতরে আপডেট বারের ঠিক নিচে বসে (placeUpdateBar সরিয়ে দেয়),
+   অন্য পৃষ্ঠায় আপডেট বারের নিচে উপরের কর্নারে ভাসে। */
+#themeToggle{position:fixed;right:12px;top:calc(64px + env(safe-area-inset-top));z-index:300;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--gold);background:linear-gradient(150deg,var(--green-800),var(--green-950));display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35);padding:0}
+.home-frame>#themeToggle{position:absolute;top:10px;left:12px;right:auto;z-index:65;width:42px;height:42px}
+.home-frame>#themeToggle svg{width:21px;height:21px}
+#themeToggle svg{width:24px;height:24px;stroke:var(--gold-2);fill:var(--gold-2);stroke-width:1.4;stroke-linejoin:round}
+#themeToggle:active{transform:scale(.92)}
+html[data-theme="dark"] #themeToggle{background:linear-gradient(150deg,#f7d774,#e9c46a);border-color:#fff3c4}
+html[data-theme="dark"] #themeToggle svg{stroke:#7a5b12;fill:#7a5b12}
+html[data-hatch-view="widget"] #themeToggle{display:none!important}
+
+/* ---------- NAV ---------- */
+nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:50;background:linear-gradient(180deg,#073d26,#052b1b);display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 18px rgba(0,0,0,.25)}
+nav.bottom button{background:none;border:none;color:#cfe6d8;font-size:13px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;min-height:52px;border-radius:10px}
+nav.bottom button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+nav.bottom button.on{color:var(--gold-2)}
+nav.bottom button.on::after{content:"";width:26px;height:3px;border-radius:3px;background:var(--gold)}
+
+/* ---------- LISTS ---------- */
+.page-head{padding:20px 0 6px}
+.page-head h1{margin:0;font-size:24px;color:var(--green-800)}
+@media (prefers-color-scheme: dark){.page-head h1{color:var(--gold-2)}}
+.page-head p{color:var(--muted);margin:4px 0 0;font-size:14.5px}
+.toggle{display:grid;grid-template-columns:1fr 1fr;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px;margin:12px 0}
+.toggle button{border:none;background:transparent;border-radius:10px;font-size:15.5px;font-weight:600;padding:10px 4px;color:var(--muted)}
+.toggle button.on{background:var(--green-800);color:#fff}
+.toggle3{grid-template-columns:1fr 1fr 1fr}
+.search{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;font-size:16px;font-family:inherit;background:var(--card);color:var(--ink);margin-bottom:12px}
+.surah-row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:9px;color:var(--ink)}
+.surah-row:active{background:var(--soft)}
+.num-badge{width:42px;height:42px;flex:none;display:grid;place-items:center;background:var(--soft);color:var(--accent);font-weight:700;border-radius:12px;transform:rotate(45deg)}
+.num-badge span{transform:rotate(-45deg);font-size:17px;font-weight:800}
+.surah-row .nm{flex:1;min-width:0}
+.surah-row .nm b{font-size:16.5px;display:block}
+.surah-row .nm small{color:var(--muted);font-size:13px}
+.surah-row .ar{font-size:22px;color:var(--green-800)}
+@media (prefers-color-scheme: dark){.surah-row .ar{color:var(--gold-2)}}
+.surah-row .mean{font-size:13.5px;color:var(--muted)}
+/* ---------- PARA (জুজ) LIST — আরবি পারা-নাম (প্রথম আয়াতের শুরু) ডানদিকে বড় করে ---------- */
+.para-row .ar{font-size:21px;line-height:1.65;text-align:right;max-width:44%;flex-shrink:1}
+.para-row .nm b{line-height:1.45}
+@media(max-width:420px){.para-row .ar{font-size:19px;max-width:46%}.para-row{gap:9px;padding:11px 11px}}
+/* ---------- SURAH VERTICAL LIST (উপর থেকে নিচে লম্বা তালিকা) ---------- */
+.surah-vertical-list{display:flex;flex-direction:column}
+.surah-count-line{color:var(--muted);font-size:14px;font-weight:600;margin:2px 2px 10px}
+.surah-list-empty{text-align:center;color:var(--muted);padding:36px 16px;background:var(--card);border:1px solid var(--line);border-radius:16px;line-height:1.7}
+.surah-row .chev{flex:none;color:var(--muted);font-size:22px;line-height:1;margin-left:2px}
+
+/* ---------- নামের তালিকা (ইসলামিক নাম — অর্থসহ, ছেলে ও মেয়ে) ---------- */
+.nm-row{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.nm-row .nm-top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.nm-row .nm-bn{font-size:18px;font-weight:700}
+.nm-row .nm-en{font-size:13.5px;color:var(--muted)}
+.nm-row .nm-ar{font-size:17px;color:var(--accent)}
+.nm-row .nm-g{margin-left:auto;flex:none;font-size:11.5px;font-weight:700;padding:2px 10px;border-radius:99px}
+.nm-row .nm-g.boy{background:#dceeff;color:#0b4f8a}
+.nm-row .nm-g.girl{background:#ffdfea;color:#8f1042}
+.nm-row .nm-m{margin-top:3px;font-size:14.5px;line-height:1.55}
+
+/* ---------- MUSHABBAH SEARCH (মুশাব্বাহ আয়াত — একই শব্দের সব আয়াত এক লিস্টে) ---------- */
+.mush-search-row{display:flex;gap:8px;margin-bottom:10px}
+.mush-input-wrap{position:relative;flex:1;min-width:0}
+.mush-search-row .search{margin-bottom:0;width:100%;box-sizing:border-box;padding-left:56px;text-align:right;font-size:21px;line-height:1.6}
+.mush-search-btn{flex:none}
+/* সার্চ বক্সের ভিতরে মাইক্রোফোন — চাপ দিলে ভয়েসে আয়াত বলা যাবে */
+.mush-mic-btn{position:absolute;left:6px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:2px solid var(--gold);border-radius:50%;background:var(--green-800);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0;box-shadow:0 2px 8px rgba(10,77,46,.35);z-index:2}
+.mush-mic-btn svg{width:24px;height:24px}
+/* বড় মাইক্রোফোন বাটন — সার্চ বক্সের ঠিক নিচে, লেখাসহ, যেন চোখে পড়ে।
+   একবার চাপ দিলেই শোনা চালু; চেপে ধরে রাখতে হয় না। */
+.mush-mic-big{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;box-sizing:border-box;margin:0 0 10px;padding:14px 14px;border:2px solid var(--gold);border-radius:14px;background:var(--green-800);color:#fff;font-size:16.5px;font-weight:800;line-height:1.45;text-align:center;cursor:pointer;box-shadow:0 3px 10px rgba(10,77,46,.35)}
+.mush-mic-big svg{width:26px;height:26px;flex:none}
+.mush-mic-big:active{transform:scale(.985)}
+.mush-mic-big.listening{background:#c62828;animation:mushMicPulse 1.1s ease-out infinite}
+@media (prefers-reduced-motion: reduce){.mush-mic-big.listening{animation:none}}
+.mush-mic-btn:active{transform:translateY(-50%) scale(.94)}
+.mush-mic-btn.listening{background:#c62828;animation:mushMicPulse 1.1s ease-out infinite}
+@keyframes mushMicPulse{0%{box-shadow:0 0 0 0 rgba(198,40,40,.45)}100%{box-shadow:0 0 0 15px rgba(198,40,40,0)}}
+@media (prefers-reduced-motion: reduce){.mush-mic-btn.listening{animation:none}}
+.mush-voice-status{margin:0 2px 8px;font-size:13.5px;font-weight:700;color:var(--muted);line-height:1.55}
+/* মুশাব্বাহর ভিতরের অপশন-বক্স (তাসবিহর জিকির বেছে নেওয়ার মতো) ও পারা+পৃষ্ঠা প্যানেল */
+.mush-mode-field{margin-bottom:10px}
+.mush-mode-field label{font-size:16px;color:var(--green-800)}
+.mush-mode-field select{font-size:18px;font-weight:700;padding:14px 12px;border:2px solid var(--green-700);border-radius:14px;background:var(--card)}
+@media (prefers-color-scheme: dark){.mush-mode-field label{color:var(--gold-2)}}
+.mush-para-card{padding:14px}
+.mush-para-note{margin:0 0 12px;line-height:1.65;font-size:15px}
+.mush-para-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mush-para-row .field{margin-bottom:10px;min-width:0}
+.mush-para-row select{font-size:15.5px;padding:11px 8px}
+.mush-para-info{margin:0 0 12px;font-weight:700;font-size:14.5px;color:var(--green-800);line-height:1.55}
+@media (prefers-color-scheme: dark){.mush-para-info{color:var(--gold-2)}}
+.mush-para-open{width:100%;justify-content:center;font-size:16.5px;padding:13px 18px}
+/* ডিরেক্ট আয়াত → পৃষ্ঠা (টিক-মার্কসহ) প্যানেল */
+.mush-direct-card{padding:14px}
+/* ডিরেক্ট আয়াতের বক্সের ভিতরেও মাইক্রোফোন — মুশাব্বাহ সার্চ বক্সের মতোই */
+.mush-direct-input-wrap{position:relative;margin-bottom:10px}
+.mush-direct-input{width:100%;box-sizing:border-box;text-align:right;font-size:21px;line-height:1.9;padding:12px 14px 12px 60px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);margin-bottom:0;resize:vertical;font-family:inherit}
+.mush-direct-open{width:100%;justify-content:center;font-size:16.5px;padding:13px 18px}
+.mush-direct-info{margin:10px 0 0;font-weight:700;font-size:14.5px;color:var(--green-800);line-height:1.55}
+@media (prefers-color-scheme: dark){.mush-direct-info{color:var(--gold-2)}}
+#mushDirectResults{display:grid;grid-template-columns:1fr;gap:6px;margin-top:8px}
+@media(min-width:620px){#mushDirectResults{grid-template-columns:repeat(2,1fr);gap:8px}}
+/* ---------- ডিরেক্ট আয়াত সার্চ পেজ — ঠিক এক স্ক্রিনে, স্ক্রল ছাড়া ----------
+   শুধু এই মোডেই (body.direct-lock, syncDirectLock দেখুন) পেজটা ডিসপ্লের
+   উচ্চতায় আটকে থাকে: উপরের শিরোনাম, অপশন-বক্স আর ডিরেক্ট আয়াতের কার্ড
+   সব এক স্ক্রিনের ভিতরেই থাকে, পেজ উপরে-নিচে স্ক্রল হয় না। সার্চ বক্সে
+   চাপ দিয়ে কীবোর্ড উঠলেও পেজ ওঠানামা করে না — উচ্চতা কীবোর্ডের জন্য
+   ছোট হয় না (setAppH দেখুন), বক্সটা আগের জায়গাতেই থাকে। কার্ডের ভিতরে
+   লেখার বক্সটাই বাড়তি জায়গা নেয়/ছাড়ে (flex), বাকি সব নিজের মাপে থাকে;
+   একাধিক ফলাফল এলে শুধু ফলাফলের তালিকাটা কার্ডের ভিতরে স্ক্রল হয়,
+   পুরো পেজ নয়। মুশাব্বাহর সাধারণ পরিচিতি-লেখাটা এই মোডে দেখানো হয় না
+   (ওটা মুশাব্বাহ সার্চের কথা, ডিরেক্ট আয়াতের নয়) — তাতেই সব এক স্ক্রিনে
+   জায়গা পায়। অন্য মোড/পেজে গেলেই লক উঠে গিয়ে আগের মতো স্ক্রল ফিরে আসে। */
+html.direct-lock{overflow:hidden;overscroll-behavior:none}
+body.direct-lock{height:100vh;height:100dvh;height:var(--app-h,100dvh);overflow:hidden;overscroll-behavior:none;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:0}
+body.direct-lock .update-bar{flex:none}
+body.direct-lock #view-mushabbah{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+body.direct-lock #view-mushabbah .wrap{flex:1 1 auto;min-height:0;width:100%;display:flex;flex-direction:column;padding:0 12px 8px}
+body.direct-lock #view-mushabbah .page-head{flex:none;padding:8px 0 2px}
+body.direct-lock #view-mushabbah .page-head h1{font-size:21px}
+body.direct-lock #view-mushabbah .page-head .back{width:38px;height:38px;vertical-align:middle}
+body.direct-lock #view-mushabbah .page-head p{display:none}
+body.direct-lock .mush-mode-field{flex:none;margin-bottom:7px}
+body.direct-lock .mush-mode-field label{font-size:14px;margin-bottom:3px}
+body.direct-lock .mush-mode-field select{font-size:16.5px;padding:9px 10px;min-height:44px}
+body.direct-lock #mushDirectPanel{flex:1 1 auto;min-height:0;display:flex!important;flex-direction:column}
+body.direct-lock .mush-direct-card{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;padding:11px 12px;margin-bottom:0}
+body.direct-lock .mush-direct-card .mush-para-note{flex:none;font-size:clamp(11.5px,1.7dvh,13.5px);line-height:1.45;margin-bottom:8px}
+body.direct-lock .mush-direct-input-wrap{flex:1 1 auto;min-height:62px;margin-bottom:8px;display:flex}
+body.direct-lock .mush-direct-input{flex:1 1 auto;height:100%;min-height:0;resize:none;font-size:20px;line-height:1.75;padding:9px 12px 9px 58px}
+body.direct-lock .mush-direct-card .mush-mic-big{flex:none;padding:10px 12px;font-size:14.5px;line-height:1.4;margin-bottom:8px}
+body.direct-lock .mush-direct-card .mush-mic-big svg{width:23px;height:23px}
+body.direct-lock #mushDirectVoiceStatus{flex:none;font-size:clamp(11px,1.6dvh,12.5px);line-height:1.45;margin:0 2px 8px}
+body.direct-lock .mush-direct-open{flex:none;padding:11px 18px;font-size:15.5px;min-height:46px}
+body.direct-lock .mush-direct-info{flex:none;margin-top:7px;font-size:13.5px}
+body.direct-lock .mush-direct-info:empty{display:none}
+body.direct-lock #mushDirectResults{flex:0 1 auto;min-height:0;overflow-y:auto;margin-top:7px}
+body.direct-lock #mushDirectResults:empty{display:none}
+@media(max-height:680px){
+  body.direct-lock #view-mushabbah{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}
+  body.direct-lock #view-mushabbah .page-head{padding-top:5px}
+  body.direct-lock .mush-mode-field label{display:none}
+  body.direct-lock .mush-direct-input-wrap{min-height:52px}
+  body.direct-lock .mush-direct-card .mush-mic-big{padding:8px 10px;font-size:13.5px}
+  body.direct-lock .mush-direct-open{min-height:42px;padding:9px 14px}
+}
+.mush-result .mr-meta{display:block;font-size:12.5px;font-weight:700;color:var(--accent);margin-top:5px;line-height:1.5}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+.chip{border:1.5px solid var(--line);background:var(--card);color:var(--green-800);border-radius:999px;padding:7px 16px;font-size:19px;line-height:1.5;min-height:42px;box-shadow:var(--shadow)}
+@media (prefers-color-scheme: dark){.chip{color:var(--gold-2)}}
+.chip:active{background:var(--green-800);color:#fff}
+.mush-count{font-weight:700;font-size:15px;color:var(--green-800);margin:6px 2px 8px;line-height:1.55}
+@media (prefers-color-scheme: dark){.mush-count{color:var(--gold-2)}}
+#mushResults{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;align-items:start}
+@media(min-width:620px){#mushResults{grid-template-columns:repeat(3,1fr);gap:8px}}
+#mushResults .surah-list-empty,#mushResults .loading{grid-column:1/-1}
+.mush-result{width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 8px 8px;margin:0;color:var(--ink);box-shadow:none;display:block;font-family:inherit;min-height:0}
+.mush-result:active{background:var(--soft)}
+.mush-result .mr-head{display:flex;align-items:center;gap:5px;margin-bottom:4px}
+.mush-result .mr-head b{font-size:12.5px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
+.mush-result .mr-ayah{flex:none;margin-left:auto;background:var(--soft);border:1px solid var(--line);color:var(--accent);font-weight:700;font-size:11.5px;padding:2px 7px;border-radius:999px;white-space:nowrap;line-height:1.4}
+.mush-result .mr-ar{display:block;font-size:17px;line-height:1.9;text-align:right;color:var(--arabic-ink)}
+.mush-result .mr-ar mark{background:rgba(233,196,106,.65);color:inherit;border-radius:3px;padding:0 1px;box-shadow:0 0 0 1px rgba(233,196,106,.65)}
+.ayah.tgt-flash{border-color:var(--gold);box-shadow:0 0 0 2.5px var(--gold),var(--shadow)}
+
+/* ---------- SURAH SWIPE CAROUSEL (ডানে-বামে একটা একটা) ---------- */
+.surah-carousel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:6px 2px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
+.surah-carousel::-webkit-scrollbar{display:none}
+.surah-slide{flex:0 0 calc(100% - 4px);scroll-snap-align:center;scroll-snap-stop:always;background:var(--card);border:1.5px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:26px 20px 22px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:380px;position:relative;overflow:hidden}
+.surah-slide::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:linear-gradient(90deg,var(--green-800),var(--gold),var(--green-800))}
+.slide-top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.slide-num{width:58px;height:58px;display:grid;place-items:center;background:var(--green-800);color:#fff;font-weight:800;font-size:22px;border-radius:16px;transform:rotate(45deg);box-shadow:0 6px 16px rgba(10,77,46,.28)}
+.slide-num span{transform:rotate(-45deg)}
+.slide-badge{background:var(--soft);border:1px solid var(--line);color:var(--accent);font-weight:700;font-size:13.5px;padding:6px 12px;border-radius:999px}
+.slide-ar{font-size:52px;line-height:1.35;color:var(--green-800);margin:2px 0 4px}
+@media (prefers-color-scheme: dark){.slide-ar{color:var(--gold-2)}}
+.slide-bn{font-size:30px;line-height:1.2;margin:6px 0 6px;color:var(--ink);font-weight:800}
+.slide-meta{color:var(--muted);font-size:15.5px;margin:0 0 6px;font-weight:600}
+.slide-meaning{font-size:16px;line-height:1.6;color:var(--ink);background:var(--soft);border:1px dashed var(--line);border-radius:12px;padding:10px 14px;margin:10px 0 4px;width:100%}
+.slide-meaning b{color:var(--accent)}
+.slide-btn{margin-top:18px;width:100%;justify-content:center;font-size:17px;padding:14px 18px;border-radius:14px}
+.slide-count-label{margin-top:12px;font-size:13px;color:var(--muted);letter-spacing:.2px}
+.carousel-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}
+.car-nav-btn{width:52px;height:52px;flex:none;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--green-800);font-size:28px;line-height:1;display:grid;place-items:center;box-shadow:var(--shadow)}
+.car-nav-btn:active{background:var(--green-800);color:#fff;transform:scale(.96)}
+.car-nav-btn:disabled{opacity:.35;pointer-events:none}
+.car-counter{font-weight:800;font-size:17px;color:var(--green-800);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:9px 18px;box-shadow:var(--shadow);min-width:118px;text-align:center}
+@media (prefers-color-scheme: dark){.car-counter{color:var(--gold-2)}.car-nav-btn{color:var(--gold-2)}}
+.car-progress{height:7px;background:var(--soft);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-top:12px}
+.car-progress-bar{height:100%;background:linear-gradient(90deg,var(--green-700),var(--gold));border-radius:999px;transition:width .25s ease;width:.9%}
+.carousel-hint{text-align:center;color:var(--muted);font-size:14px;margin:10px 0 2px;font-weight:600}
+.surah-empty{flex:0 0 100%;text-align:center;color:var(--muted);padding:50px 16px;background:var(--card);border:1px solid var(--line);border-radius:20px}
+
+/* ---------- READER ---------- */
+.reader-head{position:sticky;top:0;z-index:20;background:var(--cream);padding:10px 0 8px;display:flex;align-items:center;gap:10px}
+.back{border:1px solid var(--line);background:var(--card);border-radius:10px;width:44px;height:44px;font-size:19px;color:var(--ink);flex:none}
+.ayah{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.ayah .ar-txt{font-size:var(--arabic-size);line-height:2.15;text-align:right;color:var(--arabic-ink)}
+.ayah .tr-txt{font-size:var(--trans-size);line-height:1.8;margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
+.ayah-tools{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.ayah-tools button{border:1px solid var(--line);background:var(--soft);color:var(--accent);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600;min-height:38px}
+.ayah-tools button.marked{background:var(--gold);color:#3a2a00;border-color:var(--gold)}
+.ayah-no{display:inline-grid;place-items:center;background:var(--green-800);color:#fff;border-radius:50%;width:30px;height:30px;font-size:13px;vertical-align:middle;margin-right:6px}
+.bismillah-reader{text-align:center;font-size:30px;margin:8px 0 16px;color:var(--green-800)}
+@media (prefers-color-scheme: dark){.bismillah-reader{color:var(--gold-2)}}
+.loading{text-align:center;padding:34px 10px;color:var(--muted)}
+
+/* ---------- HAFEZI MUSHAF (হাফেজি কোরআন শরীফ — প্রতি পৃষ্ঠায় আর্ট বর্ডার, ঠিক ১৫ লাইন, প্রতি লাইন আলাদা বর্ডারে) ---------- */
+.hf-page{--hf-ink:#666666;--hf-paper:#fffef7;max-width:560px;margin:0 auto}
+.hf-head{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;padding:0 4px 6px}
+.hf-head .hf-side{font-size:17px;font-weight:700;line-height:1.3;color:var(--green-800)}
+.hf-head .hf-pagenum{font-size:30px;font-weight:700;line-height:1;color:var(--green-800)}
+@media (prefers-color-scheme: dark){.hf-head .hf-side,.hf-head .hf-pagenum{color:var(--gold-2)}}
+.hf-frame{border:5px solid #000000;border-radius:6px;padding:14px;background-color:#fcfaf0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='52' viewBox='0 0 52 52'%3E%3Cg fill='none' stroke='%23000000' stroke-width='1.5'%3E%3Ccircle cx='26' cy='26' r='6'/%3E%3Ccircle cx='26' cy='12' r='5.5'/%3E%3Ccircle cx='26' cy='40' r='5.5'/%3E%3Ccircle cx='12' cy='26' r='5.5'/%3E%3Ccircle cx='40' cy='26' r='5.5'/%3E%3Ccircle cx='26' cy='26' r='2' fill='%23000000'/%3E%3Ccircle cx='0' cy='0' r='4.5'/%3E%3Ccircle cx='52' cy='0' r='4.5'/%3E%3Ccircle cx='0' cy='52' r='4.5'/%3E%3Ccircle cx='52' cy='52' r='4.5'/%3E%3C/g%3E%3C/svg%3E");background-size:26px 26px;box-shadow:0 12px 32px rgba(4,35,26,.3)}
+.hf-sheet{background:var(--hf-paper);border:3.5px solid #000000;padding:5px;box-shadow:inset 0 0 0 2px var(--hf-paper),inset 0 0 0 5px #000000}
+.hf-lines{border:2.5px solid #000000;color:var(--hf-ink);background:var(--hf-paper)}
+.hf-line{display:flex;align-items:center;justify-content:space-between;gap:2px;border-bottom:2.5px solid #000000;padding:4px 7px;line-height:2;min-height:2em}
+.hf-line:last-child{border-bottom:none}
+.hf-line.solo{justify-content:center}
+.hf-w{white-space:nowrap}
+.hf-w.tgt{background:rgba(233,196,106,.55);border-radius:4px;box-shadow:0 0 0 2px rgba(233,196,106,.55)}
+.hf-ayah-no{display:inline-grid;place-items:center;min-width:1.55em;height:1.55em;border:2.4px solid #000000;border-radius:50%;font-size:.6em;font-weight:700;line-height:1;padding:0 2px;vertical-align:middle;background:#fff}
+.hf-banner{display:flex;align-items:center;justify-content:center;border-bottom:2.5px solid #000000;padding:7px 8px;background-color:#f3efdd;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='52' viewBox='0 0 52 52'%3E%3Cg fill='none' stroke='%23000000' stroke-width='1.5' opacity='0.4'%3E%3Ccircle cx='26' cy='26' r='6'/%3E%3Ccircle cx='26' cy='12' r='5.5'/%3E%3Ccircle cx='26' cy='40' r='5.5'/%3E%3Ccircle cx='12' cy='26' r='5.5'/%3E%3Ccircle cx='40' cy='26' r='5.5'/%3E%3Ccircle cx='26' cy='26' r='2' fill='%23000000'/%3E%3Ccircle cx='0' cy='0' r='4.5'/%3E%3Ccircle cx='52' cy='0' r='4.5'/%3E%3Ccircle cx='0' cy='52' r='4.5'/%3E%3Ccircle cx='52' cy='52' r='4.5'/%3E%3C/g%3E%3C/svg%3E");background-size:22px 22px}
+.hf-banner .arch{border:3px solid #000000;border-radius:110px 110px 5px 5px;background:rgba(255,254,247,.94);padding:8px 14px 6px;text-align:center;line-height:1.4}
+.hf-banner .arch span{background:#000000;color:#f4d47c;padding:2px 16px 4px;border-radius:5px;font-size:.92em;white-space:nowrap}
+.hf-bismillah{display:flex;align-items:center;justify-content:center;border-bottom:2.5px solid #000000;padding:3px 8px;line-height:2;font-size:1.02em}
+.hf-foot{text-align:center;margin-top:8px;font-size:14.5px;font-weight:600;color:var(--green-800);line-height:1.5}
+@media (prefers-color-scheme: dark){.hf-foot{color:var(--gold-2)}}
+.hf-foot .orn{color:#b98a1c}
+.turn-next{animation:pageInNext .3s ease}
+.turn-prev{animation:pageInPrev .3s ease}
+@keyframes pageInNext{from{opacity:.3;transform:translateX(-52px)}to{opacity:1;transform:none}}
+@keyframes pageInPrev{from{opacity:.3;transform:translateX(52px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.turn-next,.turn-prev{animation:none}}
+.mushaf-counter-line{text-align:center;color:var(--muted);font-size:14.5px;font-weight:700;margin:10px 0 0}
+#mushafWrap{padding-bottom:28px}
+/* পাশে স্লাইড পেজার — ট্রান্সফর্ম-ভিত্তিক ট্র্যাক: তিনটি পৃষ্ঠা (পরের · বর্তমান ·
+   আগের) একটা চওড়া ট্র্যাকে পাশাপাশি বসে, ট্র্যাকটা transform দিয়ে সরিয়ে
+   পৃষ্ঠা দেখানো হয়। কোনো স্ক্রল-কন্টেইনার বা স্ক্রল-স্ন্যাপ নেই — আগের
+   স্ক্রল-স্ন্যাপ পেজার অনেক ফোনের ওয়েবভিউতে স্ন্যাপে আটকে গিয়ে পৃষ্ঠা
+   বদলাত না (একবার হত, একবার হত না)। বিন্যাস আরবি (ডান-থেকে-বাম): পরের
+   পৃষ্ঠা বাম দিকে, আগের পৃষ্ঠা ডান দিকে থাকে। পৃষ্ঠা বদলের পথ —
+   স্ক্রিনে সরাসরি টেনে স্লাইড, পৃষ্ঠার দুই ধারে ট্যাপ, কিবোর্ডের তীর —
+   সবগুলোই একই mushafMove দিয়ে যায়। স্ক্রিনের ধারে কোনো বোতাম নেই। */
+#mushafPageHost{overflow:hidden;position:relative;touch-action:none;overscroll-behavior:contain}
+.hf-track{display:flex;width:300%;align-items:flex-start;will-change:transform}
+.hf-slide{flex:0 0 33.3333%;min-width:0;padding:2px 2px 6px;box-sizing:border-box}
+.hf-slide .hf-page{margin:0 auto}
+/* স্ক্রিনের দুই ধারে কোনো তীর/টিক বোতাম নেই — পৃষ্ঠা বদলায় শুধু স্ক্রিনে
+   সরাসরি টেনে স্লাইড করলে (আরবি নিয়মে ডানে টানলে পরের পৃষ্ঠা, বামে টানলে
+   আগের পৃষ্ঠা) আর পৃষ্ঠার দুই ধারে ট্যাপ করলে। */
+.mushaf-swipe-hint{text-align:center;color:var(--muted);font-size:14px;font-weight:600;margin:8px 0 0}
+/* ---------- ফুল-স্ক্রিন মুসহাফ — পড়ার সময় পুরো স্ক্রিনে শুধু কুরআনের পৃষ্ঠা:
+   হেডার, নিচের নেভিগেশন, পৃষ্ঠার নিচের সব বাংলা লেখা — কিছুই থাকে না; পৃষ্ঠা
+   স্ক্রিনে আটকে থাকে, উপর-নিচ স্ক্রল হয় না, শুধু পাশে স্লাইডে পৃষ্ঠা বদলায় ---------- */
+body.mushaf-fs{overflow:hidden;padding-bottom:0;overscroll-behavior:none}
+body.mushaf-fs nav.bottom{display:none}
+body.mushaf-fs #view-reader .reader-head{display:none}
+body.mushaf-fs #view-reader .wrap{max-width:none;padding:0;height:100vh;height:100dvh}
+body.mushaf-fs #mushafWrap{height:100%;padding-bottom:0}
+body.mushaf-fs #mushafPageHost{height:100%}
+body.mushaf-fs .hf-track{height:100%}
+body.mushaf-fs .hf-slide{display:flex;align-items:center;justify-content:center;padding:2px;height:100%}
+body.mushaf-fs .hf-page{width:100%;max-width:none;padding:10px 6px 8px;height:calc(100% - 12px);display:flex;flex-direction:column}
+/* ---------- ১.৩.২৪ — ফুল-স্ক্রিন মুসহাফের পাতা বড় (শুধু এই পাতার মাপ) ----------
+   পাতা ছোট দেখাত — চওড়া ৪৮৪px-এ আটকানো ছিল, চারপাশে ফাঁকা জায়গা থেকে যেত,
+   আর fitMushafPage() হরফ ছোট করে পাতা স্ক্রিনে আঁটত। এখন পাতা পুরো চওড়া ও
+   পুরো লম্বা নেয় (উচ্চতা ১০০% থেকে ১২px ছাড় — fitMushafPage()-এর উচ্চতার
+   হিসাবের সাথে মিলিয়ে, যাতে সে অযথা হরফ ছোট না করে), ভিতরের ফাঁক (পাতা/
+   ফ্রেম/শিটের প্যাডিং, হেডের ফাঁক, মার্জিন) কমানো হয়েছে, আর লাইনের উচ্চতা
+   ২.১৫em থেকে ১.৯৫em — ফলে একই ১৫ লাইন একই স্ক্রিনে বড় হরফে আঁটে, আর ১৫টি
+   লাইন flex-এ টেনে পুরো উচ্চতা জুড়ে ছড়িয়ে থাকে। কালি (#666666, weight
+   400, স্ট্রোক নেই), বর্ডারের মোটা/রং, কাগজের রং, পৃষ্ঠা নম্বর, রুকু/
+   মানজিল, সোয়াইপ — সব আগের মতোই; fitMushafPage() আগের নিয়মেই প্রয়োজনে
+   হরফ ছোট করে, শুধু এখন বেশি জায়গা পেয়ে বড় সাইজ ধরে রাখে। */
+body.mushaf-fs .hf-frame{padding:8px;flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+body.mushaf-fs .hf-sheet{padding:3px;flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+body.mushaf-fs .hf-lines{flex:1 1 auto;min-height:0}
+body.mushaf-fs .hf-head{padding:0 2px 6px;margin-bottom:6px;flex:none}
+body.mushaf-fs .hf-body{gap:4px;flex:1 1 auto;min-height:0}
+body.mushaf-fs .hf-margin{width:26px}
+body.mushaf-fs .hf-lines .hf-line,body.mushaf-fs .hf-lines .hf-bismillah{line-height:1.95;min-height:1.95em;padding:0 3px}
+body.mushaf-fs .hf-lines .hf-banner{line-height:1.95;min-height:1.95em;padding:5px 8px}
+body.mushaf-fs .hf-manzil{margin-top:5px;flex:none}
+#mushafBack{display:none}
+body.mushaf-fs #mushafBack{display:grid;place-items:center;position:fixed;top:calc(10px + env(safe-area-inset-top));left:10px;z-index:60;width:42px;height:42px;min-height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(6,46,31,.55);color:#fff;font-size:26px;line-height:1;padding:0 0 3px}
+#readerBody{padding-bottom:104px}
+.surah-fixed-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(78px + env(safe-area-inset-bottom));width:min(732px,calc(100% - 20px));z-index:45;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border:1.5px solid var(--green-700);border-radius:14px;padding:8px;box-shadow:0 10px 28px rgba(4,35,26,.35)}
+.surah-fixed-nav .mushaf-nav{flex:1;min-height:56px;font-size:16.5px}
+.surah-fixed-nav .sf-label{flex:none;font-weight:800;font-size:14.5px;color:var(--green-800);text-align:center;line-height:1.35;max-width:34%}
+@media (prefers-color-scheme: dark){.surah-fixed-nav .sf-label{color:var(--gold-2)}}
+.surah-nav-row{display:flex;align-items:stretch;justify-content:space-between;gap:10px;margin:6px 0 20px}
+.surah-nav-btn{flex:1;background:var(--green-800);color:#fff;border:none;border-radius:12px;padding:13px 12px;font-size:15.5px;font-weight:700;min-height:50px;font-family:inherit}
+.surah-nav-btn:active{transform:scale(.98)}
+.surah-nav-done{flex:1;text-align:center;font-weight:700;font-size:15.5px;color:var(--green-800);background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:13px 12px}
+@media (prefers-color-scheme: dark){.surah-nav-done{color:var(--gold-2)}}
+.mushaf-nav{background:var(--green-800);color:#fff;border:none;border-radius:12px;padding:12px 14px;font-size:15.5px;font-weight:700;min-height:48px;display:inline-flex;align-items:center;gap:6px}
+.mushaf-nav:active{transform:scale(.97)}
+.mushaf-nav:disabled{opacity:.35;pointer-events:none}
+.mushaf-counter{font-weight:800;font-size:16.5px;color:var(--green-800);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:9px 16px;box-shadow:var(--shadow);text-align:center}
+@media (prefers-color-scheme: dark){.mushaf-counter{color:var(--gold-2)}}
+.mushaf-tools-row{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:10px}
+.mushaf-tool{width:48px;height:42px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--accent);font-weight:800;font-size:15px}
+
+/* ---------- HAFEZI PORTRAIT PAGE (ছাপা হাফেজি কুরআনের মতো লম্বা খাড়া পাতা — ছবির মতো) ---------- */
+.hf-page{max-width:470px;background:#fffdf4;color:#000000;padding:14px 12px 10px;border:2px solid #57503a;border-radius:5px;box-shadow:0 16px 36px rgba(4,35,26,.3)}
+.hf-head{align-items:center;padding:0 2px 8px}
+.hf-head .hf-side{color:#000000;font-size:19px}
+.hf-head .hf-pagenum{color:#000000;font-size:34px}
+.hf-body{display:flex;gap:7px;align-items:stretch}
+.hf-body .hf-frame{flex:1;min-width:0}
+.hf-side-note{writing-mode:vertical-rl;flex:none;width:24px;display:flex;align-items:center;justify-content:center;font-size:15.5px;font-weight:700;color:#000000;line-height:1.5;padding:6px 0}
+.hf-lines{display:flex;flex-direction:column;background:#fffef9}
+.hf-line{flex:1 0 auto;min-height:2.2em;align-items:center;border-bottom:2px solid #000;padding:2px 7px;line-height:1.95}
+.hf-banner,.hf-bismillah{flex:1 0 auto;min-height:2.2em}
+/* ইন্দো-পাক লিপি — হাফেজি ছাপার নিজস্ব ফন্ট (DigitalKhatt IndoPak) */
+@font-face{font-family:"DKIndoPak";src:url("DigitalKhattIndoPak.ttf") format("truetype");font-display:swap}
+.hf-lines{font-family:"DKIndoPak","Noto Nastaliq Urdu","Scheherazade New",serif}
+.hf-lines .hf-line{line-height:2.15;padding:0 7px}
+.hf-lines .hf-bismillah{line-height:2.15}
+.hf-line.ctr{justify-content:center;gap:.4em}
+.hf-line.tgt-line{background:rgba(233,196,106,.38);position:relative}
+/* ডিরেক্ট আয়াত খুঁজলে পৃষ্ঠার ভিতরে আয়াতের লাইনের ধারে সবুজ ✓ টিক-মার্ক */
+.hf-tick{position:absolute;right:-13px;top:50%;transform:translateY(-50%);z-index:3;width:27px;height:27px;border-radius:50%;background:#0a7a3d;color:#fff;display:grid;place-items:center;font-size:17px;font-weight:800;line-height:1;border:2.5px solid #fff;box-shadow:0 3px 10px rgba(4,35,26,.45);font-family:"SutonnyMJ",system-ui,sans-serif}
+@media (prefers-reduced-motion: no-preference){.hf-tick{animation:hfTickPop .45s ease}}
+@keyframes hfTickPop{from{transform:translateY(-50%) scale(.4)}to{transform:translateY(-50%) scale(1)}}
+/* খোঁজা অংশের টিক-মার্ক — লম্বা আয়াতের মাঝখানের অংশ খুঁজলেও টিকটা আয়াতের
+   শুরুতে নয়, ঠিক যেই অংশটা লেখা/তেলাওয়াত করা হয়েছে তার শুরুতেই বসে,
+   আর সেই অংশের শব্দগুলো সোনালি হাইলাইট হয় (লাইনের বাকি অংশ নয়) */
+.hf-seg-tick{flex:none;align-self:center;display:inline-grid;place-items:center;width:1.45em;height:1.45em;border-radius:50%;background:#0a7a3d;color:#fff;font-size:.56em;font-weight:800;line-height:1;border:2px solid #fff;box-shadow:0 2px 7px rgba(4,35,26,.45);font-family:"SutonnyMJ",system-ui,sans-serif;margin:0 .05em;vertical-align:middle}
+@media (prefers-reduced-motion: no-preference){.hf-seg-tick{animation:hfSegTickPop .45s ease}}
+@keyframes hfSegTickPop{from{transform:scale(.4)}to{transform:scale(1)}}
+.hf-lines .hf-w.tgt{background:rgba(233,196,106,.62);box-shadow:0 0 0 2.5px rgba(233,196,106,.62);border-radius:5px}
+/* পারা (জুজ) শুরুর প্রথম লাইনের আয়াত — অন্য আয়াতের তুলনায় মোটা/বোল্ড, যাতে দেখেই বোঝা যায় পারা শুরু হয়েছে */
+.hf-line.juz-start{font-weight:700}
+.hf-ayah-no{font-family:"SutonnyMJ","Hind Siliguri",sans-serif}
+.hf-head .hf-side,.hf-head .hf-pagenum,.hf-manzil,.hf-side-note,.hf-ruku{font-family:"DKIndoPak","Noto Nastaliq Urdu",serif}
+/* মার্জিনে রুকু চিহ্ন (ع) — লাইনের পাশে সঠিক উচ্চতায় */
+.hf-margin{position:relative;flex:none;width:34px;display:flex}
+.hf-margin .hf-side-note{flex:1;width:auto}
+.hf-ruku{position:absolute;right:1px;transform:translateY(-50%);text-align:center;line-height:1.05;color:#000000;font-family:"Noto Nastaliq Urdu",serif}
+.hf-ruku .rk-num{display:block;font-family:"SutonnyMJ","Hind Siliguri",sans-serif;font-size:11.5px;font-weight:700;line-height:1.15}
+.hf-ruku .rk-sign{display:block;font-size:21px;line-height:1.25;font-weight:700}
+.hf-ruku .rk-ayat{font-family:"SutonnyMJ","Hind Siliguri",sans-serif;font-size:10.5px;font-weight:700}
+.hf-manzil{text-align:center;margin-top:9px;font-size:21px;font-weight:700;color:#000000;line-height:1.4}
+.hf-foot{color:#000000;margin-top:3px}
+.hf-foot .orn{color:#000000}
+
+/* ---------- HAFEZI HD — ছাপা কুরআনের HD ছবির মতো ঝকঝকে পাতা (বিন্যাস একই: ৬১০ পৃষ্ঠা, ১৫ লাইন, ইন্দো-পাক লিপি) ---------- */
+.hf-page{--hf-paper:#fffef8;max-width:100%;padding:16px 13px 12px;border:1px solid #7a651f;border-radius:8px;background-color:#fffdf0;background-image:linear-gradient(168deg,#fffefa 0%,#fffbe7 34%,#fdf3c8 76%,#f9ebba 100%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23c9a227' stroke-width='0.7' opacity='0.16'%3E%3Cpath d='M0 18 Q18 10 36 18 T72 18'/%3E%3Cpath d='M0 54 Q18 46 36 54 T72 54'/%3E%3Ccircle cx='36' cy='36' r='3'/%3E%3C/g%3E%3C/svg%3E");background-size:auto,36px 36px;box-shadow:0 0 0 5px #f6ecc0,0 0 0 6.5px #b9973f,0 1px 0 #ffffff inset,0 26px 50px rgba(2,24,16,.45),0 7px 18px rgba(2,24,16,.30)}
+.hf-head{padding:0 3px 9px;border-bottom:2.5px solid #000000;box-shadow:0 1.5px 0 rgba(201,162,39,.75);margin-bottom:9px}
+.hf-head .hf-side{color:#000000;text-shadow:0 0 .5px #000000}
+.hf-head .hf-pagenum{color:#000000;font-size:36px;text-shadow:0 0 .6px #000000,0 2px 0 rgba(201,162,39,.55)}
+.hf-frame{border:4.5px solid #050505;border-radius:5px;outline:2px solid #c9a227;outline-offset:3.5px;padding:15px;background-color:#fbf3cf;background-image:radial-gradient(circle at 50% 0%,rgba(255,255,255,.85),transparent 55%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23050505' stroke-width='2.4'%3E%3Ccircle cx='24' cy='24' r='6.5'/%3E%3Ccircle cx='24' cy='13' r='4.8'/%3E%3Ccircle cx='24' cy='35' r='4.8'/%3E%3Ccircle cx='13' cy='24' r='4.8'/%3E%3Ccircle cx='35' cy='24' r='4.8'/%3E%3Ccircle cx='16.2' cy='16.2' r='4.3'/%3E%3Ccircle cx='31.8' cy='16.2' r='4.3'/%3E%3Ccircle cx='16.2' cy='31.8' r='4.3'/%3E%3Ccircle cx='31.8' cy='31.8' r='4.3'/%3E%3Ccircle cx='0' cy='0' r='5.6'/%3E%3Ccircle cx='48' cy='0' r='5.6'/%3E%3Ccircle cx='0' cy='48' r='5.6'/%3E%3Ccircle cx='48' cy='48' r='5.6'/%3E%3Cpath d='M24 0.5c3.4 2.8 3.4 5.7 0 8.5-3.4-2.8-3.4-5.7 0-8.5z'/%3E%3Cpath d='M24 47.5c3.4-2.8 3.4-5.7 0-8.5-3.4 2.8-3.4 5.7 0 8.5z'/%3E%3Cpath d='M0.5 24c2.8-3.4 5.7-3.4 8.5 0-2.8 3.4-5.7 3.4-8.5 0z'/%3E%3Cpath d='M47.5 24c-2.8-3.4-5.7-3.4-8.5 0 2.8 3.4 5.7 3.4 8.5 0z'/%3E%3C/g%3E%3Cg fill='none' stroke='%23b8860b' stroke-width='1.4' opacity='0.9'%3E%3Ccircle cx='24' cy='24' r='10.2'/%3E%3C/g%3E%3Cg fill='%23d4af37' stroke='%23050505' stroke-width='1.5'%3E%3Ccircle cx='24' cy='24' r='3.1'/%3E%3Cpath d='M11.5 8.2l3.3 3.3-3.3 3.3-3.3-3.3z'/%3E%3Cpath d='M36.5 8.2l3.3 3.3-3.3 3.3-3.3-3.3z'/%3E%3Cpath d='M11.5 33.2l3.3 3.3-3.3 3.3-3.3-3.3z'/%3E%3Cpath d='M36.5 33.2l3.3 3.3-3.3 3.3-3.3-3.3z'/%3E%3C/g%3E%3Cg fill='%23d4af37' stroke='%23050505' stroke-width='0.7'%3E%3Ccircle cx='24' cy='13' r='1.6'/%3E%3Ccircle cx='24' cy='35' r='1.6'/%3E%3Ccircle cx='13' cy='24' r='1.6'/%3E%3Ccircle cx='35' cy='24' r='1.6'/%3E%3C/g%3E%3C/svg%3E");background-size:auto,30px 30px;box-shadow:inset 0 0 0 2px #fff6cf,inset 0 0 0 3.5px #050505,0 3px 12px rgba(0,0,0,.22)}
+.hf-sheet{background:linear-gradient(180deg,#fffefa 0%,#fffef4 52%,#fff7d7 100%);border:3px solid #050505;padding:6px;box-shadow:inset 0 0 0 1.5px #ffffff,inset 0 0 0 4px #d4af37,inset 0 0 28px rgba(212,175,55,.16),inset 0 1px 6px rgba(0,0,0,.06)}
+.hf-lines{border:2.5px solid #050505;background:linear-gradient(180deg,#fffefa,#fffef6 60%,#fffdf0);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.hf-lines .hf-line{border-bottom:2.2px solid #050505;box-shadow:0 1px 0 rgba(212,175,55,.38);color:#666666;text-shadow:0 0 .1px #666666}
+.hf-lines .hf-bismillah{color:#666666;text-shadow:0 0 .1px #666666;background:linear-gradient(90deg,transparent,rgba(233,196,106,.30) 50%,transparent);border-bottom:2.2px solid #050505}
+.hf-line.juz-start{background:linear-gradient(90deg,rgba(233,196,106,.48),rgba(233,196,106,.20) 70%,rgba(233,196,106,.42))}
+.hf-line.tgt-line{background:rgba(233,196,106,.52)}
+.hf-ayah-no{background:radial-gradient(circle at 32% 26%,#fffbe0 0%,#f7dc7d 52%,#d9a514 100%);border:2.3px solid #050505;box-shadow:0 1.5px 4px rgba(0,0,0,.38),inset 0 0 0 1.2px #fff6c8;color:#666666;text-shadow:none}
+.hf-banner{background:linear-gradient(90deg,#073d26 0%,#128a4c 50%,#073d26 100%);border-bottom:3px solid #050505;box-shadow:inset 0 1px 0 rgba(244,212,124,.85),inset 0 -8px 16px rgba(0,0,0,.28)}
+.hf-banner .arch{border:2.5px solid #e9c46a;outline:2px solid #050505;background:linear-gradient(180deg,#fffefa,#fdeeb4);box-shadow:0 4px 10px rgba(0,0,0,.42),inset 0 1px 0 #ffffff;padding:9px 16px 7px}
+.hf-banner .arch span{background:linear-gradient(180deg,#ffe98d 0%,#eec95c 52%,#c9971c 100%);color:#171100;border:1.5px solid #050505;box-shadow:0 2px 5px rgba(0,0,0,.35),inset 0 1px 0 #fffbe0;font-weight:700;text-shadow:0 1px 0 rgba(255,251,224,.8)}
+.hf-side-note{color:#000000;text-shadow:0 0 .4px #000000}
+.hf-ruku{color:#000000;text-shadow:0 0 .4px #000000}
+.hf-manzil{color:#000000;text-shadow:0 0 .5px #000000,0 2px 0 rgba(201,162,39,.5)}
+.hf-foot{color:#1c1a10}
+.hf-foot .orn{color:#9a7b12}
+
+/* ---------- হালকা পাতলা কালি — ছাপা কুরআনের পাতার মতো পরিষ্কার, পাতলা স্ট্রোক (ফাতিহা থেকে নাস, সব পড়ার পাতা) ---------- */
+/* আগে সিন্থেটিক বোল্ড (font-weight 700) + text-stroke + চারদিকের ছায়া দিয়ে অক্ষর
+   মোটা করা হয়েছিল — তাতে লেখা কড়া ও মোটা মোটা লাগত, চোখে ধরে পড়তে কষ্ট হতো।
+   এখন কালি এক ধাপ হালকা (#666666) আর স্ট্রোক/ছায়া তুলে দেওয়া হয়েছে: অক্ষর
+   পাতলা, আলাদা আলাদা ও পরিষ্কার — ছাপা পাতার মতো। বর্ডারের লাইন, কাগজের রং,
+   সোনালি ফ্রেম, পৃষ্ঠা নম্বর, রুকু-মানজিল চিহ্ন আগের মতোই গাঢ় ও অপরিবর্তিত। */
+.arabic{font-weight:700}
+.dua-ar{font-weight:700}
+.ayah .ar-txt{font-weight:400;-webkit-text-stroke:0;text-shadow:none}
+.hf-lines{font-weight:400;color:#666666}
+.hf-lines .hf-line,.hf-lines .hf-bismillah{color:#666666;-webkit-text-stroke:0;text-shadow:none}
+.hf-lines .hf-banner .arch span{-webkit-text-stroke:.3px #171100;text-shadow:.3px 0 0 #171100,-.3px 0 0 #171100,0 1px 0 rgba(255,251,224,.8)}
+/* পারা শুরুর লাইন — বাকি লাইনের চেয়ে শুধু এক ধাপ সামান্য মোটা, যাতে পার্থক্য চোখে পড়ে (আগের ভারী স্ট্রোক নয়) */
+.hf-lines .hf-line.juz-start{-webkit-text-stroke:.06px #666666;text-shadow:.05px 0 0 #666666,-.05px 0 0 #666666,0 .05px 0 #666666,0 -.05px 0 #666666,0 0 .12px #666666}
+.hf-head .hf-side,.hf-head .hf-pagenum{font-weight:700;-webkit-text-stroke:.5px #000000;text-shadow:.45px 0 0 #000000,-.45px 0 0 #000000,0 .45px 0 #000000,0 0 .9px #000000}
+.hf-manzil,.hf-side-note{font-weight:700;-webkit-text-stroke:.45px #000000;text-shadow:.4px 0 0 #000000,-.4px 0 0 #000000,0 0 .8px #000000}
+.hf-ruku{-webkit-text-stroke:.4px #000000;text-shadow:.3px 0 0 #000000,-.3px 0 0 #000000}
+.hf-ayah-no{font-weight:700;-webkit-text-stroke:0}
+/* পৃষ্ঠার উপরে দুটি সংখ্যা — বড়টি পুরো কুরআনের পৃষ্ঠা নম্বর (গণনা সূরা বাকারার
+   প্রথম পৃষ্ঠা থেকে: ১–৬০৯; ফাতিহার পৃষ্ঠা গণনার বাইরে), তার ঠিক নিচে ছোট লাইনে
+   পারার ভিতরের পৃষ্ঠা নম্বর (পারার প্রথম পৃষ্ঠায় ১ থেকে, পারা যত পৃষ্ঠার তত) ও পারা নম্বর */
+.hf-nums{display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.05}
+.hf-parapage{font-family:"SutonnyMJ","Hind Siliguri",sans-serif;font-size:12.5px;font-weight:700;color:#000000;white-space:nowrap}
+.hf-parapage .hf-pp-num{font-size:17px;-webkit-text-stroke:.4px #000000;text-shadow:.35px 0 0 #000000,-.35px 0 0 #000000,0 0 .7px #000000}
+
+/* ---------- FORMS / SETTINGS ---------- */
+.field{margin-bottom:14px}
+.field label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.field select,.field input[type=number],.field input[type=text]{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;font-size:16px;font-family:inherit;background:var(--card);color:var(--ink)}
+.field input[type=range]{width:100%;accent-color:var(--green-700)}
+.switch-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.switch-row:last-child{border-bottom:none}
+.switch-row label{display:flex;align-items:center;gap:10px;font-size:15.5px;min-height:44px;flex:1;cursor:pointer}
+.switch-row input[type=checkbox]{width:22px;height:22px;accent-color:var(--green-700)}
+details.settings-box{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:12px;box-shadow:var(--shadow)}
+details.settings-box summary{padding:15px 16px;font-weight:700;font-size:16.5px;cursor:pointer;color:var(--green-800);list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:52px}
+@media (prefers-color-scheme: dark){details.settings-box summary{color:var(--gold-2)}}
+details.settings-box summary::after{content:"▾";color:var(--muted)}
+details.settings-box .body{padding:2px 16px 16px}
+.note{font-size:13.5px;color:var(--muted);line-height:1.6}
+
+/* ---------- TASBIH / QIBLA / AUDIO ---------- */
+.tasbih-count{font-size:74px;font-weight:700;text-align:center;color:var(--green-800);line-height:1.1}
+@media (prefers-color-scheme: dark){.tasbih-count{color:var(--gold-2)}}
+.tasbih-btn{width:190px;height:190px;border-radius:50%;border:6px solid var(--gold);background:radial-gradient(circle at 35% 30%,#128a4c,#073d26);color:#fff;font-size:21px;font-weight:700;display:block;margin:14px auto;box-shadow:0 12px 30px rgba(4,35,26,.35)}
+.tasbih-btn:active{transform:scale(.97)}
+/* তাসবিহ পৃষ্ঠার একদম উপরের দুটি বক্স — জিকির (সুবহানাল্লাহ/আলহামদুলিল্লাহ) ও লক্ষ্য সংখ্যা (৩৩/৯৯/১০০/১০০০), পৃষ্ঠা খুললেই চোখে পড়ে */
+.tasbih-top{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+@media(max-width:380px){.tasbih-top{grid-template-columns:1fr}}
+.tf-box{background:var(--card);border:1.5px solid var(--gold);border-radius:16px;box-shadow:var(--shadow);padding:12px 10px 10px}
+.tf-box h2{margin:0 0 9px;font-size:14.5px;font-weight:700;color:var(--green-800);text-align:center;line-height:1.4}
+@media (prefers-color-scheme: dark){.tf-box h2{color:var(--gold-2)}}
+.tf-dhikr{display:flex;flex-direction:column;gap:8px}
+.tf-dhikr-btn{border:1.5px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:10px 6px 8px;font-family:inherit;font-weight:700;font-size:16.5px;line-height:1.3;min-height:56px;width:100%}
+.tf-dhikr-btn small{display:block;font-size:19px;line-height:1.5;color:var(--green-800);font-weight:700;margin-top:1px}
+@media (prefers-color-scheme: dark){.tf-dhikr-btn small{color:var(--gold-2)}}
+.tf-dhikr-btn.on{background:var(--green-800);border-color:var(--green-800);color:#fff;box-shadow:0 4px 12px rgba(10,77,46,.3)}
+.tf-dhikr-btn.on small{color:var(--gold-2)}
+.tf-dhikr-btn:active{transform:scale(.97)}
+.tf-nums{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tf-num-btn{border:1.5px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:9px 4px;font-family:inherit;font-weight:800;font-size:19px;line-height:1.25;min-height:56px}
+.tf-num-btn small{display:block;font-size:12.5px;font-weight:600;color:var(--muted)}
+.tf-num-btn.on{background:var(--green-800);border-color:var(--green-800);color:#fff;box-shadow:0 4px 12px rgba(10,77,46,.3)}
+.tf-num-btn.on small{color:#ffe9a8}
+.tf-num-btn:active{transform:scale(.96)}
+/* ---------- তাসবিহ পেজ — পুরোটা এক স্ক্রিনে (উপরে-নিচে স্ক্রল ছাড়া) ---------- */
+#view-tasbih{height:calc(100vh - 86px);height:calc(100dvh - 86px)}
+#view-tasbih .wrap{height:100%;display:flex;flex-direction:column;padding-top:2px;padding-bottom:6px}
+#view-tasbih .page-head{flex:none;padding:8px 0 4px}
+#view-tasbih .page-head h1{font-size:21px}
+#view-tasbih .page-head .back{width:38px;height:38px;font-size:17px;vertical-align:middle}
+#view-tasbih .tasbih-top{flex:none;grid-template-columns:1fr 1fr;margin-bottom:9px;gap:8px}
+#view-tasbih .tf-box{padding:8px 8px 7px;border-radius:14px}
+#view-tasbih .tf-box h2{font-size:13px;margin-bottom:6px}
+#view-tasbih .tf-dhikr{gap:6px}
+#view-tasbih .tf-dhikr-btn{min-height:46px;padding:5px 4px 4px;font-size:15px;border-radius:10px}
+#view-tasbih .tf-dhikr-btn small{font-size:16.5px;line-height:1.35}
+#view-tasbih .tf-nums{gap:6px}
+#view-tasbih .tf-num-btn{min-height:46px;padding:4px 2px;font-size:17px;border-radius:10px}
+#view-tasbih .tf-num-btn small{font-size:11.5px}
+#view-tasbih .tasbih-main{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-evenly;padding:10px 14px;margin-bottom:9px}
+#view-tasbih .tasbih-main .field{margin-bottom:6px}
+#view-tasbih .tasbih-main .field label{font-size:13.5px;margin-bottom:3px}
+#view-tasbih .tasbih-main .field select{padding:8px 10px;font-size:15px;border-radius:10px}
+#view-tasbih #dhikrAr{font-size:22px;margin:0}
+#view-tasbih .tasbih-count{font-size:clamp(38px,8.5dvh,60px)}
+#view-tasbih .tasbih-btn{width:150px;height:150px;width:min(150px,23dvh);height:min(150px,23dvh);margin:6px auto;border-width:5px;font-size:19px}
+#view-tasbih .tasbih-actions{display:flex;gap:10px;justify-content:center}
+#view-tasbih .tasbih-actions .btn{min-height:38px;padding:6px 14px;font-size:14px;border-radius:10px}
+#view-tasbih .tasbih-settings{flex:none;padding:9px 14px;margin-bottom:0}
+#view-tasbih .tasbih-settings h2{font-size:15px;margin:0 0 2px}
+#view-tasbih .tasbih-settings .switch-row{padding:3px 0}
+#view-tasbih .tasbih-settings .switch-row label{min-height:34px;font-size:14.5px}
+@media(max-height:700px){
+  #view-tasbih .tf-dhikr-btn,#view-tasbih .tf-num-btn{min-height:40px}
+  #view-tasbih .tasbih-count{font-size:clamp(32px,7.5dvh,46px)}
+  #view-tasbih .tasbih-btn{width:118px;height:118px;width:min(118px,20dvh);height:min(118px,20dvh);font-size:17px}
+}
+.compass{width:230px;height:230px;margin:10px auto;border-radius:50%;border:5px solid var(--gold);background:var(--card);position:relative;box-shadow:var(--shadow);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.compass .needle{position:absolute;inset:0;transition:transform .07s linear;will-change:transform}
+.compass .needle::before{content:"▲";position:absolute;top:8px;left:50%;transform:translateX(-50%);color:#c0392b;font-size:22px}
+.compass.aligned{border-color:var(--green-600);box-shadow:0 0 0 4px rgba(20,145,80,.25),var(--shadow)}
+.compass.aligned .needle::before{color:var(--green-600)}
+.compass .c.ok{color:var(--green-600)}
+.compass .kaaba{position:absolute;top:34px;left:50%;transform:translateX(-50%);font-size:22px}
+.compass .c{position:absolute;inset:0;display:grid;place-items:center;font-weight:700;color:var(--muted);font-size:14px;text-align:center;padding:60px 30px}
+audio{width:100%;margin-top:10px}
+.resume-card{background:linear-gradient(135deg,#073d26,#0e6b3e);color:#fff;border:none}
+.resume-card h2{color:#fff}
+.resume-card .resume-meta{font-size:13.5px;opacity:.88;margin:2px 0 0;line-height:1.6}
+.resume-card .btn.gold{background:var(--gold);color:#3a2a00;border:none}
+.resume-clear{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.55);border-radius:12px;padding:10px 16px;font-size:15px;font-weight:600;min-height:44px}
+.resume-clear:active{transform:scale(.98)}
+/* ---------- OFFLINE AUDIO DOWNLOADS ---------- */
+.dl-badge{display:inline-block;background:var(--green-800);color:#fff;padding:3px 11px;border-radius:999px;font-size:12.5px;font-weight:700;white-space:nowrap;flex:none}
+.dl-badge.soft{background:var(--soft);color:var(--accent);border:1px solid var(--line)}
+.dl-row{display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px dashed var(--line)}
+.dl-row:last-child{border-bottom:none}
+.dl-row .nm{flex:1;min-width:0}
+.dl-row .nm b{font-size:16px;display:block}
+.dl-row .nm small{color:var(--muted);font-size:13px;display:block;line-height:1.45}
+.dl-btn{flex:none;border-radius:11px;padding:9px 13px;font-size:14px;font-weight:700;min-height:42px;border:1px solid var(--line);background:var(--green-800);color:#fff}
+.dl-btn.ghost{background:var(--soft);color:var(--accent)}
+.dl-btn.danger{background:var(--card);color:var(--danger)}
+.dl-btn:disabled{opacity:.55}
+.dl-btn:active{transform:scale(.97)}
+.dl-actions{display:flex;gap:7px;flex:none;flex-wrap:wrap;justify-content:flex-end}
+@media (max-width:560px){.dl-row{flex-wrap:wrap}.dl-row .dl-actions{width:100%;justify-content:flex-start;padding-left:52px}.dl-row .dl-badge{margin-left:52px}}
+.dl-prog{height:10px;background:var(--soft);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-top:10px}
+.dl-prog-bar{height:100%;width:0%;background:linear-gradient(90deg,var(--green-700),var(--green-600));border-radius:999px;transition:width .2s ease}
+.dl-selbox{margin-top:12px;border-top:1px dashed var(--line);padding-top:12px}
+.dl-list{max-height:430px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.dua-ar{font-size:23px;line-height:2;text-align:right;color:var(--green-800)}
+@media (prefers-color-scheme: dark){.dua-ar{color:var(--gold-2)}}
+.empty{text-align:center;color:var(--muted);padding:30px 12px}
+.install-card{background:linear-gradient(135deg,#073d26,#0e6b3e);color:#fff;border:none}
+.install-card h2{color:#fff}
+.install-card ol{line-height:1.9;padding-left:20px;margin:8px 0}
+.install-status{margin:0 0 10px;padding:10px 12px;border-radius:12px;background:var(--soft);border:1.5px solid var(--line);font-size:14.5px;font-weight:600;line-height:1.6}
+.install-status.ok{border-color:var(--green-600);color:var(--accent)}
+.install-status.warn{border-color:#d97706;color:#92400e;background:#fff7e6}
+@media (prefers-color-scheme: dark){.install-status.warn{color:#fbbf24;background:#2a2110}}
+#installBtn.ready{background:var(--gold);color:#3a2a00;box-shadow:0 0 0 3px rgba(233,196,106,.45)}
+.install-guide{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px;text-align:left}
+.install-guide h3{margin:14px 0 6px;font-size:16px;color:var(--green-800)}
+@media (prefers-color-scheme: dark){.install-guide h3{color:var(--gold-2)}}
+.install-guide ol,.install-guide ul{line-height:1.85;padding-left:20px;margin:6px 0}
+.install-guide li{margin-bottom:4px}
+.ig-warn{background:#fff7e6;border:1.5px solid #d97706;border-radius:12px;padding:11px 13px;margin-bottom:6px;line-height:1.65}
+.ig-warn p{margin:6px 0 0}
+@media (prefers-color-scheme: dark){.ig-warn{background:#2a2110;color:#fde9c0}}
+.result-big{font-size:30px;font-weight:700;letter-spacing:.3px;color:var(--green-800);text-align:center}
+@media (prefers-color-scheme: dark){.result-big{color:var(--gold-2)}}
+/* ---------- যাকাত: অটোমেটিক নিসাব তালিকা + নিজের হিসাব (দুটি অপশন) ---------- */
+.zk-nisab-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:6px}
+@media(max-width:560px){.zk-nisab-grid{grid-template-columns:1fr}}
+.zk-box{background:var(--soft);border:1.5px solid rgba(201,162,39,.65);border-radius:14px;padding:12px 12px 10px;text-align:center}
+.zk-box .zk-ic{font-size:26px;line-height:1.2}
+.zk-box b{display:block;font-size:16.5px;margin:3px 0 2px;color:var(--green-800)}
+@media (prefers-color-scheme: dark){.zk-box b{color:var(--gold-2)}}
+.zk-box .zk-big{font-size:21px;font-weight:800;color:var(--ink);line-height:1.35}
+.zk-box small{display:block;color:var(--muted);font-size:13px;line-height:1.55;margin-top:3px}
+.zk-box .zk-val{display:block;margin-top:5px;font-weight:800;font-size:16px;color:var(--accent)}
+table.zk{width:100%;border-collapse:collapse;font-size:14.5px}
+table.zk th,table.zk td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.5}
+table.zk th{background:var(--soft);font-size:13.5px;color:var(--green-800)}
+@media (prefers-color-scheme: dark){table.zk th{color:var(--gold-2)}}
+table.zk tr.zk-nisab-row td{background:rgba(233,196,106,.16);font-weight:700}
+table.zk td small{color:var(--muted);font-size:12.5px}
+.zk-h{font-size:17px;font-weight:800;color:var(--green-800);margin:18px 2px 8px}
+@media (prefers-color-scheme: dark){.zk-h{color:var(--gold-2)}}
+.zk-h:first-of-type{margin-top:6px}
+/* ---------- ফিতরা: প্রতিটি পদের তিনটি রেট (সর্বনিম্ন / মধ্যম / সর্বোচ্চ) ---------- */
+.fr-item{margin-bottom:14px}
+.fr-item .fr-name{font-weight:700;font-size:15.5px;margin-bottom:6px}
+.fr-rates{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fr-rates .fr-f label{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:4px}
+.fr-rates input{width:100%;padding:9px 8px;border:1.5px solid var(--line);border-radius:10px;font-size:15px;font-family:inherit;background:var(--card);color:var(--ink);min-height:40px}
+table.zk.zk5{font-size:13px}
+table.zk.zk5 th,table.zk.zk5 td{padding:7px 4px}
+.zk-foot{text-align:center;font-size:19px;font-weight:800;color:var(--green-800);margin:18px 0 8px;padding:14px 10px;background:var(--soft);border:1.5px solid rgba(201,162,39,.65);border-radius:14px;letter-spacing:.3px}
+@media (prefers-color-scheme: dark){.zk-foot{color:var(--gold-2)}}
+table.cal{width:100%;border-collapse:collapse;font-size:15px}
+table.cal td,table.cal th{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left}
+/* ---------- ক্যালেন্ডার: উপরে বাংলা / ইংরেজি / আরবি সিলেক্ট ---------- */
+.cal-picker{margin-bottom:14px}
+.cal-picker label{display:block;font-weight:700;font-size:15.5px;margin-bottom:7px;color:var(--green-800)}
+@media (prefers-color-scheme: dark){.cal-picker label{color:var(--gold-2)}}
+.cal-picker select{width:100%;padding:12px 12px;border:1.5px solid var(--green-700);border-radius:12px;font-size:17px;font-weight:700;font-family:inherit;background:var(--card);color:var(--ink);min-height:48px}
+.cal-picker .cal-picker-note{margin:7px 2px 0;font-size:13.5px;color:var(--muted);line-height:1.5}
+.cal-alt{margin-top:10px;border-top:1px dashed var(--line);padding-top:9px;display:grid;gap:4px}
+.cal-alt div{font-size:15px;font-weight:600;color:var(--muted);line-height:1.5}
+.cal-alt b{color:var(--ink);font-weight:700}
+.cal-year-note{margin:0 2px 10px;font-size:14px;font-weight:600;color:var(--muted);line-height:1.55}
+.hol-tag{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:var(--green-700);color:#fff;font-size:11.5px;font-weight:700;vertical-align:middle;white-space:nowrap}
+.hol-tag.spec{background:var(--soft);color:var(--green-800);border:1px solid var(--green-700)}
+@media (prefers-color-scheme: dark){.hol-tag.spec{color:var(--gold-2);border-color:var(--gold-2)}}
+/* ---------- ক্যালেন্ডার: একদম উপরে ধরন/মাস/বছরের ড্রপডাউন সিলেক্টর ---------- */
+.cal-selectors{display:grid;grid-template-columns:1.15fr 1fr .85fr;gap:8px}
+.cal-sel-field{min-width:0}
+.cal-sel-field label{display:block;font-weight:700;font-size:13.5px;margin-bottom:5px;color:var(--green-800)}
+@media (prefers-color-scheme: dark){.cal-sel-field label{color:var(--gold-2)}}
+html[data-theme="dark"] .cal-sel-field label{color:var(--gold-2)}
+html[data-theme="light"] .cal-sel-field label{color:var(--green-800)}
+.cal-sel-field select{width:100%;padding:11px 8px;border:1.5px solid var(--green-700);border-radius:12px;font-size:16px;font-weight:700;font-family:inherit;background:var(--card);color:var(--ink);min-height:48px}
+@media(max-width:380px){.cal-selectors{gap:6px}.cal-sel-field select{font-size:14.5px;padding:10px 5px}}
+/* ---------- ক্যালেন্ডার: মাসের তারিখের বড় তালিকা — একটা একটা করে বড় রো/কার্ডে ---------- */
+.cal-list-title{text-align:center;font-size:20px;font-weight:800;color:var(--green-800);line-height:1.35;margin-bottom:4px}
+@media (prefers-color-scheme: dark){.cal-list-title{color:var(--gold-2)}}
+html[data-theme="dark"] .cal-list-title{color:var(--gold-2)}
+html[data-theme="light"] .cal-list-title{color:var(--green-800)}
+.cal-today-link{display:block;margin:0 auto 12px;background:none;border:none;color:var(--accent);font-family:inherit;font-size:13.5px;font-weight:800;text-decoration:underline;min-height:32px;padding:4px 10px}
+.cal-list{display:flex;flex-direction:column;gap:10px}
+.cal-row{display:flex;align-items:center;gap:13px;background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:13px 14px}
+.cal-row .cr-num{flex:none;width:56px;height:56px;border-radius:14px;background:var(--card);border:1.5px solid rgba(201,162,39,.65);display:grid;place-items:center;font-size:25px;font-weight:800;color:var(--green-900);line-height:1}
+@media (prefers-color-scheme: dark){.cal-row .cr-num{color:var(--gold-2)}}
+.cal-row .cr-main{flex:1;min-width:0}
+.cal-row .cr-eng{font-size:21px;font-weight:800;color:var(--green-900);line-height:1.3}
+@media (prefers-color-scheme: dark){.cal-row .cr-eng{color:var(--gold-2)}}
+.cal-row.today .cr-eng{color:#fff}
+.cal-row .cr-dow{font-size:17.5px;font-weight:800;color:var(--ink);line-height:1.35}
+.cal-row.fri .cr-dow{color:#b3261e}
+.cal-row .cr-alt{font-size:14.5px;font-weight:600;color:var(--muted);line-height:1.6;margin-top:2px}
+.cal-row .cr-alt b{color:var(--green-700);font-weight:800}
+@media (prefers-color-scheme: dark){.cal-row .cr-alt b{color:var(--gold-2)}}
+.cal-row .cr-badge{flex:none;background:var(--gold);color:#3a2a00;font-size:12.5px;font-weight:800;border-radius:999px;padding:4px 11px}
+.cal-row.today{background:var(--green-800);border:2px solid var(--gold);box-shadow:0 4px 14px rgba(10,77,46,.3)}
+.cal-row.today .cr-num{background:#fff;color:var(--green-800)}
+.cal-row.today .cr-dow{color:#fff}
+.cal-row.today.fri .cr-dow{color:var(--gold-2)}
+.cal-row.today .cr-alt{color:#eaf5ee}
+.cal-row.today .cr-alt b{color:var(--gold-2)}
+.cal-list-empty{text-align:center;color:var(--muted);padding:18px 8px;font-size:15px}
+.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%) translateY(20px);background:#073d26;color:#fff;padding:11px 20px;border-radius:999px;font-size:15px;font-weight:600;opacity:0;pointer-events:none;transition:.3s;z-index:99;box-shadow:var(--shadow);max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%)}
+#installBtn{position:relative;z-index:5}
+svg{pointer-events:none}
+
+/* ---------- আপডেট বার (হোমে হিরোর ডান-উপরের চিহ্নিত জায়গায় ছোট বাক্সে; অন্য পেজে অ্যাপের একদম উপরে) ---------- */
+.update-bar{position:sticky;top:0;z-index:55;display:flex;align-items:center;gap:9px;background:linear-gradient(120deg,#073d26,#0a4d2e);color:#fff;padding:6px 12px;border-bottom:2px solid var(--gold);box-shadow:0 3px 12px rgba(4,35,26,.28);min-height:46px}
+.reader-head{top:46px}
+.update-bar .ub-ic{font-size:19px;line-height:1;flex:none}
+.update-bar .ub-txt{flex:1;min-width:0;line-height:1.3}
+.update-bar .ub-title{display:block;font-size:14.5px;font-weight:800;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.update-bar .ub-status{display:block;font-size:12px;font-weight:600;color:#ffe9a8;white-space:normal;overflow-wrap:break-word;line-height:1.35}
+.update-bar .ub-auto{flex:none;display:flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:#ffe9a8;white-space:nowrap}
+.update-bar .ub-auto input{width:20px;height:20px;min-height:20px;accent-color:var(--gold);margin:0}
+.update-bar .ub-btn{flex:none;background:var(--gold);color:#3a2a00;border:none;border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:800;font-family:inherit;min-height:36px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.update-bar .ub-btn:active{transform:scale(.96)}
+.update-bar .ub-btn:disabled{opacity:.65}
+.update-bar.checking .ub-ic{animation:ubSpin 1.1s linear infinite}
+@keyframes ubSpin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){.update-bar.checking .ub-ic{animation:none}}
+.update-bar.has-update{background:linear-gradient(120deg,#8a6410,#b8860b);border-bottom-color:#073d26}
+.update-bar.has-update .ub-status{color:#fff}
+.update-bar.has-update .ub-btn{background:#073d26;color:#ffe9a8;animation:ubPulse 1.6s ease-in-out infinite}
+@keyframes ubPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,233,168,.55)}50%{box-shadow:0 0 0 7px rgba(255,233,168,0)}}
+@media (prefers-reduced-motion: reduce){.update-bar.has-update .ub-btn{animation:none}}
+@media(max-width:400px){.update-bar{gap:7px;padding:6px 9px}.update-bar .ub-title{font-size:13.5px}.update-bar .ub-btn{padding:7px 11px;font-size:12.5px}}
+body.mushaf-fs .update-bar{display:none}
+/* আপডেটের অপশন সব পেজে সবসময় উপরে দৃশ্যমান — মুসহাফ ফুল-স্ক্রিন ও উইজেট ছাড়া
+   অন্য কোনো অবস্থাতেই (ডার্ক মোড, হোমের এক-স্ক্রিন লকসহ) বারটি লুকানো থাকে না */
+body:not(.mushaf-fs) .update-bar{display:flex}
+/* হোমে আপডেটের অপশনটি ফ্রেমের একদম উপরের লম্বা বারে নয় — হিরোর ভিতরে
+   ডান-উপরের চিহ্নিত জায়গায় (লোগোর ডানপাশের ফাঁকা জায়গায়) ছোট বাক্স হয়ে বসে।
+   বাক্সটি হিরোর উপর ভাসে (position:absolute), তাই হোমের এক-স্ক্রিন মাপে
+   কোনো বাড়তি উচ্চতা যোগ হয় না; বাকি সব (অবস্থা লেখা, অটো সুইচ, বোতাম)
+   আগের মতোই কাজ করে। অন্য পেজে গেলে একই বারটিই আগের মতো পেজের উপরে বসে। */
+#view-home .hero>.update-bar{position:absolute;top:7px;right:3px;left:auto;z-index:6;width:102px;min-height:0;flex-direction:column;align-items:stretch;gap:0;padding:5px 6px;border:1.5px solid var(--gold);border-radius:14px;background:rgba(4,35,26,.8);box-shadow:0 4px 14px rgba(0,0,0,.35)}
+#view-home .hero>.update-bar.has-update .ub-btn{font-size:9.5px}
+#view-home .hero>.update-bar .ub-ic{display:none}
+/* চিহ্নিত জায়গাটি ছোট বলে বাক্সে শুধু আপডেট বোতামটিই দেখা যায় — বোতামের
+   লেখাই অবস্থা জানায় (চেক হচ্ছে… / এখনই আপডেট করুন / আপডেট হচ্ছে…), আর
+   আপডেট এলে বাক্সটি সোনালি হয়ে ওঠে। বিস্তারিত অবস্থা লেখা ডমে থেকেই
+   স্ক্রিন-রিডারে শোনা যায় এবং সেটিংস পেজের আপডেট কার্ডে পুরোটা দেখা যায়;
+   অটো-আপডেটের সুইচটিও সেটিংসে আগের মতোই আছে। বাক্সটি এভাবে শুধু লোগোর
+   সারির ডানপাশের ফাঁকা জায়গাতেই থাকে — নাম বা বিসমিল্লাহর উপর চাপ পড়ে না */
+#view-home .hero>.update-bar .ub-txt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+#view-home .hero>.update-bar .ub-auto{display:none}
+#view-home .hero>.update-bar .ub-btn{width:100%;min-height:30px;padding:4px 3px;font-size:10px;line-height:1.25}
+/* হোমের এক-স্ক্রিন উচ্চতার মূল নিয়ম উপরে হোম-ব্লকে আছে (body:has দিয়ে স্ক্রিনে আটকানো);
+   এখানে আর কোনো min-height নেই — থাকলে ফ্রেম স্ক্রিনের বাইরে লম্বা হয়ে স্ক্রল ফিরে আসত */
+/* ---------- আপডেট কার্ড (সেটিংসে) ---------- */
+.update-card{background:linear-gradient(135deg,#073d26,#0e6b3e);color:#fff;border:1.5px solid var(--gold)}
+.update-card h2{color:#fff !important}
+.update-card p{line-height:1.65}
+.update-status{margin:0 0 10px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.12);border:1.5px solid rgba(244,212,124,.55);font-size:14.5px;font-weight:600;line-height:1.6;color:#fff}
+.update-status.ok{border-color:#7ee2a8}
+.update-status.warn{border-color:#f4d47c;background:rgba(244,212,124,.16)}
+.update-card .switch-row{border-bottom-color:rgba(255,255,255,.25)}
+.update-card .switch-row input{width:22px;height:22px;accent-color:var(--gold)}
+.update-meta{font-size:13px;color:#ffe9a8;font-weight:600;margin:8px 0 0}
+
+/* লম্বা চাপ (long-press) দিয়ে ধরে রাখলে মার্কিং / কাট-কপি মেনু আসবে না — যেমন আছে তেমনই থাকবে।
+   শুধু লেখার বক্সগুলোতে (সার্চ, প্রশ্ন ইত্যাদি) আগের মতোই লেখা ও মোছা যাবে। */
+*{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+img{-webkit-user-drag:none}
