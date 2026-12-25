@@ -1263,6 +1263,33 @@ body.mushaf-fs .hf-lines .hf-line,body.mushaf-fs .hf-lines .hf-bismillah{flex:1 
 body.mushaf-fs .hf-lines .hf-banner{flex:1 1 auto;line-height:2.5;min-height:2.5em;padding:2px 6px}
 body.mushaf-fs .hf-manzil{margin-top:4px}
 
+/* ---------- ছাপা নমুনার মতো লেখা — বড়, মোটা, লাইন ভরা ----------
+   বস দুই পৃষ্ঠা পাশাপাশি রেখে দেখিয়েছেন: ছাপা হাফিজি নমুনার লেখা বড়,
+   মোটা, প্রতিটি লাইনের পুরো উচ্চতা ভরে থাকে, শব্দ একসাথে ঘন; অ্যাপের
+   লেখা ছিল ছোট, পাতলা, লাইনের ভিতরে ফাঁকা জায়গা বেশি। মেপে দেখা
+   গেছে নমুনায় কালির ঘনত্ব লাইনের জায়গার প্রায় ১৮%, অ্যাপে ছিল মাত্র
+   প্রায় ১০.৫%।
+   মূল কারণ: লাইনের গায়ে .arabic ক্লাস থাকায় তার font-family
+   (Scheherazade/Amiri/serif) .hf-lines-এর ইন্দো-পাক ফন্টকে হারিয়ে
+   দিত — ফলে পৃষ্ঠার লেখা আসলে ফোনের সিস্টেম আরবি ফন্টে ছোট-পাতলা
+   হয়ে আসত, বান্ডল করা DigitalKhatt ইন্দো-পাক ফন্ট লাইনেই লাগত না।
+   এখন লাইন/বিসমিল্লাহ/ব্যানারে সরাসরি ইন্দো-পাক ফন্টই বসে (ছাপা
+   নমুনার লিপি), হরফ আরও বড় হয় (fitMushafPage-এ মাপ বাড়ানো),
+   লাইনের উচ্চতা ২.৫em থেকে ২.০২em — তাই হরফ লাইনের উচ্চতা ভরে
+   থাকে, উপরে-নিচে ফাঁকা ব্যান্ড থাকে না, পৃষ্ঠা আগের মতোই লম্বা
+   খাড়া থাকে। শব্দের ফাঁকও ছোট (.16em → .10em), কালি আরও গাঢ়
+   (#111) ও সামান্য স্ট্রোক — ছাপার কালির মতো মোটা। */
+.hf-lines .hf-line,.hf-lines .hf-bismillah,.hf-lines .hf-banner{font-family:"DKIndoPak","Noto Nastaliq Urdu","Scheherazade New",serif}
+.hf-lines .hf-line{line-height:2.02;min-height:2.02em;color:#111111;-webkit-text-stroke:.08px #111111}
+.hf-lines .hf-bismillah{line-height:2.02;min-height:2.02em;color:#111111;-webkit-text-stroke:.08px #111111}
+.hf-lines .hf-banner{line-height:2.02;min-height:2.02em}
+.hf-lines .hf-line.juz-start{-webkit-text-stroke:.4px #111111}
+.hf-line-in{gap:.10em}
+.hf-lines.hf-short .hf-line,.hf-lines.hf-short .hf-bismillah{line-height:2.55;min-height:2.55em}
+.hf-lines.hf-short .hf-banner{line-height:2.55;min-height:2.55em}
+body.mushaf-fs .hf-lines .hf-line,body.mushaf-fs .hf-lines .hf-bismillah{line-height:2.02;min-height:2.02em}
+body.mushaf-fs .hf-lines .hf-banner{line-height:2.02;min-height:2.02em}
+
 /* ---------- FORMS / SETTINGS ---------- */
 .field{margin-bottom:14px}
 .field label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}

@@ -937,7 +937,12 @@ function fitMushafPage(){
   if(!firstLines)return;
   var lineW=firstLines.clientWidth||300;
   var userScale=(state.reading.mushafSize||30)/30;
-  var size=Math.max(10,Math.min(21,lineW*0.0565*userScale));
+  /* ছাপা নমুনার মতো বড় হরফ: আগের মাপে (lineW*0.0565) হরফ লাইনের
+     উচ্চতার তুলনায় ছোট থেকে যেত, লাইনের ভিতরে ফাঁকা জায়গা পড়ত।
+     এখন হরফ প্রায় এক-পঞ্চমাংশ বড় থেকে শুরু হয়; লাইন ধার থেকে ধারে
+     মেলাতে আড়াআড়ি চাপ (scaleX) ছাপা ইন্দো-পাক লিপির মতোই একটু
+     বেশি পড়ে, তাতে হরফ লম্বা-ঘন দেখায়, লাইন ভরা থাকে। */
+  var size=Math.max(10,Math.min(24,lineW*0.072*userScale));
   function apply(){
     for(var k=0;k<pageEls.length;k++){
       var le=pageEls[k].querySelector(".hf-lines");if(le)le.style.fontSize=size+"px";
@@ -974,8 +979,8 @@ function fitMushafPage(){
     /* কোনো লাইনকে অতিরিক্ত চাপতে হলে (হরফ বিকৃত হবে) বা পৃষ্ঠা স্ক্রিন
        ছাড়ালে হরফ একটু ছোট হয়; লাইনগুলো ধার পর্যন্ত না পৌঁছালে
        (টানতে হচ্ছে) হরফ একটু বড় হয় — মাঝামাঝি মাপেই থামে */
-    if((minScale<0.64||pageTooTall())&&size>9){size-=0.5;apply();guard++;continue}
-    if(medianScale>0.94&&size<21.5&&!pageTooTall()){size+=0.5;apply();guard++;continue}
+    if((minScale<0.52||pageTooTall())&&size>9){size-=0.5;apply();guard++;continue}
+    if(medianScale>0.80&&size<24.5&&!pageTooTall()){size+=0.5;apply();guard++;continue}
     break;
   }
   /* প্রতিটি লাইন ধার থেকে ধারে মেলানো — মাঝখানে বসা ছোট লাইন (ফাতিহা,
@@ -991,7 +996,7 @@ function fitMushafPage(){
       if(row.classList.contains("ctr")||row.classList.contains("hf-bismillah")){
         scale=Math.min(1,scale);
       }else{
-        scale=Math.max(0.66,Math.min(1.05,scale));
+        scale=Math.max(0.54,Math.min(1.05,scale));
       }
       inners[i].style.transform=scale===1?"":"scaleX("+scale.toFixed(4)+")";
     }
