@@ -905,6 +905,13 @@ function renderMushafPage(page,dir){
     ?"হাফেজি কোরআন শরীফ · ইন্দো-পাক লিপি · প্রতি পৃষ্ঠায় ১৫ লাইন · পৃষ্ঠা "+bn(built.dispPage)+" / "+bn(total-1)+" · পারা "+bn(built.paraNo)+" · পারার পৃষ্ঠা "+bn(built.paraPage)+" / "+bn(built.paraCount)
     :"হাফেজি কোরআন শরীফ · ইন্দো-পাক লিপি · প্রতি পৃষ্ঠায় ১৫ লাইন · সূরা আল-ফাতিহা · পারা "+bn(built.paraNo);
   fitMushafPage();
+  /* ইন্দো-পাক ফন্ট দেরিতে লোড হলে লাইনের চওড়া বদলে যায় — ফন্ট এসে
+     গেলেই আবার ফিট করা হয়, নইলে লেখা পৃষ্ঠার ধার ছাড়িয়ে যেতে পারে */
+  if(document.fonts&&document.fonts.load){
+    document.fonts.load('30px "DKIndoPak"').then(function(){
+      if(document.getElementById("mushafWrap").style.display!=="none")fitMushafPage();
+    }).catch(function(){});
+  }
   window.scrollTo({top:0});
 }
 function fitMushafPage(){
@@ -917,7 +924,11 @@ function fitMushafPage(){
   if(!pageEls.length)pageEls=document.querySelectorAll(".hf-page");
   if(!pageEls.length)return;
   var host=document.getElementById("mushafPageHost");
+  /* ঘন পৃষ্ঠা আর স্ক্রিনের উচ্চতায় টানা হয় না, তাই উচ্চতার হিসাবটা আসল
+     স্ক্রিনের সাথেই মেলাতে হয় — হোস্ট কোনো কারণে স্ক্রিনের চেয়ে লম্বা
+     হলেও পৃষ্ঠা যেন স্ক্রিন ছাড়িয়ে না যায় */
   var availH=host&&host.clientHeight?host.clientHeight-10:0;
+  if(window.innerHeight)availH=availH?Math.min(availH,window.innerHeight-10):window.innerHeight-10;
   var size=state.reading.mushafSize||30;
   function apply(){
     for(var k=0;k<pageEls.length;k++){
@@ -932,9 +943,19 @@ function fitMushafPage(){
       var le=pageEls[k].querySelector(".hf-lines");if(!le)continue;
       var rows=le.children;
       for(var i=0;i<rows.length;i++){
-        if(rows[i].classList.contains("hf-line")&&rows[i].scrollWidth>rows[i].clientWidth+2){need=true;break}
+        if(!rows[i].classList.contains("hf-line"))continue;
+        /* আরবি লাইনে লেখা ডানদিকে ছাড়িয়ে গেলে scrollWidth-এ সবসময় ধরা
+           পড়ে না — তাই শব্দগুলোর আসল চওড়া যোগ করে মাপা হয় */
+        var w=8,cnt=0;
+        for(var j=0;j<rows[i].children.length;j++){
+          var ch=rows[i].children[j];
+          if(ch.classList.contains("hf-tick"))continue;
+          w+=Math.max(ch.offsetWidth,ch.scrollWidth);cnt++;
+        }
+        if(cnt>1)w+=(cnt-1)*2;
+        if(w>rows[i].clientWidth+2||rows[i].scrollWidth>rows[i].clientWidth+2){need=true;break}
       }
-      if(!need&&availH&&pageEls[k].offsetHeight>availH)need=true;
+      if(!need&&availH&&Math.max(pageEls[k].offsetHeight,pageEls[k].scrollHeight)>availH)need=true;
     }
     if(!need||size<=12)break;
     size-=1;apply();guard++;

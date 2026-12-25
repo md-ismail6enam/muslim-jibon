@@ -1143,6 +1143,56 @@ body.mushaf-fs #mushafBack{display:grid;place-items:center;position:fixed;top:ca
 body.mushaf-fs .hf-frame{padding:14px}
 body.mushaf-fs .hf-sheet{padding:3px}
 
+/* ---------- ঘন হাফিজি পৃষ্ঠা — ছাপা নমুনার মতো (ফাঁক ফাঁক নয়) ----------
+   আগে পৃষ্ঠা পুরো স্ক্রিনের উচ্চতায় টেনে লম্বা করা হতো আর ১৫টি লাইন
+   flex-এ ছড়িয়ে সেই পুরো উচ্চতা ভরে দিত — তাই লাইনের মাঝে বড় বড়
+   ফাঁক পড়ত, দেখতে নূরানী কুরআনের মতো লাগত। ছাপা হাফিজি নমুনায় লাইন
+   একদম ঘন: হরকত প্রায় দাগ ছুঁয়ে থাকে, বর্ডার ব্যান্ড সরু ও ঘন নকশার।
+   এখন পৃষ্ঠা আর স্ক্রিনে টানা হয় না — প্রয়োজনে একটু ছোট হয়ে মাঝখানে
+   বসে, লাইনের উচ্চতা ১.৯৫em থেকে ১.৬২em, বর্ডার ব্যান্ড সরু (16px →
+   10px) ও নকশা আরও ঘন (24px → 17px টাইল)। ১৫ লাইন, নকশাদার বর্ডার,
+   ছাপার কালি (#151515), পৃষ্ঠা নম্বর, রুকু-মানজিল, হাইলাইট ও সোয়াইপ —
+   সব আগের মতোই; fitMushafPage() আগের নিয়মেই প্রয়োজনে হরফ ছোট করে
+   পৃষ্ঠা এক স্ক্রিনে আঁটায়। */
+.hf-page{padding:10px 8px 6px}
+.hf-head{margin-bottom:4px;padding:0 2px 4px}
+.hf-head .hf-pagenum{font-size:30px}
+.hf-body{gap:4px;min-width:0;width:100%}
+.hf-head{width:100%}
+.hf-frame{padding:10px;background-size:17px 17px;min-width:0}
+.hf-sheet{padding:2px;min-width:0}
+.hf-lines{min-width:0}
+.hf-lines .hf-line,.hf-lines .hf-bismillah{line-height:1.62;min-height:1.62em;padding:0 5px}
+/* শব্দ যেন flex-এ চেপে ছোট না হয় — ছাপা লাইনের মতো শব্দের আসল চওড়া
+   থাকবে, ফাঁক শব্দের মাঝে ছড়াবে; লাইন চওড়া ছাড়ালে fitMushafPage()
+   হরফ ছোট করে আঁটাবে (চেপে গেলে সেই মাপ ধরা পড়ত না, লেখা ধার ছাড়িয়ে যেত) */
+.hf-lines .hf-w{flex:none}
+.hf-line,.hf-banner,.hf-bismillah{flex:0 0 auto}
+.hf-banner{line-height:1.62;min-height:1.62em;padding:3px 6px;background-size:15px 15px}
+.hf-banner .arch{padding:4px 12px 3px;line-height:1.3}
+.hf-margin{width:26px}
+.hf-manzil{margin-top:4px;font-size:19px;line-height:1.3}
+/* max-height দেওয়া যাবে না — তাতে পৃষ্ঠার মাপা উচ্চতা সীমায় আটকে থাকে,
+   fitMushafPage() ভাবে পৃষ্ঠা স্ক্রিনে আঁটছে, হরফ ছোট করে না, আর লেখা
+   পৃষ্ঠা ছাড়িয়ে বাইরে ছড়িয়ে পড়ে। উচ্চতা স্বাভাবিক রাখলেই সে আগের
+   নিয়মে হরফ ছোট করে পুরো পৃষ্ঠা এক স্ক্রিনে আঁটায়। */
+body.mushaf-fs #mushafPageHost{width:100vw;max-width:100vw}
+body.mushaf-fs .hf-track{width:300vw}
+body.mushaf-fs .hf-slide{overflow:hidden;flex:0 0 100vw;width:100vw;max-width:100vw}
+body.mushaf-fs .hf-page{height:auto;width:min(calc(100% - 4px),calc(100vw - 8px),560px);max-width:min(calc(100vw - 8px),560px);min-width:0;padding:8px 6px 5px}
+body.mushaf-fs .hf-head{margin-bottom:4px;padding:0 2px 3px}
+body.mushaf-fs .hf-body{flex:none;gap:4px}
+/* ফ্রেমে flex:none দেওয়া যাবে না — ওর বাবা hf-body সারি (row), তাই
+   flex:none দিলে ফ্রেম লেখার আসল চওড়া নিয়ে পৃষ্ঠা ছাড়িয়ে যায়।
+   flex:1 থাকলেই ফ্রেম পৃষ্ঠার ভিতরের জায়গা অনুযায়ী আঁটে। */
+body.mushaf-fs .hf-frame{padding:10px;flex:1 1 auto;min-width:0}
+body.mushaf-fs .hf-sheet{padding:2px;flex:none}
+body.mushaf-fs .hf-lines{flex:none}
+body.mushaf-fs .hf-margin{width:24px}
+body.mushaf-fs .hf-lines .hf-line,body.mushaf-fs .hf-lines .hf-bismillah{line-height:1.62;min-height:1.62em;padding:0 4px}
+body.mushaf-fs .hf-lines .hf-banner{line-height:1.62;min-height:1.62em;padding:3px 6px}
+body.mushaf-fs .hf-manzil{margin-top:3px}
+
 /* ---------- FORMS / SETTINGS ---------- */
 .field{margin-bottom:14px}
 .field label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
