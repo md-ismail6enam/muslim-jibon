@@ -1115,6 +1115,34 @@ body.mushaf-fs #mushafBack{display:grid;place-items:center;position:fixed;top:ca
 .hf-parapage{font-family:"SutonnyMJ","Hind Siliguri",sans-serif;font-size:12.5px;font-weight:700;color:#000000;white-space:nowrap}
 .hf-parapage .hf-pp-num{font-size:17px;-webkit-text-stroke:.4px #000000;text-shadow:.35px 0 0 #000000,-.35px 0 0 #000000,0 0 .7px #000000}
 
+/* ---------- ছাপা হাফেজি পৃষ্ঠার মতো (বসের দেওয়া ছবি অনুযায়ী) ----------
+   সাদা পাতা, চারদিকে ঘন কালো ফুল-লতার নকশাদার বর্ডার ব্যান্ড, প্রতি
+   লাইনের নিচে পাতলা কালো দাগ, আর ছাপার কালির মতো গাঢ় কালো লেখা —
+   অতিরিক্ত মোটাও নয়, হালকা ধূসর সাদামাটাও নয়। সোনালি/সবুজ রং এই
+   পৃষ্ঠা থেকে তুলে দেওয়া হলো; বিন্যাস, ১৫ লাইন, পৃষ্ঠা নম্বর, রুকু-মানজিল
+   চিহ্ন ও ডিরেক্ট আয়াতের হাইলাইট আগের মতোই। */
+.hf-page{--hf-ink:#151515;--hf-paper:#ffffff;background:#ffffff;background-image:none;border:1px solid #2a2a2a;border-radius:4px;box-shadow:0 14px 34px rgba(4,35,26,.28)}
+.hf-head{border-bottom:none;box-shadow:none;margin-bottom:7px}
+.hf-head .hf-side,.hf-head .hf-pagenum{color:#111111;-webkit-text-stroke:.3px #111111;text-shadow:none}
+.hf-parapage{color:#111111}
+.hf-parapage .hf-pp-num{-webkit-text-stroke:.3px #111111;text-shadow:none}
+.hf-frame{border:2.5px solid #111111;outline:1px solid #111111;outline-offset:2.5px;border-radius:2px;padding:16px;background-color:#ffffff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cg fill='%23111111'%3E%3Ccircle cx='20' cy='12.5' r='4'/%3E%3Ccircle cx='20' cy='27.5' r='4'/%3E%3Ccircle cx='12.5' cy='20' r='4'/%3E%3Ccircle cx='27.5' cy='20' r='4'/%3E%3Ccircle cx='14.7' cy='14.7' r='3.6'/%3E%3Ccircle cx='25.3' cy='14.7' r='3.6'/%3E%3Ccircle cx='14.7' cy='25.3' r='3.6'/%3E%3Ccircle cx='25.3' cy='25.3' r='3.6'/%3E%3Ccircle cx='0' cy='0' r='4.6'/%3E%3Ccircle cx='40' cy='0' r='4.6'/%3E%3Ccircle cx='0' cy='40' r='4.6'/%3E%3Ccircle cx='40' cy='40' r='4.6'/%3E%3Ccircle cx='0' cy='20' r='3'/%3E%3Ccircle cx='40' cy='20' r='3'/%3E%3Ccircle cx='20' cy='0' r='3'/%3E%3Ccircle cx='20' cy='40' r='3'/%3E%3Ccircle cx='7' cy='7' r='1.3'/%3E%3Ccircle cx='33' cy='7' r='1.3'/%3E%3Ccircle cx='7' cy='33' r='1.3'/%3E%3Ccircle cx='33' cy='33' r='1.3'/%3E%3C/g%3E%3Cg fill='%23ffffff'%3E%3Ccircle cx='20' cy='20' r='3'/%3E%3Ccircle cx='20' cy='12.5' r='1.2'/%3E%3Ccircle cx='20' cy='27.5' r='1.2'/%3E%3Ccircle cx='12.5' cy='20' r='1.2'/%3E%3Ccircle cx='27.5' cy='20' r='1.2'/%3E%3C/g%3E%3Ccircle cx='20' cy='20' r='1.4' fill='%23111111'/%3E%3C/svg%3E");background-size:24px 24px;box-shadow:inset 0 0 0 1.5px #ffffff,inset 0 0 0 3px #111111}
+.hf-sheet{background:#ffffff;border:2.2px solid #111111;padding:3px;box-shadow:inset 0 0 0 1px #ffffff,inset 0 0 0 2.2px #111111}
+.hf-lines{border:1.6px solid #111111;background:#ffffff;color:#151515}
+.hf-lines .hf-line{border-bottom:1.3px solid #2b2b2b;box-shadow:none;color:#151515;-webkit-text-stroke:.15px #151515;text-shadow:.1px 0 0 rgba(21,21,21,.7)}
+.hf-lines .hf-line:last-child{border-bottom:none}
+.hf-lines .hf-bismillah{color:#151515;-webkit-text-stroke:.15px #151515;text-shadow:.1px 0 0 rgba(21,21,21,.7);background:none;border-bottom:1.3px solid #2b2b2b}
+.hf-lines .hf-line.juz-start{background:none;-webkit-text-stroke:.5px #151515;text-shadow:.3px 0 0 rgba(21,21,21,.85)}
+.hf-ayah-no{background:#ffffff;border:1.9px solid #111111;box-shadow:none;color:#111111}
+.hf-banner{background-color:#ffffff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cg fill='%23111111'%3E%3Ccircle cx='20' cy='12.5' r='4'/%3E%3Ccircle cx='20' cy='27.5' r='4'/%3E%3Ccircle cx='12.5' cy='20' r='4'/%3E%3Ccircle cx='27.5' cy='20' r='4'/%3E%3Ccircle cx='14.7' cy='14.7' r='3.6'/%3E%3Ccircle cx='25.3' cy='14.7' r='3.6'/%3E%3Ccircle cx='14.7' cy='25.3' r='3.6'/%3E%3Ccircle cx='25.3' cy='25.3' r='3.6'/%3E%3Ccircle cx='0' cy='0' r='4.6'/%3E%3Ccircle cx='40' cy='0' r='4.6'/%3E%3Ccircle cx='0' cy='40' r='4.6'/%3E%3Ccircle cx='40' cy='40' r='4.6'/%3E%3Ccircle cx='0' cy='20' r='3'/%3E%3Ccircle cx='40' cy='20' r='3'/%3E%3Ccircle cx='20' cy='0' r='3'/%3E%3Ccircle cx='20' cy='40' r='3'/%3E%3Ccircle cx='7' cy='7' r='1.3'/%3E%3Ccircle cx='33' cy='7' r='1.3'/%3E%3Ccircle cx='7' cy='33' r='1.3'/%3E%3Ccircle cx='33' cy='33' r='1.3'/%3E%3C/g%3E%3Cg fill='%23ffffff'%3E%3Ccircle cx='20' cy='20' r='3'/%3E%3Ccircle cx='20' cy='12.5' r='1.2'/%3E%3Ccircle cx='20' cy='27.5' r='1.2'/%3E%3Ccircle cx='12.5' cy='20' r='1.2'/%3E%3Ccircle cx='27.5' cy='20' r='1.2'/%3E%3C/g%3E%3Ccircle cx='20' cy='20' r='1.4' fill='%23111111'/%3E%3C/svg%3E");background-size:20px 20px;border-bottom:1.6px solid #111111;box-shadow:none}
+.hf-banner .arch{border:2.5px solid #111111;outline:none;background:#ffffff;box-shadow:none}
+.hf-banner .arch span{background:#111111;color:#ffffff;border:none;box-shadow:none;-webkit-text-stroke:0;text-shadow:none}
+.hf-manzil,.hf-side-note,.hf-ruku{color:#111111;-webkit-text-stroke:.3px #111111;text-shadow:none}
+.hf-foot{color:#111111}
+.hf-foot .orn{color:#111111}
+body.mushaf-fs .hf-frame{padding:14px}
+body.mushaf-fs .hf-sheet{padding:3px}
+
 /* ---------- FORMS / SETTINGS ---------- */
 .field{margin-bottom:14px}
 .field label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
