@@ -276,6 +276,24 @@ function toast(msg){var t=document.getElementById("toast");t.textContent=msg;t.c
    "ব্যাক সামলানো হয়নি" ধরে নিয়ে ভেতরের পেজ থেকেই বের হয়ে না যায়। */
 var navStack=["home"];
 var navMode="state";
+/* পেজের নাম — ভাসমান "পেছনে" বাটনে লেখা থাকে এক চাপে কোন পেজে ফিরবে */
+var VIEW_NAMES={home:"হোম",quran:"কুরআন",mushabbah:"মুশাব্বাহ আয়াত",reader:"পড়ার পৃষ্ঠা",audio:"তিলাওয়াত",bookmarks:"বুকমার্ক",tasbih:"তাসবিহ",dua:"দোয়া",qibla:"কিবলা কম্পাস",calendar:"ক্যালেন্ডার",ramadan:"রমজান কর্নার",names:"নামের তালিকা",zakat:"যাকাত ও ফিতরা",prayer:"নামাজের ওয়াক্ত",settings:"সেটিংস"};
+/* ভাসমান ধাপে-ধাপে পেছনে বাটন: হোম ছাড়া সব পেজে দেখায়। ফোনের ব্যাক
+   যেসব পর্দায় অ্যাপের ভিতরে ধাপে ধাপে না ফিরে সরাসরি বাইরে নিয়ে যায়
+   (যেমন চ্যাটের কার্ডে ব্যাক চাপলেই কার্ড বন্ধ হয়ে যায়), সেখানে এই
+   বাটনেই এক চাপে ঠিক এক ধাপ পেছনে যাওয়া যায় — স্ট্যাকের আগের পেজে,
+   সরাসরি হোমে বা বাইরে নয়। বাটনে গন্তব্য পেজের নামও লেখা থাকে। */
+function syncStepBackBtn(id){
+  var b=document.getElementById("stepBackBtn");if(!b)return;
+  if(!id){var a=document.querySelector(".view.active");id=a?a.id.replace("view-",""):"home"}
+  if(id==="home"){b.classList.remove("show");return}
+  var dest=navStack.length>1?navStack[navStack.length-2]:"home";
+  var name=VIEW_NAMES[dest]||dest;
+  var d=document.getElementById("stepBackDest");
+  if(d)d.textContent="· "+name;
+  b.setAttribute("aria-label","এক ধাপ পেছনে যান — "+name);
+  b.classList.add("show");
+}
 var navArmed=false; /* পাহারা-ধাপ বসানো আছে কিনা */
 var navArmVerified=false;
 var navBackPending=0; /* হ্যাশ মোডে goBack-এর নিজে-করা ধাপের পর দেরিতে আসা hashchange উপেক্ষার চিহ্ন */
@@ -369,7 +387,7 @@ window.addEventListener("resize",scheduleHugHomeFrame);
 window.addEventListener("orientationchange",function(){setTimeout(scheduleHugHomeFrame,120)});
 if(window.visualViewport)window.visualViewport.addEventListener("resize",scheduleHugHomeFrame);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){scheduleHugHomeFrame()});
-(function(){var a=document.querySelector(".view.active");var id0=a?a.id.replace("view-",""):"home";placeUpdateBar(id0);document.body.classList.toggle("home-lock",id0==="home");document.documentElement.classList.toggle("home-lock",id0==="home");scheduleHugHomeFrame()})();
+(function(){var a=document.querySelector(".view.active");var id0=a?a.id.replace("view-",""):"home";placeUpdateBar(id0);document.body.classList.toggle("home-lock",id0==="home");document.documentElement.classList.toggle("home-lock",id0==="home");scheduleHugHomeFrame();syncStepBackBtn(id0)})();
 function go(id,fromPop){
   if(id!=="reader")document.body.classList.remove("mushaf-fs");
   document.querySelectorAll(".view").forEach(function(v){v.classList.remove("active")});
@@ -402,6 +420,7 @@ function go(id,fromPop){
     if(navMode==="state")navArm();
     else if(navMode==="hash")navSetHash(id);
   }
+  syncStepBackBtn(id);
 }
 window.addEventListener("popstate",function(e){
   if(navMode==="hash"){navHashSync();return} /* হ্যাশ মোডে মূল খবর hashchange দেয়; কোনো ওয়েবভিউ শুধু popstate পাঠালে তা দিয়েও এক ধাপ মেলানো হয় */
@@ -455,6 +474,16 @@ window.addEventListener("hashchange",navHashSync);
    কারণে ধাপটি হারিয়ে থাকলে তা আবার বসে যায়, যাতে ভেতরের পেজ থেকে
    ব্যাক চাপলে সরাসরি বাইরে যাওয়া না যায় */
 window.addEventListener("pageshow",function(){if(navMode==="state")navArm()});
+/* পাহারা-ধাপ কোনো কারণে হারিয়ে গেলে পরের ছোঁয়া/ফোকাসেই আবার বসে যায় —
+   যাতে ভেতরের পেজ থেকে ফোনের ব্যাক চাপলে সরাসরি বাইরে যাওয়া না যায়।
+   হোমে সতর্ক ধাপ ব্যবহার হয়ে গেলে আর বসানো হয় না, নইলে বের হওয়ার
+   পথটাই আটকে যেত। */
+function navRearmIfNeeded(){
+  if(navMode==="state"&&(navStack.length>1||!homeGuardUsed))navArm();
+}
+document.addEventListener("visibilitychange",function(){if(!document.hidden)navRearmIfNeeded()});
+window.addEventListener("focus",navRearmIfNeeded);
+document.addEventListener("pointerdown",navRearmIfNeeded,{passive:true});
 /* পেজের ভেতরের ‹ বোতাম: ফোনের ব্যাকের মতোই এক ধাপ পেছনে যায় */
 function goBack(fallback){
   if(navStack.length>1){

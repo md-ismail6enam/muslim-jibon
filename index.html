@@ -80,9 +80,9 @@ function toggleTheme(){
    অ্যাপটি অনলাইনে চলে — অফলাইন ক্যাশ/সার্ভিস ওয়ার্কার নেই। নতুন সংস্করণ
    প্রকাশ হলে version.js-এর নম্বর মিলিয়ে আপডেটের বাটন দেখায়, চাপ দিলেই
    কেবল আপডেট হয়। এই মানগুলো assets/version.js-এর সাথে মিলিয়ে বদলাতে হয়। */
-window.APP_VERSION="1.3.55";
-window.APP_VERSION_BN="১.৩.৫৫";
-window.APP_SHELL_VER="quran-app-shell-20261225-online67";
+window.APP_VERSION="1.3.56";
+window.APP_VERSION_BN="১.৩.৫৬";
+window.APP_SHELL_VER="quran-app-shell-20261225-online68";
 /* =============== APK অটো-আপডেটের ভিত্তি ===============
    লাইভ (প্রকাশিত) সংস্করণের ঠিকানা — APK-এর ভিতরে চলা কপি এই ঠিকানা থেকেই
    নতুন সংস্করণ যাচাই করে ও আপডেট নেয়। ঠিকানাটি নির্দিষ্ট (pinned): শুধু
@@ -859,6 +859,18 @@ nav.bottom button{background:none;border:none;color:#cfe6d8;font-size:13px;font-
 nav.bottom button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 nav.bottom button.on{color:var(--gold-2)}
 nav.bottom button.on::after{content:"";width:26px;height:3px;border-radius:3px;background:var(--gold)}
+/* ধাপে ধাপে পেছনে যাওয়ার ভাসমান বাটন: হোম ছাড়া সব পেজে নিচের নেভিগেশনের
+   উপরে বামদিকে থাকে, স্ক্রল করে যত নিচেই থাকা হোক সবসময় হাতের কাছে।
+   এক চাপে ঠিক এক ধাপই পেছনে যায় — বাটনেই লেখা থাকে কোন পেজে ফিরবে।
+   ফোনের ব্যাক যেসব পর্দায় অ্যাপের ভিতরে না এসে সরাসরি বাইরে নিয়ে যায়
+   (যেমন চ্যাটের কার্ড), সেখানেও এই বাটনেই আস্তে আস্তে পেছনে যাওয়া যায়।
+   হাফেজি মুসহাফের ফুলস্ক্রিনে ও ডিরেক্ট আয়াতের এক-স্ক্রিন লকে এটি লুকানো
+   থাকে — সেখানে পেজের নিজের ‹ বাটনই থাকে, জায়গা ঢাকা পড়ে না। */
+#stepBackBtn{position:fixed;left:12px;bottom:calc(80px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:60;display:none;align-items:center;gap:6px;background:linear-gradient(120deg,#073d26,#0e6b3e);color:#fff;border:1.5px solid var(--gold);border-radius:999px;padding:10px 16px 10px 12px;font-family:inherit;font-size:15px;font-weight:700;line-height:1.25;min-height:46px;max-width:min(78vw,340px);box-shadow:0 8px 22px rgba(4,35,26,.4);cursor:pointer;text-align:left}
+#stepBackBtn.show{display:inline-flex}
+#stepBackBtn .sb-arrow{font-size:20px;line-height:1;color:var(--gold-2);flex:none}
+#stepBackBtn .sb-dest{color:#ffe9a8;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.mushaf-fs #stepBackBtn,body.direct-lock #stepBackBtn,html[data-hatch-view="widget"] #stepBackBtn{display:none!important}
 
 .field{margin-bottom:14px}
 .field label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
@@ -1000,7 +1012,7 @@ img{-webkit-user-drag:none}
     <div class="update-bar" id="updateBar" role="region" aria-label="অ্যাপ আপডেট">
       <span class="ub-ic" id="updBarIcon" aria-hidden="true">🔄</span>
       <span class="ub-txt">
-        <span class="ub-title">অ্যাপ আপডেট · সংস্করণ <span id="updVerLabel">১.৩.৫৫</span></span>
+        <span class="ub-title">অ্যাপ আপডেট · সংস্করণ <span id="updVerLabel">১.৩.৫৬</span></span>
         <span class="ub-status" id="updBarStatus" role="status" aria-live="polite">নতুন সংস্করণ এলে বাটন দেখাবে</span>
       </span>
       <label class="ub-auto" title="অটো-চেক চালু থাকলে নতুন সংস্করণ এলে বাটন দেখাবে — চাপ দিলেই কেবল আপডেট হবে"><input type="checkbox" id="updAutoTop" checked onchange="setAutoUpdate(this.checked)"> অটো</label>
@@ -1061,7 +1073,7 @@ img{-webkit-user-drag:none}
 <!-- ================= QURAN ================= -->
 <section class="view" id="view-quran">
   <div class="wrap">
-    <div class="page-head"><h1>আল-কুরআন</h1><p>১১৪টি সূরা — উপর থেকে নিচে স্ক্রল করে সব সূরার নাম দেখুন · ৩০ পারা আলাদা ট্যাবে</p></div>
+    <div class="page-head"><button class="back" onclick="goBack('home')" aria-label="ফিরে যান">‹</button> <h1 style="display:inline;vertical-align:middle">আল-কুরআন</h1><p>১১৪টি সূরা — উপর থেকে নিচে স্ক্রল করে সব সূরার নাম দেখুন · ৩০ পারা আলাদা ট্যাবে</p></div>
     <button class="banner" style="background:linear-gradient(120deg,#075e63,#0e8388);margin-bottom:4px" onclick="go('mushabbah')"><span>🔍 <b>মুশাব্বাহ আয়াত খুঁজুন</b><small>একটি আরবি শব্দ লিখলেই পুরো কুরআনে সেই শব্দের সব আয়াত এক লিস্টে</small></span><span class="go">›</span></button>
     <div class="toggle toggle3" role="tablist">
       <button id="tabOnly" class="on" onclick="quranMode('only')">শুধু সূরা</button>
@@ -1161,7 +1173,7 @@ img{-webkit-user-drag:none}
 <!-- ================= AUDIO ================= -->
 <section class="view" id="view-audio">
   <div class="wrap">
-    <div class="page-head"><h1>🎧 অডিও তিলাওয়াত</h1><p>৪ জন কারির কণ্ঠে সম্পূর্ণ সূরার তিলাওয়াত — ডাউনলোড করে রাখলে ইন্টারনেট ছাড়াও শোনা যাবে</p></div>
+    <div class="page-head"><button class="back" onclick="goBack('home')" aria-label="ফিরে যান">‹</button> <h1 style="display:inline;vertical-align:middle">🎧 অডিও তিলাওয়াত</h1><p>৪ জন কারির কণ্ঠে সম্পূর্ণ সূরার তিলাওয়াত — ডাউনলোড করে রাখলে ইন্টারনেট ছাড়াও শোনা যাবে</p></div>
     <div class="card resume-card" id="resumeCard" style="display:none">
       <h2>⏸️ যেখানে থেমেছিলে সেখান থেকে চালিয়ে যান</h2>
       <p id="resumeDetail" style="margin:0;line-height:1.65;font-size:16px"></p>
@@ -1212,7 +1224,7 @@ img{-webkit-user-drag:none}
 <!-- ================= BOOKMARKS ================= -->
 <section class="view" id="view-bookmarks">
   <div class="wrap">
-    <div class="page-head"><h1>🔖 বুকমার্ক</h1><p>আপনার সংরক্ষিত আয়াতসমূহ</p></div>
+    <div class="page-head"><button class="back" onclick="goBack('home')" aria-label="ফিরে যান">‹</button> <h1 style="display:inline;vertical-align:middle">🔖 বুকমার্ক</h1><p>আপনার সংরক্ষিত আয়াতসমূহ</p></div>
     <div id="bookmarkList"></div>
   </div>
 </section>
@@ -1577,7 +1589,7 @@ img{-webkit-user-drag:none}
 <!-- ================= SETTINGS ================= -->
 <section class="view" id="view-settings">
   <div class="wrap">
-    <div class="page-head"><h1>⚙️ সেটিংস</h1><p>প্রতিটি অংশের সেটিং আলাদা আলাদা</p></div>
+    <div class="page-head"><button class="back" onclick="goBack('home')" aria-label="ফিরে যান">‹</button> <h1 style="display:inline;vertical-align:middle">⚙️ সেটিংস</h1><p>প্রতিটি অংশের সেটিং আলাদা আলাদা</p></div>
 
     <div class="card update-card" id="updateCard">
       <h2>🔄 অ্যাপ আপডেট</h2>
@@ -1589,7 +1601,7 @@ img{-webkit-user-drag:none}
       </div>
       <div class="switch-row" style="margin-top:6px"><label for="updAutoSettings" style="display:flex;align-items:center;gap:9px;font-weight:700"><input type="checkbox" id="updAutoSettings" checked onchange="setAutoUpdate(this.checked)"> অটো-চেক — নতুন সংস্করণ এলে বাটন দেখাবে, চাপ দিলেই কেবল আপডেট হবে</label></div>
       <div class="switch-row"><label for="updApkAutoSettings" style="display:flex;align-items:center;gap:9px;font-weight:700"><input type="checkbox" id="updApkAutoSettings" checked onchange="setApkAutoUpdate(this.checked)"> 📦 APK অটো-চেক — APK অ্যাপেও নতুন সংস্করণ এলে বাটন দেখাবে, চাপ দিলেই কেবল আপডেট হবে</label></div>
-      <p class="update-meta">বর্তমান সংস্করণ: <span id="updVerLabel2">১.৩.৫৫</span> · শেষ চেক: <span id="updLastCheck">এখনো হয়নি</span></p>
+      <p class="update-meta">বর্তমান সংস্করণ: <span id="updVerLabel2">১.৩.৫৬</span> · শেষ চেক: <span id="updLastCheck">এখনো হয়নি</span></p>
       <p class="update-meta" id="updModeLine" style="margin-top:2px">বর্তমান মাধ্যম: যাচাই হচ্ছে…</p>
       <p style="margin-bottom:0;font-size:14px;color:#eaf5ee">ℹ️ অ্যাপটি অনলাইনে চলে — আপডেট চেক ও আপডেট করতে ইন্টারনেট লাগে। ফোনে ইনস্টল করা (PWA) অ্যাপে হোক বা APK দিয়ে ইনস্টল করা অ্যাপে হোক — এই আপডেট সরাসরি অ্যাপের ভিতরেই পৌঁছায়, নতুন করে APK বা লিংক ডাউনলোডের দরকার নেই। APK থেকে আপডেট হলে অ্যাপটি লাইভ সংস্করণে চলে যায় — বুকমার্ক, শেষ পড়া ও সেটিংস সাথে নিয়েই যায়, আর এরপর থেকে সব আপডেট সরাসরি সেখানেই আসে।</p>
     </div>
@@ -1687,6 +1699,9 @@ img{-webkit-user-drag:none}
   <button id="nav-bookmarks" onclick="go('bookmarks')"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg>বুকমার্ক</button>
   <button id="nav-settings" onclick="go('settings')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3 1a7 7 0 0 0-2-1.2L14.2 3h-4l-.4 2.5a7 7 0 0 0-2 1.2l-2.3-1-2 3.4 2 1.5A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.5 2 3.4 2.3-1a7 7 0 0 0 2 1.2l.4 2.5h4l.4-2.5a7 7 0 0 0 2-1.2l2.3 1 2-3.4-2-1.5c.1-.4.1-.8.1-1.2z"/></svg>সেটিংস</button>
 </nav>
+
+<!-- ধাপে ধাপে পেছনে: হোম ছাড়া সব পেজে দেখায়, এক চাপে এক ধাপ পেছনে যায় -->
+<button type="button" id="stepBackBtn" onclick="goBack('home')" aria-label="এক ধাপ পেছনে যান"><span class="sb-arrow" aria-hidden="true">‹</span><span>পেছনে</span><span class="sb-dest" id="stepBackDest"></span></button>
 
 <div class="toast" id="toast"></div>
 

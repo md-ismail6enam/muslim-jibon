@@ -4,5 +4,5 @@
    দিলেই কেবল আপডেট হয়। অ্যাপটি অনলাইনে চলে — অফলাইন ক্যাশ নেই।
    নতুন সংস্করণ প্রকাশের সময় এই নম্বরটি index.html-এর APP_VERSION ও
    APP_SHELL_VER-এর সাথে মিলিয়ে বদলাতে হয়। */
-window.__LIVE_APP_VERSION = "1.3.55";
-window.__LIVE_SHELL_VER = "quran-app-shell-20261225-online67";
+window.__LIVE_APP_VERSION = "1.3.56";
+window.__LIVE_SHELL_VER = "quran-app-shell-20261225-online68";
