@@ -953,7 +953,11 @@ function fitMushafPage(){
           w+=Math.max(ch.offsetWidth,ch.scrollWidth);cnt++;
         }
         if(cnt>1)w+=(cnt-1)*2;
-        if(w>rows[i].clientWidth+2||rows[i].scrollWidth>rows[i].clientWidth+2){need=true;break}
+        /* হরকত/আয়াত-চিহ্নের কালি শব্দের বাক্সের বাইরেও একটু ছড়ায় —
+           তাই ধার থেকে ১৪px ছাড় রেখে মাপা হয়, যাতে লেখা বর্ডার
+           ছাড়িয়ে বাইরে না যায় (পৃষ্ঠা পার্শ্ব থেকে সরু হওয়ার পর
+           এই ছাড়টা আরও জরুরি) */
+        if(w>rows[i].clientWidth-14||rows[i].scrollWidth>rows[i].clientWidth-14){need=true;break}
       }
       if(!need&&availH&&Math.max(pageEls[k].offsetHeight,pageEls[k].scrollHeight)>availH)need=true;
     }

@@ -1193,6 +1193,28 @@ body.mushaf-fs .hf-lines .hf-line,body.mushaf-fs .hf-lines .hf-bismillah{line-he
 body.mushaf-fs .hf-lines .hf-banner{line-height:1.62;min-height:1.62em;padding:3px 6px}
 body.mushaf-fs .hf-manzil{margin-top:3px}
 
+/* ---------- লম্বা খাড়া হাফিজি পৃষ্ঠা — উপর-নিচে চ্যাপ্টা নয় ----------
+   ঘন লাইন করতে গিয়ে পৃষ্ঠা উপর-নিচে ছোট হয়ে চ্যাপ্টা হয়ে গিয়েছিল,
+   উপরে-নিচে বড় ফাঁকা জায়গা থেকে যেত — দেখতে খারাপ লাগত। ছাপা
+   হাফিজি পৃষ্ঠা লম্বা খাড়া: তাই এখন পৃষ্ঠার উচ্চতা লম্বাই থাকে
+   (চওড়ার প্রায় ১.৯ গুণ), ছোট করতে হলে পার্শ্ব থেকে ছোট হয় — চওড়া
+   স্ক্রিনের ৯০% — উপর-নিচ থেকে নয়। লাইন আগের মতোই ঘন (নূরানীর
+   মতো ফাঁক ফাঁক নয়): লাইনের উচ্চতা ১.৭৮em, আর পৃষ্ঠার ভিতরের
+   ফাঁক (ফ্রেমের বর্ডার ব্যান্ড, মার্জিন কলাম) একটু সরু করা হয়েছে
+   যাতে পার্শ্ব থেকে সরু হলেও হরফের সাইজ প্রায় আগের মতোই থাকে।
+   ১৫ লাইন, নকশাদার বর্ডার, ছাপার কালি, পৃষ্ঠা নম্বর, রুকু-মানজিল,
+   হাইলাইট ও সোয়াইপ — সব আগের মতোই। */
+body.mushaf-fs .hf-page{width:min(90vw,500px);max-width:min(90vw,500px);min-height:min(94dvh,173vw,960px);padding:8px 6px 6px;display:flex;flex-direction:column}
+body.mushaf-fs .hf-head{flex:none;min-width:0}
+body.mushaf-fs .hf-body{flex:1 1 auto;min-height:0;min-width:0;gap:3px}
+body.mushaf-fs .hf-frame{padding:8px;display:flex;flex-direction:column;min-width:0}
+body.mushaf-fs .hf-sheet{flex:1 1 auto;min-height:0;min-width:0;display:flex;flex-direction:column}
+body.mushaf-fs .hf-lines{flex:1 1 auto;min-height:0;min-width:0;display:flex;flex-direction:column}
+body.mushaf-fs .hf-lines .hf-line,body.mushaf-fs .hf-lines .hf-bismillah{flex:1 1 auto;min-width:0;line-height:1.78;min-height:1.78em;padding:0 4px}
+body.mushaf-fs .hf-lines .hf-banner{flex:0 0 auto;min-width:0;line-height:1.78;min-height:1.78em;padding:3px 6px}
+body.mushaf-fs .hf-margin{width:20px}
+body.mushaf-fs .hf-manzil{flex:none;margin-top:4px}
+
 /* ---------- FORMS / SETTINGS ---------- */
 .field{margin-bottom:14px}
 .field label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
