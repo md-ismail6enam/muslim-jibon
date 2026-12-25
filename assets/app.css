@@ -1615,3 +1615,20 @@ body.mushaf-fs .hf-page.hf-print{--hf-inner-w:0px;width:min(97vw,calc((100dvh - 
 .hf-print img{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;pointer-events:none}
 .hf-print-tick{position:absolute;right:2%;transform:translateY(-50%);z-index:3;width:27px;height:27px;border-radius:50%;background:#0a7a3d;color:#fff;display:grid;place-items:center;font-size:17px;font-weight:800;line-height:1;border:2.5px solid #fff;box-shadow:0 3px 10px rgba(4,35,26,.45);font-family:"SutonnyMJ",system-ui,sans-serif}
 @media (prefers-reduced-motion: no-preference){.hf-print-tick{animation:hfTickPop .45s ease}}
+
+/* ---------- কালি হালকা — ছাপা নমুনার মতো (পুরো কুরআন) ----------
+   বস দুই পৃষ্ঠা (পারা ৩০, পৃষ্ঠা ২) পাশাপাশি রেখে দেখিয়েছেন: অ্যাপের
+   প্রতিটি অক্ষরের কালি মোটা/ভারী, ছাপা নমুনার কালি তুলনায় হালকা।
+   কারণ: লাইনের গায়ে .arabic ক্লাসের font-weight:700 লাগত — DigitalKhatt
+   ফন্টের বোল্ড মুখ নেই বলে ব্রাউজার কৃত্রিম (synthetic) বোল্ড বানিয়ে
+   প্রতিটি অক্ষর মোটা করে দিত; তার উপর গাঢ় রং (#111/#232323) ও
+   সামান্য text-stroke ছিল। এখন লাইন/বিসমিল্লাহ/ব্যানারে ওজন ৪০০
+   (ফন্টের আসল ওজন), স্ট্রোক ও ছায়া নেই, কালি এক ধাপ হালকা (#3a3a3a) —
+   ছাপা নমুনার মতো পাতলা, পরিষ্কার অক্ষর। হরফের সাইজ, ফ্রেমের মাপ,
+   লাইনের অনুপাত, বর্ডার, পৃষ্ঠা নম্বর, রুকু-মানজিল — সব আগের মতোই।
+   ফাতিহা/বাকারার ছাপা-ছবির পৃষ্ঠা দুটি অপরিবর্তিত। */
+.hf-lines .hf-line,.hf-lines .hf-bismillah,.hf-lines .hf-banner{font-weight:400}
+.hf-lines .hf-line,.hf-lines .hf-bismillah{color:#3a3a3a;-webkit-text-stroke:0;text-shadow:none}
+body.mushaf-fs .hf-lines .hf-line,body.mushaf-fs .hf-lines .hf-bismillah{color:#3a3a3a;-webkit-text-stroke:0;text-shadow:none;font-weight:400}
+.hf-lines .hf-line.juz-start,body.mushaf-fs .hf-lines .hf-line.juz-start{-webkit-text-stroke:.12px #3a3a3a;text-shadow:none}
+.hf-lines .hf-banner .arch span{font-weight:400;-webkit-text-stroke:0;text-shadow:none}
