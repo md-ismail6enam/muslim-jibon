@@ -826,14 +826,17 @@ function buildMushafPageHtml(page){
     if(type==="header"){
       rowsHtml+='<div class="hf-banner arabic"><span class="arch"><span>'+esc(line)+'</span></span></div>';
     }else if(type==="bismillah"){
-      rowsHtml+='<div class="hf-bismillah arabic">'+hfLineHtml(line,page,li," ")+'</div>';
+      rowsHtml+='<div class="hf-bismillah arabic"><span class="hf-line-in">'+hfLineHtml(line,page,li)+'</span></div>';
     }else{
       var nextType=li+1<lines.length?hfLineType(lines[li+1]):"";
       var centered=lines.length<15||nextType==="header"||page===total&&li===lines.length-1;
       var juzCls=(isJuzStart&&!juzBoldUsed)?" juz-start":"";
       if(juzCls)juzBoldUsed=true;
       var tickHtml=(li===tgtLine&&mushaf.tick&&mushaf.tick===mushaf.target)?'<span class="hf-tick" aria-label="আপনার খোঁজা আয়াতটি এই লাইনে আছে">✓</span>':"";
-      rowsHtml+='<div class="hf-line arabic'+(centered?" ctr":"")+(li===tgtLine?" tgt-line":"")+juzCls+'">'+hfLineHtml(line,page,li)+tickHtml+'</div>';
+      /* শব্দগুলো ভিতরের একটা সারিতে একসাথে থাকে — fitMushafPage() সেই
+         সারিটাকেই কাশিদার মতো আড়াআড়ি মাপে ধার থেকে ধারে মেলায়, লাইনের
+         দাগ আর হাইলাইট পুরো চওড়া জুড়েই থাকে */
+      rowsHtml+='<div class="hf-line arabic'+(centered?" ctr":"")+(li===tgtLine?" tgt-line":"")+juzCls+'"><span class="hf-line-in">'+hfLineHtml(line,page,li)+'</span>'+tickHtml+'</div>';
     }
   });
   var rukuHtml="";
@@ -858,7 +861,7 @@ function buildMushafPageHtml(page){
     :'পারা '+bn(paraNo);
   var html='<div class="hf-page">'
     +'<div class="hf-head"><span class="hf-side arabic">'+esc(headSurah)+'</span><span class="hf-nums"><span class="hf-pagenum arabic">'+numHtml+'</span><span class="hf-parapage">'+paraHtml+'</span></span><span class="hf-side arabic">'+esc(juzName)+' '+arNum(juz)+'</span></div>'
-    +'<div class="hf-body"><div class="hf-frame"><div class="hf-sheet"><div class="hf-lines" style="font-size:'+(state.reading.mushafSize||30)+'px">'
+    +'<div class="hf-body"><div class="hf-frame"><div class="hf-sheet"><div class="hf-lines'+(lines.length<15?" hf-short":"")+'" style="font-size:'+((state.reading.mushafSize||30)/2)+'px">'
     +rowsHtml
     +'</div></div></div>'
     +'<div class="hf-margin"><div class="hf-side-note arabic">الجزء '+arNum(juz)+' · '+esc(juzName)+'</div>'+rukuHtml+'</div></div>'
@@ -915,54 +918,91 @@ function renderMushafPage(page,dir){
   window.scrollTo({top:0});
 }
 function fitMushafPage(){
-  /* ফুল-স্ক্রিনে পুরো পৃষ্ঠাটা এক স্ক্রিনেই দেখা যায় — স্ক্রল নেই। তাই লেখার
-     সাইজ এমনভাবে ঠিক করা হয় যাতে (ক) কোনো লাইন পাতার চওড়া ছাড়িয়ে না যায়,
-     (খ) পুরো পাতার উচ্চতা স্ক্রিনের উচ্চতার ভিতরেই থাকে। পাতা চেপ্টা করা হয়
-     না — লম্বা খাড়া আকারই থাকে, শুধু প্রয়োজনে হরফ একটু ছোট হয়। তিনটি
-     স্লাইডের পৃষ্ঠাতেই একই সাইজ বসে, যাতে স্লাইডের সময় লেখা লাফ না দেয়। */
+  /* ছাপা হাফিজি পৃষ্ঠার মতো মাপ — লেখা একসাথে, ফাঁক নেই, লাইন ধার থেকে
+     ধারে ভরা। ছাপায় প্রতিটি লাইন কাশিদা টেনে দুই ধার মেলানো হয়; এখানে
+     শব্দ স্বাভাবিক ছোট ফাঁকে একসাথে রেখে প্রতিটি লাইনের সারিকে আড়াআড়ি
+     মাপে (scaleX) ধার থেকে ধারে মেলানো হয় — লম্বা লাইন সামান্য চেপে,
+     ছোট লাইন সামান্য টেনে। তাই সবচেয়ে লম্বা লাইন আঁটাতে হরফ ছোট করতে
+     হয় না: হরফ বড় থাকে, লাইনের উচ্চতা ভরে থাকে, শব্দের মাঝে বড় ফাঁক
+     পড়ে না। হরফের মাপ লেখার চওড়া থেকে আসে (সেটিংসের সাইজ তার
+     গুণক), পৃষ্ঠা লম্বা খাড়াই থাকে — ছোট হলে পার্শ্ব থেকে ছোট হয়।
+     তিনটি স্লাইডের পৃষ্ঠাতেই একই হরফ-মাপ বসে, স্লাইডে লেখা লাফ দেয় না। */
   var pageEls=document.querySelectorAll("#mushafPageHost .hf-page");
   if(!pageEls.length)pageEls=document.querySelectorAll(".hf-page");
   if(!pageEls.length)return;
   var host=document.getElementById("mushafPageHost");
-  /* ঘন পৃষ্ঠা আর স্ক্রিনের উচ্চতায় টানা হয় না, তাই উচ্চতার হিসাবটা আসল
-     স্ক্রিনের সাথেই মেলাতে হয় — হোস্ট কোনো কারণে স্ক্রিনের চেয়ে লম্বা
-     হলেও পৃষ্ঠা যেন স্ক্রিন ছাড়িয়ে না যায় */
-  var availH=host&&host.clientHeight?host.clientHeight-10:0;
-  if(window.innerHeight)availH=availH?Math.min(availH,window.innerHeight-10):window.innerHeight-10;
-  var size=state.reading.mushafSize||30;
+  var availH=host&&host.clientHeight?host.clientHeight-8:0;
+  if(window.innerHeight)availH=availH?Math.min(availH,window.innerHeight-8):window.innerHeight-8;
+  var firstLines=pageEls[0].querySelector(".hf-lines");
+  if(!firstLines)return;
+  var lineW=firstLines.clientWidth||300;
+  var userScale=(state.reading.mushafSize||30)/30;
+  var size=Math.max(10,Math.min(21,lineW*0.0565*userScale));
   function apply(){
     for(var k=0;k<pageEls.length;k++){
       var le=pageEls[k].querySelector(".hf-lines");if(le)le.style.fontSize=size+"px";
     }
   }
+  /* সব পৃষ্ঠার ভরা লাইনগুলোর স্বাভাবিক চওড়া মাপা — কোন লাইন কতটা
+     চাপতে/টানতে হবে (scale) তার হিসাব */
+  function scales(){
+    var out=[];
+    for(var k=0;k<pageEls.length;k++){
+      var rows=pageEls[k].querySelectorAll(".hf-line:not(.ctr) .hf-line-in");
+      for(var i=0;i<rows.length;i++){
+        var row=rows[i].parentNode;
+        var natural=rows[i].offsetWidth;
+        if(natural>0)out.push((row.clientWidth-10)/natural);
+      }
+    }
+    return out;
+  }
+  function pageTooTall(){
+    if(!availH)return false;
+    for(var k=0;k<pageEls.length;k++){
+      if(Math.max(pageEls[k].offsetHeight,pageEls[k].scrollHeight)>availH)return true;
+    }
+    return false;
+  }
   apply();
   var guard=0;
-  while(guard<48){
-    var need=false;
-    for(var k=0;k<pageEls.length&&!need;k++){
-      var le=pageEls[k].querySelector(".hf-lines");if(!le)continue;
-      var rows=le.children;
-      for(var i=0;i<rows.length;i++){
-        if(!rows[i].classList.contains("hf-line"))continue;
-        /* আরবি লাইনে লেখা ডানদিকে ছাড়িয়ে গেলে scrollWidth-এ সবসময় ধরা
-           পড়ে না — তাই শব্দগুলোর আসল চওড়া যোগ করে মাপা হয় */
-        var w=8,cnt=0;
-        for(var j=0;j<rows[i].children.length;j++){
-          var ch=rows[i].children[j];
-          if(ch.classList.contains("hf-tick"))continue;
-          w+=Math.max(ch.offsetWidth,ch.scrollWidth);cnt++;
-        }
-        if(cnt>1)w+=(cnt-1)*2;
-        /* হরকত/আয়াত-চিহ্নের কালি শব্দের বাক্সের বাইরেও একটু ছড়ায় —
-           তাই ধার থেকে ১৪px ছাড় রেখে মাপা হয়, যাতে লেখা বর্ডার
-           ছাড়িয়ে বাইরে না যায় (পৃষ্ঠা পার্শ্ব থেকে সরু হওয়ার পর
-           এই ছাড়টা আরও জরুরি) */
-        if(w>rows[i].clientWidth-14||rows[i].scrollWidth>rows[i].clientWidth-14){need=true;break}
+  while(guard<40){
+    var sc=scales();
+    if(!sc.length)break;
+    var sorted=sc.slice().sort(function(a,b){return a-b});
+    var minScale=sorted[0],medianScale=sorted[Math.floor(sorted.length/2)];
+    /* কোনো লাইনকে অতিরিক্ত চাপতে হলে (হরফ বিকৃত হবে) বা পৃষ্ঠা স্ক্রিন
+       ছাড়ালে হরফ একটু ছোট হয়; লাইনগুলো ধার পর্যন্ত না পৌঁছালে
+       (টানতে হচ্ছে) হরফ একটু বড় হয় — মাঝামাঝি মাপেই থামে */
+    if((minScale<0.64||pageTooTall())&&size>9){size-=0.5;apply();guard++;continue}
+    if(medianScale>0.94&&size<21.5&&!pageTooTall()){size+=0.5;apply();guard++;continue}
+    break;
+  }
+  /* প্রতিটি লাইন ধার থেকে ধারে মেলানো — মাঝখানে বসা ছোট লাইন (ফাতিহা,
+     সূরার আগের শেষ লাইন) শুধু ধার ছাড়ালে চেপে আঁটে, টেনে ভরা হয় না */
+  for(var k=0;k<pageEls.length;k++){
+    var inners=pageEls[k].querySelectorAll(".hf-line-in");
+    for(var i=0;i<inners.length;i++){
+      var row=inners[i].parentNode;
+      var natural=inners[i].offsetWidth;
+      if(!natural){inners[i].style.transform="";continue}
+      var target=row.clientWidth-10;
+      var scale=target/natural;
+      if(row.classList.contains("ctr")||row.classList.contains("hf-bismillah")){
+        scale=Math.min(1,scale);
+      }else{
+        scale=Math.max(0.66,Math.min(1.05,scale));
       }
-      if(!need&&availH&&Math.max(pageEls[k].offsetHeight,pageEls[k].scrollHeight)>availH)need=true;
+      inners[i].style.transform=scale===1?"":"scaleX("+scale.toFixed(4)+")";
     }
-    if(!need||size<=12)break;
-    size-=1;apply();guard++;
+    /* সূরার হেডার ব্যানার ধার ছাড়ালে চেপে আঁটে */
+    var archs=pageEls[k].querySelectorAll(".hf-banner .arch");
+    for(var a=0;a<archs.length;a++){
+      var brow=archs[a].parentNode;
+      var bw=archs[a].offsetWidth;
+      var bs=bw?Math.min(1,(brow.clientWidth-12)/bw):1;
+      archs[a].style.transform=bs===1?"":"scaleX("+bs.toFixed(4)+")";
+    }
   }
 }
 function mushafMove(dir){

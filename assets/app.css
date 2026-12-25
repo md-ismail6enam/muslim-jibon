@@ -1215,6 +1215,54 @@ body.mushaf-fs .hf-lines .hf-banner{flex:0 0 auto;min-width:0;line-height:1.78;m
 body.mushaf-fs .hf-margin{width:20px}
 body.mushaf-fs .hf-manzil{flex:none;margin-top:4px}
 
+/* ---------- ছাপা হাফিজি নমুনার মতো পৃষ্ঠা — ফাঁক নেই, লেখা একসাথে ----------
+   নমুনা ছাপা পৃষ্ঠায় (১) লাইনের মাঝে কোনো ফাঁক নেই — হরকত উপরের দাগ
+   প্রায় ছুঁয়ে থাকে, লেখা লাইনের পুরো উচ্চতা ভরে থাকে; (২) শব্দের মাঝে
+   বড় ফাঁক নেই — শব্দ একসাথে লেখা, লাইন ধার থেকে ধার পর্যন্ত ভরা
+   (ছাপায় কাশিদা টেনে ভরা হয়); (৩) চারদিকে ঘন কালো ফুল-লতার বর্ডার
+   ব্যান্ড, ভিতরে সাদা পাতা আর ছাপার কালির লেখা; (৪) পৃষ্ঠা লম্বা খাড়া,
+   ছোট হলে পার্শ্ব থেকে ছোট হয়, উপর-নিচে চ্যাপ্টা নয়।
+   আগের বিন্যাসে শব্দগুলো space-between-এ ছড়িয়ে দেওয়া হতো বলে শব্দের
+   মাঝে বড় বড় ফাঁক পড়ত, আর সবচেয়ে লম্বা লাইন আঁটাতে হরফ ছোট হয়ে
+   লাইনের উচ্চতার তুলনায় লেখা ছোট দেখাত — ফাঁক ফাঁক লাগত। এখন শব্দ
+   স্বাভাবিক ছোট ফাঁকে একসাথে থাকে, আর fitMushafPage() প্রতিটি লাইনকে
+   কাশিদার মতো আড়াআড়ি মাপে ধার থেকে ধারে মিলিয়ে দেয় (লম্বা লাইন
+   একটু চেপে, ছোট লাইন একটু টেনে) — তাই হরফ বড় থাকে, লাইন ভরা থাকে,
+   ফাঁক থাকে না। DigitalKhatt ফন্টের হরফ font-size-এর প্রায় ২.৩ গুণ
+   লম্বা, তাই লাইনের উচ্চতা ২.৫em রাখলেই হরকত দাগ ছুঁয়ে থাকে। */
+.hf-page{padding:8px 7px 6px}
+.hf-head{margin-bottom:5px;padding:0 2px 2px}
+.hf-head .hf-side{font-size:16px}
+.hf-head .hf-pagenum{font-size:27px;line-height:.95}
+.hf-parapage{font-size:11.5px}
+.hf-body{gap:3px}
+.hf-margin{width:19px}
+.hf-frame{border:2px solid #111111;outline:1px solid #111111;outline-offset:2px;border-radius:2px;padding:12px;background-color:#141414;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' fill='%23141414'/%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1.7'%3E%3Cpath d='M14 3.5 L24.5 14 L14 24.5 L3.5 14 Z'/%3E%3Ccircle cx='14' cy='14' r='4.6'/%3E%3Ccircle cx='0' cy='0' r='4.2'/%3E%3Ccircle cx='28' cy='0' r='4.2'/%3E%3Ccircle cx='0' cy='28' r='4.2'/%3E%3Ccircle cx='28' cy='28' r='4.2'/%3E%3C/g%3E%3Cg fill='%23ffffff'%3E%3Ccircle cx='14' cy='14' r='1.9'/%3E%3Ccircle cx='14' cy='3.5' r='1.5'/%3E%3Ccircle cx='14' cy='24.5' r='1.5'/%3E%3Ccircle cx='3.5' cy='14' r='1.5'/%3E%3Ccircle cx='24.5' cy='14' r='1.5'/%3E%3C/g%3E%3C/svg%3E");background-size:14px 14px;box-shadow:inset 0 0 0 1.5px #ffffff,inset 0 0 0 3px #111111}
+.hf-sheet{padding:2px}
+.hf-lines{font-weight:400}
+.hf-lines .hf-line{justify-content:flex-start;gap:0;line-height:2.5;min-height:2.5em;padding:0 5px;color:#191919;-webkit-text-stroke:0;text-shadow:none}
+.hf-line-in{display:flex;align-items:center;gap:.16em;flex:none;transform-origin:100% 50%}
+.hf-line.ctr{justify-content:center}
+.hf-line.ctr .hf-line-in{transform-origin:50% 50%}
+.hf-lines .hf-bismillah{justify-content:center;gap:0;line-height:2.5;min-height:2.5em;padding:0 5px;color:#191919;-webkit-text-stroke:0;text-shadow:none}
+.hf-lines .hf-banner{line-height:2.5;min-height:2.5em;padding:2px 6px;background-size:14px 14px}
+.hf-lines .hf-line.juz-start{-webkit-text-stroke:.35px #191919;text-shadow:none}
+/* ফাতিহা / বাকারার প্রথম পৃষ্ঠার মতো কম লাইনের পৃষ্ঠায় লাইন টেনে ছড়ানো
+   হয় না — লেখা একসাথে মাঝখানে বসে, ছাপা পৃষ্ঠার মতোই */
+.hf-lines.hf-short{justify-content:center;background-color:#ffffff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' fill='%23ffffff'/%3E%3Cg fill='none' stroke='%23222222' stroke-width='1.7'%3E%3Cpath d='M14 3.5 L24.5 14 L14 24.5 L3.5 14 Z'/%3E%3Ccircle cx='14' cy='14' r='4.6'/%3E%3Ccircle cx='0' cy='0' r='4.2'/%3E%3Ccircle cx='28' cy='0' r='4.2'/%3E%3Ccircle cx='0' cy='28' r='4.2'/%3E%3Ccircle cx='28' cy='28' r='4.2'/%3E%3C/g%3E%3Cg fill='%23222222'%3E%3Ccircle cx='14' cy='14' r='1.9'/%3E%3Ccircle cx='14' cy='3.5' r='1.5'/%3E%3Ccircle cx='14' cy='24.5' r='1.5'/%3E%3Ccircle cx='3.5' cy='14' r='1.5'/%3E%3Ccircle cx='24.5' cy='14' r='1.5'/%3E%3C/g%3E%3C/svg%3E");background-size:18px 18px}
+.hf-lines.hf-short>*{flex:0 0 auto!important;background:#ffffff}
+.hf-lines.hf-short .hf-line,.hf-lines.hf-short .hf-bismillah{line-height:3.15;min-height:3.15em}
+.hf-lines.hf-short .hf-banner{line-height:3.15;min-height:3.15em}
+.hf-lines.hf-short>.juz-start{background:#ffffff}
+.hf-lines.hf-short>.tgt-line{background:#f3dfae}
+.hf-manzil{font-size:18px;margin-top:4px}
+body.mushaf-fs .hf-page{width:min(94vw,520px);max-width:min(94vw,520px);min-height:min(95dvh,184vw,980px);padding:8px 7px 6px}
+body.mushaf-fs .hf-frame{padding:12px}
+body.mushaf-fs .hf-margin{width:19px}
+body.mushaf-fs .hf-lines .hf-line,body.mushaf-fs .hf-lines .hf-bismillah{flex:1 1 auto;line-height:2.5;min-height:2.5em;padding:0 5px}
+body.mushaf-fs .hf-lines .hf-banner{flex:1 1 auto;line-height:2.5;min-height:2.5em;padding:2px 6px}
+body.mushaf-fs .hf-manzil{margin-top:4px}
+
 /* ---------- FORMS / SETTINGS ---------- */
 .field{margin-bottom:14px}
 .field label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
