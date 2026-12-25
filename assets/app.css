@@ -1604,3 +1604,14 @@ body:not(.mushaf-fs) .update-bar{display:flex}
 *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 img{-webkit-user-drag:none}
+
+/* ---------- শুধু ফাতিহা ও বাকারার প্রথম পৃষ্ঠা — ছাপা নমুনা হুবহু ----------
+   এই দুই পৃষ্ঠায় ছাপা পৃষ্ঠার ছবিটাই বসে (লেখা, ফন্ট ডিজাইন, নকশাদার
+   ফ্রেম — সব নমুনার মতো same-to-same)। ছবির মাপ ৬৯২×১৪০০, অনুপাত
+   ২.০২৩ — স্ক্রিনে বসানোর সময়ও সেই অনুপাতই থাকে, উপর-নিচে চ্যাপ্টা
+   হয় না; স্ক্রিন খাটো হলে পাশ থেকে ছোট হয়। বাকি পৃষ্ঠা অপরিবর্তিত। */
+.hf-page.hf-print{position:relative;background:#ffffff;background-image:none;border:none;border-radius:0;box-shadow:none;padding:0}
+body.mushaf-fs .hf-page.hf-print{--hf-inner-w:0px;width:min(97vw,calc((100dvh - 10px)/2.023),520px);max-width:min(97vw,calc((100dvh - 10px)/2.023),520px);min-height:0;padding:0}
+.hf-print img{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;pointer-events:none}
+.hf-print-tick{position:absolute;right:2%;transform:translateY(-50%);z-index:3;width:27px;height:27px;border-radius:50%;background:#0a7a3d;color:#fff;display:grid;place-items:center;font-size:17px;font-weight:800;line-height:1;border:2.5px solid #fff;box-shadow:0 3px 10px rgba(4,35,26,.45);font-family:"SutonnyMJ",system-ui,sans-serif}
+@media (prefers-reduced-motion: no-preference){.hf-print-tick{animation:hfTickPop .45s ease}}

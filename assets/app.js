@@ -798,6 +798,29 @@ function buildMushafPageHtml(page){
     var tl=window.HAFIZI_AYAH_LINE[mushaf.target];
     if(tl&&tl[0]===page)tgtLine=tl[1];
   }
+  /* শুধু প্রথম দুই পৃষ্ঠা (সূরা ফাতিহা ও সূরা বাকারার প্রথম পৃষ্ঠা) ছাপা
+     নমুনার হুবহু same-to-same: বসের দেওয়া ছাপা পৃষ্ঠার ছবিই পৃষ্ঠা হয়ে
+     বসে — লেখা, ফন্টের ডিজাইন, নকশাদার ফ্রেম, ফ্রেমের ভিতরের প্রস্থ-
+     উচ্চতার অনুপাত ও প্রতি লাইনের উচ্চতা নমুনার মাপেই থাকে, কোনো
+     বদল হয় না। বাকি সব পৃষ্ঠা আগের মতোই লেখা দিয়ে সাজানো। খোঁজা
+     আয়াত এই পৃষ্ঠায় থাকলে সবুজ ✓ টিক-মার্কটি সেই লাইনের ধারে বসে। */
+  if(page===1||page===2){
+    var pp=hfPageNumbers(page,juz);
+    var tickLine=-1;
+    if(mushaf.tick&&mushaf.tick===mushaf.target&&tgtLine>=0)tickLine=tgtLine;
+    else if(mushaf.segTickKey){
+      var sp=mushaf.segTickKey.split(":");
+      if(+sp[0]===page)tickLine=+sp[1];
+    }
+    var tickTops=[30,42.9,50.3,58,65.7,73.3,81.2];
+    var printTick=tickLine>=0
+      ?'<span class="hf-print-tick" style="top:'+(tickTops[tickLine]||50)+'%" aria-label="আপনার খোঁজা আয়াতটি এই লাইনে আছে">✓</span>':"";
+    var printHtml='<div class="hf-page hf-print"><img src="assets/'
+      +(page===1?"hf-print-fatiha.jpg":"hf-print-baqara.jpg")
+      +'" alt="'+(page===1?"সূরা আল-ফাতিহা — ছাপা হাফেজি মুসহাফের পৃষ্ঠা":"সূরা আল-বাকারার প্রথম পৃষ্ঠা — ছাপা হাফেজি মুসহাফের পৃষ্ঠা")
+      +'" width="692" height="1400" draggable="false">'+printTick+'</div>';
+    return {html:printHtml,firstSn:firstSn,juz:juz,paraNo:juz,paraPage:pp.paraPage,paraCount:pp.paraCount,dispPage:pp.disp};
+  }
   var rowsHtml="";
   /* এই পৃষ্ঠা থেকে নতুন পারা (জুজ) শুরু হলে তার প্রথম আয়াত-লাইন বোল্ড হবে */
   var isJuzStart=page===1||!window.HAFIZI_PAGE_META[page-2]||window.HAFIZI_PAGE_META[page-2][0]!==juz;
