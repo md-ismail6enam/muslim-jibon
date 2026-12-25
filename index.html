@@ -77,14 +77,12 @@ function toggleTheme(){
 </script>
 <script>
 /* =============== অ্যাপের সংস্করণ (আপডেট সিস্টেম) ===============
-   এই দুটি মান sw.js-এর SHELL_CACHE-এর সাথে মিলিয়ে বদলাতে হয় — নতুন সংস্করণ
-   প্রকাশ হলেই ব্রাউজার নতুন সার্ভিস ওয়ার্কার পেয়ে আপডেট চিনতে পারে। */
-window.APP_VERSION="1.3.53";
-window.APP_VERSION_BN="১.৩.৫৩";
-window.APP_SHELL_VER="quran-app-shell-20261222-update65";
-window.__updReg=null;        /* সার্ভিস ওয়ার্কার রেজিস্ট্রেশন (আপডেট চেকের জন্য) */
-window.__updWaiting=null;    /* ডাউনলোড হয়ে অপেক্ষমাণ নতুন সংস্করণ থাকলে এখানে থাকে */
-window.__updHadController=false;
+   অ্যাপটি অনলাইনে চলে — অফলাইন ক্যাশ/সার্ভিস ওয়ার্কার নেই। নতুন সংস্করণ
+   প্রকাশ হলে version.js-এর নম্বর মিলিয়ে আপডেটের বাটন দেখায়, চাপ দিলেই
+   কেবল আপডেট হয়। এই মানগুলো assets/version.js-এর সাথে মিলিয়ে বদলাতে হয়। */
+window.APP_VERSION="1.3.54";
+window.APP_VERSION_BN="১.৩.৫৪";
+window.APP_SHELL_VER="quran-app-shell-20261225-online66";
 /* =============== APK অটো-আপডেটের ভিত্তি ===============
    লাইভ (প্রকাশিত) সংস্করণের ঠিকানা — APK-এর ভিতরে চলা কপি এই ঠিকানা থেকেই
    নতুন সংস্করণ যাচাই করে ও আপডেট নেয়। ঠিকানাটি নির্দিষ্ট (pinned): শুধু
@@ -116,53 +114,42 @@ window.__updImport=null;     /* আপডেটের সময় সাথে 
 })();
 /* অফলাইন: গুগল ফন্ট না এলে অ্যাপের নিজের ফন্টেই সব চলবে — useLocalFonts() ফাংশনটি
    উপরে ফন্ট-লিংকের আগেই সংজ্ঞায়িত আছে (লিংকের onerror যেকোনো মুহূর্তে ফায়ার হতে পারে) */
-/* অফলাইন: পুরো অ্যাপটি ফোনে ক্যাশ করে রাখা — একবার অনলাইনে খুললেই পরে ইন্টারনেট ছাড়াই
-   সব পেজ চলবে (ক্যালেন্ডার, যাকাত ও ফিতরা, কিবলা, হাফেজি মুসহাফসহ)। SW না চললে অ্যাপ আগের মতোই চলবে। */
-/* চ্যাটের ভিতরের ট্রাই প্রিভিউ / উইজেটে অ্যাপ চলছে কিনা — সেখানে সার্ভিস ওয়ার্কার
-   বসালে তা পেছনে পুরো অ্যাপের ~৬.৫ MB অফলাইন ক্যাশ টানতে থাকে, ধীর নেটে পেজ
-   খোলাই আটকে গিয়ে শেলে "Something went wrong" দেখায়। প্রিভিউতে তাই SW ও
-   অটো-আপডেটের নিজে-নিজে নেভিগেশন বন্ধ; ইনস্টল করা অ্যাপ, APK ও সরাসরি
-   লিংকে সব আগের মতোই চলবে। */
+/* =============== অনলাইন সংস্করণ — অফলাইন ক্যাশ তুলে দেওয়া হলো ===============
+   আগে পুরো অ্যাপটি সার্ভিস ওয়ার্কার দিয়ে ফোনে ক্যাশ করে অফলাইন করা হয়েছিল —
+   তাতেই ধীর নেটে অ্যাপ আটকে যাওয়া / বের হয়ে যাওয়া / "Something went wrong"
+   দেখানোর ঝামেলা শুরু হয়। এখন অ্যাপ আগের ভালো চলা অবস্থায় ফিরিয়ে দেওয়া
+   হলো: সব ফিচার (মুশাব্বাহ, পারা+পৃষ্ঠা, ডিরেক্ট আয়াত, মাইক্রোফোন) অনলাইনে
+   চলবে, কোনো অফলাইন ক্যাশ বসবে না।
+   আগের সংস্করণের সার্ভিস ওয়ার্কার ও তার খোলস-ক্যাশ ফোনে থেকে গেলে পুরনো
+   পেজটাই বারবার ফিরে আসত — তাই অনলাইনে থাকলে সেগুলো এখানেই মুছে দেওয়া
+   হয়। ডাউনলোড করা অডিওর ক্যাশ (quran-surah-audio-v1), বুকমার্ক ও সেটিংস
+   ছোঁয়া হয় না। */
 window.__embeddedPreview=false;
 try{
   var __h=location.hash||"";
   if(window.top!==window.self||__h.indexOf("hatch_view=")>=0||__h.indexOf("hatch_target=")>=0)window.__embeddedPreview=true;
 }catch(e){window.__embeddedPreview=true}
-if(!window.__embeddedPreview&&"serviceWorker" in navigator&&(location.protocol==="https:"||location.protocol==="http:")){
+if(navigator.onLine!==false){
   try{
-    /* পেজ পুরো লোড হওয়ার অপেক্ষা না করে সাথে সাথে রেজিস্টার করা হয় — তাহলে প্রথমবার
-       অল্প সময়ের জন্য খুললেও সার্ভিস ওয়ার্কার পুরো অ্যাপটি ক্যাশ করা শুরু করে দেয়,
-       এবং ক্যাশ শেষ হলেই এরপর থেকে ইন্টারনেট ছাড়াই অ্যাপ খোলে।
-       প্রথমে পেজের মূল স্কোপে ("./") রেজিস্টার করার চেষ্টা — সার্ভিস ওয়ার্কার মূল পেজটি
-       নিয়ন্ত্রণ করলেই Chrome সরাসরি ইনস্টলের বাক্স (beforeinstallprompt) দেয় এবং ⋮ মেনুতে
-       "অ্যাপ ইনস্টল করুন" আসে। সার্ভার এই বিস্তৃত স্কোপের অনুমতি না দিলে রেজিস্টার ব্যর্থ হবে,
-       তখন আগের assets স্কোপেই রেজিস্টার হয় — অফলাইন ক্যাশ আগের মতোই থাকে। */
-    window.__updHadController=!!navigator.serviceWorker.controller;
-    var __trackReg=function(reg){
-      window.__updReg=reg;
-      if(!reg)return;
-      if(reg.waiting&&window.__updHadController)window.__updWaiting=reg.waiting;
-      reg.addEventListener("updatefound",function(){
-        var nw=reg.installing;if(!nw)return;
-        nw.addEventListener("statechange",function(){
-          if(nw.state==="installed"&&window.__updHadController){
-            window.__updWaiting=reg.waiting||nw;
-            if(typeof window.__onSwUpdateReady==="function")window.__onSwUpdateReady();
+    if("serviceWorker" in navigator){
+      navigator.serviceWorker.getRegistrations().then(function(regs){
+        regs.forEach(function(r){
+          var w=r.active||r.installing||r.waiting;
+          if(w&&w.scriptURL&&w.scriptURL.indexOf("assets/sw.js")>=0){
+            try{r.unregister()}catch(e){}
           }
         });
-      });
-    };
-    /* রেজিস্টার পেজ লোড শেষ হওয়ার পর — সাথে সাথে রেজিস্টার করলে সার্ভিস
-       ওয়ার্কার পেছনে পুরো অ্যাপের অফলাইন ক্যাশ (~৬.৫ MB) টানতে থাকে, ধীর
-       নেটে লাইভ পেজে পৌঁছেই হোম খোলা আটকে সাদা হয়ে যেত। হোম আগে খুলবে,
-       ক্যাশ তারপর পেছনে হবে — অফলাইন আগের মতোই থাকবে। */
-    var __regSw=function(){
-      navigator.serviceWorker.register("assets/sw.js",{scope:"./"}).then(__trackReg).catch(function(){
-        try{navigator.serviceWorker.register("assets/sw.js").then(__trackReg).catch(function(){})}catch(e){}
-      });
-    };
-    if(document.readyState==="complete")setTimeout(__regSw,4000);
-    else window.addEventListener("load",function(){setTimeout(__regSw,4000)});
+      }).catch(function(){});
+    }
+  }catch(e){}
+  try{
+    if("caches" in window){
+      caches.keys().then(function(keys){
+        keys.forEach(function(k){
+          if(k.indexOf("quran-app-shell-")===0)caches.delete(k);
+        });
+      }).catch(function(){});
+    }
   }catch(e){}
 }
 </script>
@@ -1733,7 +1720,7 @@ img{-webkit-user-drag:none}
       <button class="btn mush-search-btn" onclick="runMushSearch()">🔍 খুঁজুন</button>
     </div>
     <button type="button" class="mush-mic-big" id="mushMicBigBtn" onclick="toggleMushVoice()" aria-label="মাইক্রোফোনে আয়াত বলুন — একবার চাপ দিলেই চালু হবে" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/></svg><span id="mushMicBigLabel">🎙️ মাইক্রোফোনে আয়াত বলুন — একবার চাপ দিলেই চালু হবে, চেপে ধরে রাখতে হবে না</span></button>
-    <p class="mush-voice-status" id="mushVoiceStatus" role="status" aria-live="polite">🎙️ লিখেও খুঁজতে পারবেন, আবার মাইক্রোফোন বাটনে একবার চাপ দিয়ে আয়াত বললেও হবে — চেপে ধরে রাখতে হবে না। বলা শেষ হলে নিজে নিজেই হয়ে যাবে; চাইলে আবার মাইক্রোফোনে বা “খুঁজুন”-এ চাপ দিলেও হবে। বলা আয়াত কুরআনের হুবহু লেখায় জের-জবর-নুক্তাসহ বসবে। পৃষ্ঠা/ফলাফল দেখে ফিরলে পুরানো ভয়েসের লেখা নিজে নিজে মুছে যাবে — নতুন ভয়েসের আগে কাটতে হবে না। (ভয়েস অফলাইনেও চলবে, ফোনে আরবি অফলাইন প্যাক থাকলে — প্যাক না থাকলে প্রথমবার অনলাইনে মাইকে চাপ দিলে সমর্থিত ফোনে প্যাকটি নেমে যাবে)</p>
+    <p class="mush-voice-status" id="mushVoiceStatus" role="status" aria-live="polite">🎙️ লিখেও খুঁজতে পারবেন, আবার মাইক্রোফোন বাটনে একবার চাপ দিয়ে আয়াত বললেও হবে — চেপে ধরে রাখতে হবে না। বলা শেষ হলে নিজে নিজেই হয়ে যাবে; চাইলে আবার মাইক্রোফোনে বা “খুঁজুন”-এ চাপ দিলেও হবে। বলা আয়াত কুরআনের হুবহু লেখায় জের-জবর-নুক্তাসহ বসবে। পৃষ্ঠা/ফলাফল দেখে ফিরলে পুরানো ভয়েসের লেখা নিজে নিজে মুছে যাবে — নতুন ভয়েসের আগে কাটতে হবে না। (ভয়েসে আয়াত বলতে ইন্টারনেট লাগবে)</p>
     <button type="button" class="mush-mic-big" id="mushChromeBtn" style="display:none" onclick="openMicInChrome()">🌐 Chrome-এ খুলে মাইক্রোফোন ব্যবহার করুন</button>
     <p style="margin:2px 2px 6px;font-weight:700;font-size:14.5px;color:var(--muted)">জনপ্রিয় শব্দ — এক চাপেই ফলাফল:</p>
     <div class="chips" id="mushChips"></div>
@@ -1762,7 +1749,7 @@ img{-webkit-user-drag:none}
           <button type="button" class="mush-mic-btn" id="mushDirectMicBtn" onclick="toggleMushVoice('direct')" aria-label="মাইক্রোফোনে আয়াত বলুন" aria-pressed="false" title="মাইক্রোফোনে আয়াত বলুন"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/></svg></button>
         </div>
         <button type="button" class="mush-mic-big" id="mushDirectMicBigBtn" onclick="toggleMushVoice('direct')" aria-label="মাইক্রোফোনে আয়াত বলুন — একবার চাপ দিলেই চালু হবে" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/></svg><span id="mushDirectMicBigLabel">🎙️ মাইক্রোফোনে আয়াত বলুন — একবার চাপ দিলেই চালু হবে, চেপে ধরে রাখতে হবে না</span></button>
-        <p class="mush-voice-status" id="mushDirectVoiceStatus" role="status" aria-live="polite">🎙️ লিখেও খুঁজতে পারবেন, আবার মাইক্রোফোন বাটনে একবার চাপ দিয়ে আয়াত বললেও হবে — চেপে ধরে রাখতে হবে না। বলা শেষ হলে নিজে নিজেই আয়াতের পৃষ্ঠা খুলে যাবে; চাইলে আবার মাইক্রোফোনে বা “আয়াতের পৃষ্ঠাটি খুলুন”-এ চাপ দিলেও হবে। বলা আয়াত কুরআনের হুবহু লেখায় জের-জবর-নুক্তাসহ বসবে। পৃষ্ঠা/ফলাফল দেখে ফিরলে পুরানো ভয়েসের লেখা নিজে নিজে মুছে যাবে — নতুন ভয়েসের আগে কাটতে হবে না। (ভয়েস অফলাইনেও চলবে, ফোনে আরবি অফলাইন প্যাক থাকলে — প্যাক না থাকলে প্রথমবার অনলাইনে মাইকে চাপ দিলে সমর্থিত ফোনে প্যাকটি নেমে যাবে)</p>
+        <p class="mush-voice-status" id="mushDirectVoiceStatus" role="status" aria-live="polite">🎙️ লিখেও খুঁজতে পারবেন, আবার মাইক্রোফোন বাটনে একবার চাপ দিয়ে আয়াত বললেও হবে — চেপে ধরে রাখতে হবে না। বলা শেষ হলে নিজে নিজেই আয়াতের পৃষ্ঠা খুলে যাবে; চাইলে আবার মাইক্রোফোনে বা “আয়াতের পৃষ্ঠাটি খুলুন”-এ চাপ দিলেও হবে। বলা আয়াত কুরআনের হুবহু লেখায় জের-জবর-নুক্তাসহ বসবে। পৃষ্ঠা/ফলাফল দেখে ফিরলে পুরানো ভয়েসের লেখা নিজে নিজে মুছে যাবে — নতুন ভয়েসের আগে কাটতে হবে না। (ভয়েসে আয়াত বলতে ইন্টারনেট লাগবে)</p>
         <button type="button" class="mush-mic-big" id="mushDirectChromeBtn" style="display:none" onclick="openMicInChrome()">🌐 Chrome-এ খুলে মাইক্রোফোন ব্যবহার করুন</button>
         <button class="btn mush-direct-open" onclick="openDirectAyah()">✅ আয়াতের পৃষ্ঠাটি খুলুন</button>
         <p class="mush-direct-info" id="mushDirectInfo" role="status" aria-live="polite"></p>
@@ -2024,7 +2011,7 @@ img{-webkit-user-drag:none}
 <section class="view" id="view-names">
   <div class="wrap">
     <div class="page-head"><button class="back" onclick="goBack('home')" aria-label="ফিরে যান">‹</button> <h1 style="display:inline;vertical-align:middle">ইসলামিক নামের তালিকা</h1>
-      <p>ছেলে ও মেয়েদের ইসলামিক নাম — প্রতিটি নামের বাংলা অর্থ, ইংরেজি বানান ও আরবি রূপসহ। নাম, অর্থ বা বানান লিখে খুঁজুন — সব সম্পূর্ণ অফলাইনে চলে।</p></div>
+      <p>ছেলে ও মেয়েদের ইসলামিক নাম — প্রতিটি নামের বাংলা অর্থ, ইংরেজি বানান ও আরবি রূপসহ। নাম, অর্থ বা বানান লিখে খুঁজুন।</p></div>
     <input class="search" id="nameSearch" type="search" placeholder="🔍 নাম খুঁজুন — বাংলা, English, আরবি বা অর্থ লিখুন…" oninput="namesOnSearch()" aria-label="নাম খুঁজুন">
     <div class="toggle toggle3" role="tablist" aria-label="ছেলে ও মেয়েদের নাম বাছাই">
       <button id="tabNameAll" class="on" onclick="namesTab('all')">সব নাম</button>
@@ -2227,7 +2214,7 @@ img{-webkit-user-drag:none}
       <div class="switch-row"><label for="updApkAutoSettings" style="display:flex;align-items:center;gap:9px;font-weight:700"><input type="checkbox" id="updApkAutoSettings" checked onchange="setApkAutoUpdate(this.checked)"> 📦 APK অটো-চেক — APK অ্যাপেও নতুন সংস্করণ এলে বাটন দেখাবে, চাপ দিলেই কেবল আপডেট হবে</label></div>
       <p class="update-meta">বর্তমান সংস্করণ: <span id="updVerLabel2">১.৩.২১</span> · শেষ চেক: <span id="updLastCheck">এখনো হয়নি</span></p>
       <p class="update-meta" id="updModeLine" style="margin-top:2px">বর্তমান মাধ্যম: যাচাই হচ্ছে…</p>
-      <p style="margin-bottom:0;font-size:14px;color:#eaf5ee">ℹ️ আপডেট চেক করতে একবার ইন্টারনেট লাগে; আপডেট হয়ে গেলে অ্যাপ আবার আগের মতোই অফলাইনে চলবে। ফোনে ইনস্টল করা (PWA) অ্যাপে হোক বা APK দিয়ে ইনস্টল করা অ্যাপে হোক — এই আপডেট সরাসরি অ্যাপের ভিতরেই পৌঁছায়, নতুন করে APK বা লিংক ডাউনলোডের দরকার নেই। APK থেকে আপডেট হলে অ্যাপটি লাইভ সংস্করণে চলে যায় — বুকমার্ক, শেষ পড়া ও সেটিংস সাথে নিয়েই যায়, আর এরপর থেকে সব আপডেট সরাসরি সেখানেই আসে।</p>
+      <p style="margin-bottom:0;font-size:14px;color:#eaf5ee">ℹ️ অ্যাপটি অনলাইনে চলে — আপডেট চেক ও আপডেট করতে ইন্টারনেট লাগে। ফোনে ইনস্টল করা (PWA) অ্যাপে হোক বা APK দিয়ে ইনস্টল করা অ্যাপে হোক — এই আপডেট সরাসরি অ্যাপের ভিতরেই পৌঁছায়, নতুন করে APK বা লিংক ডাউনলোডের দরকার নেই। APK থেকে আপডেট হলে অ্যাপটি লাইভ সংস্করণে চলে যায় — বুকমার্ক, শেষ পড়া ও সেটিংস সাথে নিয়েই যায়, আর এরপর থেকে সব আপডেট সরাসরি সেখানেই আসে।</p>
     </div>
 
     <details class="settings-box" open><summary>📖 পড়ার সেটিংস</summary><div class="body">
@@ -2274,7 +2261,7 @@ img{-webkit-user-drag:none}
     </div></details>
 
     <details class="settings-box" open><summary>📲 ইনস্টল সেটিংস</summary><div class="body">
-      <p style="margin-top:0">এই লিংকটি <b>Google Chrome</b> ব্রাউজারে খুলে ইনস্টল করলে অ্যাপটি <b>standalone</b> মোডে — ব্রাউজারের বার ছাড়া ফুল স্ক্রিনে খুলবে, হোম স্ক্রিনে আইকন আসবে এবং অফলাইনেও চলবে।</p>
+      <p style="margin-top:0">এই লিংকটি <b>Google Chrome</b> ব্রাউজারে খুলে ইনস্টল করলে অ্যাপটি <b>standalone</b> মোডে — ব্রাউজারের বার ছাড়া ফুল স্ক্রিনে খুলবে, হোম স্ক্রিনে আইকন আসবে।</p>
       <p class="install-status" id="installStatus">ইনস্টলের অবস্থা যাচাই করা হচ্ছে…</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button class="btn" id="installBtn" onclick="installApp()">📲 ইনস্টল করুন</button>
@@ -2359,7 +2346,7 @@ function renderDuas(){
     if(dl&&!dl.innerHTML)dl.innerHTML='<div class="card"><p style="margin:0">দোয়ার তালিকা লোড হচ্ছে…</p></div>';
     ensureDuaData(function(ok){
       if(ok)renderDuas();
-      else if(dl)dl.innerHTML='<div class="card"><p style="margin:0">দোয়ার তালিকা এখন লোড করা যায়নি — ইন্টারনেট চালু করে আবার এই পেজে আসুন। একবার লোড হলে এরপর অফলাইনেও চলবে।</p></div>';
+      else if(dl)dl.innerHTML='<div class="card"><p style="margin:0">দোয়ার তালিকা এখন লোড করা যায়নি — ইন্টারনেট চালু করে আবার এই পেজে আসুন।</p></div>';
     });
     return;
   }
@@ -3523,8 +3510,8 @@ var directVoiceSeg=null,directLastQuery="",directLastVoiceSeg=null,directSegCach
    যাতে পুরানো/ভুল ভয়েসের লেখা রয়ে না যায় আর হাতে কেটে নতুন ভয়েস দিতে
    না হয়। লিখে করা সার্চে এটি বসে না — লেখা সার্চ আগের মতোই থাকে। */
 var voicePendingClear={mush:false,direct:false};
-var MUSH_MIC_HINT="🎙️ লিখেও খুঁজতে পারবেন, আবার মাইক্রোফোন বাটনে একবার চাপ দিয়ে আয়াত বললেও হবে — চেপে ধরে রাখতে হবে না। বলা শেষ হলে নিজে নিজেই হয়ে যাবে; চাইলে আবার মাইক্রোফোনে বা “খুঁজুন”-এ চাপ দিলেও হবে। বলা আয়াত কুরআনের হুবহু লেখায় জের-জবর-নুক্তাসহ বসবে। পৃষ্ঠা/ফলাফল দেখে ফিরলে পুরানো ভয়েসের লেখা নিজে নিজে মুছে যাবে — নতুন ভয়েসের আগে কাটতে হবে না। (ভয়েস অফলাইনেও চলবে, ফোনে আরবি অফলাইন প্যাক থাকলে — প্যাক না থাকলে প্রথমবার অনলাইনে মাইকে চাপ দিলে সমর্থিত ফোনে প্যাকটি নেমে যাবে)";
-var DIRECT_MIC_HINT="🎙️ লিখেও খুঁজতে পারবেন, আবার মাইক্রোফোন বাটনে একবার চাপ দিয়ে আয়াত বললেও হবে — চেপে ধরে রাখতে হবে না। বলা শেষ হলে নিজে নিজেই আয়াতের পৃষ্ঠা খুলে যাবে; চাইলে আবার মাইক্রোফোনে বা “আয়াতের পৃষ্ঠাটি খুলুন”-এ চাপ দিলেও হবে। বলা আয়াত কুরআনের হুবহু লেখায় জের-জবর-নুক্তাসহ বসবে। পৃষ্ঠা/ফলাফল দেখে ফিরলে পুরানো ভয়েসের লেখা নিজে নিজে মুছে যাবে — নতুন ভয়েসের আগে কাটতে হবে না। (ভয়েস অফলাইনেও চলবে, ফোনে আরবি অফলাইন প্যাক থাকলে — প্যাক না থাকলে প্রথমবার অনলাইনে মাইকে চাপ দিলে সমর্থিত ফোনে প্যাকটি নেমে যাবে)";
+var MUSH_MIC_HINT="🎙️ লিখেও খুঁজতে পারবেন, আবার মাইক্রোফোন বাটনে একবার চাপ দিয়ে আয়াত বললেও হবে — চেপে ধরে রাখতে হবে না। বলা শেষ হলে নিজে নিজেই হয়ে যাবে; চাইলে আবার মাইক্রোফোনে বা “খুঁজুন”-এ চাপ দিলেও হবে। বলা আয়াত কুরআনের হুবহু লেখায় জের-জবর-নুক্তাসহ বসবে। পৃষ্ঠা/ফলাফল দেখে ফিরলে পুরানো ভয়েসের লেখা নিজে নিজে মুছে যাবে — নতুন ভয়েসের আগে কাটতে হবে না। (ভয়েসে আয়াত বলতে ইন্টারনেট লাগবে)";
+var DIRECT_MIC_HINT="🎙️ লিখেও খুঁজতে পারবেন, আবার মাইক্রোফোন বাটনে একবার চাপ দিয়ে আয়াত বললেও হবে — চেপে ধরে রাখতে হবে না। বলা শেষ হলে নিজে নিজেই আয়াতের পৃষ্ঠা খুলে যাবে; চাইলে আবার মাইক্রোফোনে বা “আয়াতের পৃষ্ঠাটি খুলুন”-এ চাপ দিলেও হবে। বলা আয়াত কুরআনের হুবহু লেখায় জের-জবর-নুক্তাসহ বসবে। পৃষ্ঠা/ফলাফল দেখে ফিরলে পুরানো ভয়েসের লেখা নিজে নিজে মুছে যাবে — নতুন ভয়েসের আগে কাটতে হবে না। (ভয়েসে আয়াত বলতে ইন্টারনেট লাগবে)";
 function mushVoiceStatus(msg){
   var el=document.getElementById(mushVoiceTarget==="direct"?"mushDirectVoiceStatus":"mushVoiceStatus");
   if(el)el.textContent=msg;
@@ -3808,55 +3795,20 @@ var mushVoiceRestarts=0;     /* সেশনের ভিতরে কতবা�
 var mushVoiceNetRetries=0;   /* network ত্রুটিতে কতবার আবার চেষ্টা হলো */
 var mushVoicePendingError="";/* onerror-এ পাওয়া ত্রুটি — onend-এ সিদ্ধান্ত হয় */
 var mushVoiceRestartTimer=null;
-/* =============== অফলাইন ভয়েস — ফোনের ভিতরেই শোনা ===============
-   নতুন সব ফিচার (মুশাব্বাহ, পারা+পৃষ্ঠা, ডিরেক্ট আয়াত টিক-মার্কসহ, অটো-মোছা)
-   ফোনে ক্যাশ করা কুরআনের ডেটাতেই চলে — অফলাইনে আগের মতোই চলবে।
-   ভয়েস শোনাটাও এখন অফলাইন করা হলো: ব্রাউজার/ফোনে আরবি ভয়েস প্যাক
-   থাকলে শোনা ফোনের ভিতরেই হয় (processLocally), ইন্টারনেট লাগে না।
-   প্যাক না থাকলে প্রথমবার ইন্টারনেট থাকতে মাইকে চাপ দিলেই প্যাকটি
-   ফোনে নেমে যায় — এরপর থেকে ভয়েস সার্চ সম্পূর্ণ অফলাইনে চলবে।
-   APK-র নেটিভ ব্রিজকেও অফলাইন পছন্দ জানানো হয়, যাতে ফোনে নামানো
-   আরবি প্যাক থাকলে অ্যাপের ভিতরেও ইন্টারনেট ছাড়া ভয়েস চলে। */
-var mushVoiceLocal=false;       /* এই সেশনে ফোনের ভিতরেই (অফলাইন) শোনা হচ্ছে কিনা */
-var mushVoiceLocalReady=null;   /* null=জানা নেই, true=আরবি প্যাক ফোনে আছে, false=নেই/চলবে না */
-var mushVoiceLocalInstalling=false;
-var mushVoicePreparing=false;   /* অফলাইন প্যাক আছে কিনা যাচাই চলছে — দ্বিতীয় চাপ উপেক্ষা */
-var mushVoicePrepareToken=0;    /* অপশন বদলালে চলমান যাচাই বাতিল করতে */
+/* =============== ভয়েস সার্চ — অনলাইনে শোনা ===============
+   মুশাব্বাহর সব নতুন ফিচার (পারা+পৃষ্ঠা, ডিরেক্ট আয়াত টিক-মার্কসহ,
+   অটো-মোছা, মাইক্রোফোনে আয়াত বলা) অনলাইনেই চলবে — অফলাইন ভয়েস প্যাক
+   নামানো বা ফোনের ভিতরে শোনার ব্যবস্থা রাখা হয়নি, যাতে আগের ভালো চলা
+   অবস্থাটাই থাকে। ভয়েস শুনতে ইন্টারনেট লাগবে; লিখে খোঁজা আগের মতোই। */
+var mushVoiceLocal=false;       /* সবসময় false — শোনা অনলাইনেই হয় */
 function mushVoiceOfflineMsg(){
   if(navigator.onLine===false){
-    return "🎙️ এখন ইন্টারনেট নেই, আর ফোনে আরবি অফলাইন ভয়েস প্যাকও নামানো নেই — তাই ভয়েস শোনা যাচ্ছে না। একবার ইন্টারনেট চালু করে মাইক্রোফোনে চাপ দিন, আরবি ভয়েস প্যাক ফোনে নেমে যাবে; এরপর ইন্টারনেট ছাড়াই ভয়েস সার্চ চলবে। অ্যাপের ভিতরে হলে ফোনের Settings → Google → Voice → Offline speech recognition থেকে Arabic (العربية) প্যাকটিও নামিয়ে রাখতে পারেন। লিখে খোঁজা এখনই অফলাইনে চলবে।";
+    return "🎙️ এখন ইন্টারনেট নেই — ভয়েসে আয়াত বলতে ইন্টারনেট লাগবে। ইন্টারনেট চালু করে আবার মাইক্রোফোনে চাপ দিন, অথবা আয়াতটি লিখে খুঁজুন।";
   }
-  return "🎙️ ভয়েস শোনা যাচ্ছে না — ইন্টারনেট সংযোগটা দেখে আবার মাইক্রোফোনে চাপ দিয়ে চেষ্টা করুন। লিখে খোঁজা অফলাইনেই চলবে।";
+  return "🎙️ ভয়েস শোনা যাচ্ছে না — ইন্টারনেট সংযোগটা দেখে আবার মাইক্রোফোনে চাপ দিয়ে চেষ্টা করুন। অথবা আয়াতটি লিখে খুঁজুন।";
 }
-function mushVoiceLocalOpts(){return {langs:["ar-SA"],processLocally:true}}
-/* প্যাক নামানো থাকলে সাথে সাথে জানা যায়; না থাকলে অনলাইনে থাকা অবস্থায়
-   পেছনে নামিয়ে রাখা হয়, যাতে পরের বার থেকে অফলাইনেই ভয়েস চলে */
-function mushVoiceInstallLocalPack(){
-  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SR||typeof SR.install!=="function"||mushVoiceLocalInstalling)return;
-  if(navigator.onLine===false)return;
-  mushVoiceLocalInstalling=true;
-  try{
-    SR.install(mushVoiceLocalOpts()).then(function(ok){
-      mushVoiceLocalInstalling=false;
-      if(ok)mushVoiceLocalReady=true;
-    }).catch(function(){mushVoiceLocalInstalling=false});
-  }catch(e){mushVoiceLocalInstalling=false}
-}
-/* পেজ খুললেই নীরবে যাচাই — প্যাক থাকলে প্রথম চাপেই অফলাইন ভয়েস চালু হবে */
-(function(){
-  try{
-    var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-    if(SR&&typeof SR.available==="function"){
-      SR.available(mushVoiceLocalOpts()).then(function(st){
-        if(st==="available")mushVoiceLocalReady=true;
-        else if(st==="unavailable")mushVoiceLocalReady=false;
-      }).catch(function(){});
-    }
-  }catch(e){}
-})();
 function mushListeningStatus(){
-  var head=mushVoiceLocal?"🎙️ অফলাইন ভয়েসে শুনছি (ইন্টারনেট লাগছে না)… ":"🎙️ শুনছি… ";
+  var head="🎙️ শুনছি… ";
   mushVoiceStatus(mushVoiceTarget==="direct"
     ?head+"আয়াতটি বলুন। চেপে ধরে রাখতে হবে না — বলা শেষ হলে নিজে নিজেই বসে আয়াতের পৃষ্ঠা খুলে যাবে; চাইলে আবার মাইক্রোফোনে বা “আয়াতের পৃষ্ঠাটি খুলুন”-এ চাপ দিন।"
     :head+"আয়াতটি বলুন। চেপে ধরে রাখতে হবে না — বলা শেষ হলে নিজে নিজেই বসে সার্চ হবে; চাইলে আবার মাইক্রোফোনে বা “খুঁজুন”-এ চাপ দিন।");
@@ -3887,7 +3839,6 @@ function finishMushVoice(){
 /* অপশন বদলালে শোনা পুরোপুরি বন্ধ — অন্য প্যানেলে গিয়ে হঠাৎ সার্চ হবে না */
 function cancelMushVoice(){
   mushVoiceOpen=false;mushVoiceSession++;
-  mushVoicePreparing=false;mushVoicePrepareToken++;
   clearTimeout(mushSilenceTimer);mushSilenceTimer=null;
   clearTimeout(mushVoiceRestartTimer);mushVoiceRestartTimer=null;
   mushVoiceApplied=true;mushVoiceDone=true;
@@ -3957,8 +3908,8 @@ function startMushRec(session){
   mushVoicePendingError="";
   var rec=new SR();mushRec=rec;
   rec.lang="ar-SA"; /* আরবি — উর্দু নয় */
-  /* আরবি প্যাক ফোনে থাকলে শোনা ফোনের ভিতরেই হবে — অফলাইনেও চলবে */
-  try{rec.processLocally=!!mushVoiceLocal}catch(e){}
+  /* শোনা অনলাইনেই হবে — ফোনের ভিতরে (অফলাইন) শোনা বন্ধ */
+  try{rec.processLocally=false}catch(e){}
   rec.interimResults=true;
   rec.continuous=true; /* একবার চাপেই চলতে থাকবে — চেপে ধরে রাখতে হবে না */
   rec.maxAlternatives=5;
@@ -3997,9 +3948,8 @@ function startMushRec(session){
        অনলাইনে থাকলে সাথে সাথে সাধারণভাবে শোনা চালু হয় আর প্যাকটি
        পেছনে নেমে যায়; অফলাইনে থাকলে প্যাক নামানোর পথ দেখানো হয়। */
     if(mushVoiceLocal&&(err==="service-not-allowed"||err==="language-not-supported")&&!mushHeardCandidates().length){
-      mushVoiceLocal=false;mushVoiceLocalReady=false;
+      mushVoiceLocal=false;
       if(navigator.onLine!==false&&Date.now()<mushVoiceDeadline){
-        mushVoiceInstallLocalPack();
         mushVoiceRestartTimer=setTimeout(function(){startMushRec(session)},350);
         return;
       }
@@ -4068,14 +4018,13 @@ function toggleMushVoice(target){
     mushVoiceDeadline=Date.now()+45000;
     mushVoiceLocal=false;
     mushListening=true;setMushMicUI(true);mushListeningStatus();
-    /* নেটিভ দিককে অফলাইন পছন্দ জানানো হয় — ফোনে আরবি অফলাইন প্যাক
-       থাকলে ইন্টারনেট ছাড়াই শুনবে। পুরনো APK বাড়তি মানটি না বুঝলে
-       আগের মতোই এক মান দিয়ে ডাকা হয়। */
+    /* নেটিভ দিককেও অনলাইন শোনার কথা জানানো হয় — অফলাইন ভয়েস বন্ধ।
+       পুরনো APK বাড়তি মানটি না বুঝলে আগের মতোই এক মান দিয়ে ডাকা হয়। */
     try{
       if(typeof window.QuranAppNative.setVoiceOffline==="function"){
-        try{window.QuranAppNative.setVoiceOffline(true)}catch(e2){}
+        try{window.QuranAppNative.setVoiceOffline(false)}catch(e2){}
       }
-      window.QuranAppNative.startVoice(mushVoiceTarget,"offline");
+      window.QuranAppNative.startVoice(mushVoiceTarget);
     }catch(e){
       try{window.QuranAppNative.startVoice(mushVoiceTarget)}
       catch(e3){mushVoiceOpen=false;mushVoiceCleanupUI();showMicChromeFallback()}
@@ -4084,39 +4033,7 @@ function toggleMushVoice(target){
   }
   var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(!SR){showMicChromeFallback();return}
-  if(mushVoicePreparing)return;
-  /* আরবি প্যাক ফোনে থাকলেই অফলাইন ভয়েস; না থাকলে যাচাই করে দেখা হয় —
-     অনলাইনে থাকলে প্যাকটি পেছনে নেমে যায় (পরের বার থেকে অফলাইন),
-     আর এখনকার শোনা সাধারণভাবে চলে। অফলাইনে প্যাক না থাকলে শোনা
-     শুরু না করে প্যাক নামানোর পথ দেখানো হয়। */
-  if(mushVoiceLocalReady===true){beginMushVoiceSession(true);return}
-  if(typeof SR.available==="function"){
-    mushVoicePreparing=true;
-    mushVoiceStatus("🎙️ অফলাইন ভয়েস প্রস্তুত হচ্ছে…");
-    var settled=false,token=++mushVoicePrepareToken;
-    var decide=function(st){
-      if(settled||token!==mushVoicePrepareToken)return;settled=true;mushVoicePreparing=false;
-      if(st==="available"){mushVoiceLocalReady=true;beginMushVoiceSession(true);return}
-      if(st==="downloadable"||st==="downloading"){
-        if(navigator.onLine===false){mushVoiceStatus(mushVoiceOfflineMsg());return}
-        mushVoiceInstallLocalPack();
-        beginMushVoiceSession(false);
-        return;
-      }
-      if(st==="unavailable")mushVoiceLocalReady=false;
-      if(navigator.onLine===false&&st!=="timeout"){
-        /* ফোনের ভিতরে শোনার ব্যবস্থাই নেই আর ইন্টারনেটও নেই */
-        mushVoiceStatus(mushVoiceOfflineMsg());return;
-      }
-      beginMushVoiceSession(false);
-    };
-    try{
-      SR.available(mushVoiceLocalOpts()).then(decide).catch(function(){decide("error")});
-    }catch(e){decide("error")}
-    /* যাচাই আটকে গেলে মাইক মৃত মনে হবে না — দেড় সেকেন্ডে সিদ্ধান্ত */
-    setTimeout(function(){decide("timeout")},1500);
-    return;
-  }
+  /* অনলাইনে শোনা — অফলাইন প্যাকের যাচাই/নামানো নেই, চাপ দিলেই শোনা শুরু */
   beginMushVoiceSession(false);
 }
 function beginMushVoiceSession(local){
@@ -4258,7 +4175,7 @@ function syncDirectLock(){
 function setMushMode(mode){
   /* শুনতে থাকা অবস্থায় অপশন বদলালে শোনা বন্ধ হয়ে যাবে — অন্য প্যানেলে গিয়ে
      হঠাৎ সার্চ/পৃষ্ঠা খুলে যাবে না */
-  if(mushListening||mushVoiceOpen||mushVoicePreparing)cancelMushVoice();
+  if(mushListening||mushVoiceOpen)cancelMushVoice();
   /* অন্য অপশনে গেলে আগের অপশনের ভয়েস-সার্চ মুছে যায় — ফিরে এলে ফাঁকা বক্স */
   if(mode!=="ayah")clearVoiceSearchIfPending("mush");
   if(mode!=="directAyah")clearVoiceSearchIfPending("direct");
@@ -5955,27 +5872,22 @@ function installApp(){
 }
 window.addEventListener("load",function(){setTimeout(refreshInstallUI,300)});
 
-/* =============== আপডেট সিস্টেম (ইন-অ্যাপ + অটো-আপডেট + APK অটো-আপডেট) ===============
-   কাজের নীতি: অ্যাপটি সার্ভিস ওয়ার্কার দিয়ে চলে। নতুন সংস্করণ প্রকাশ হলে
-   ব্রাউজার নতুন সার্ভিস ওয়ার্কারটি পেছনে ডাউনলোড করে — এই অংশটি সেটি চিনে
-   উপরের আপডেট বারে ও সেটিংসের আপডেট কার্ডে জানিয়ে দেয়।
-   • অটো-চেক চালু (ডিফল্ট): নতুন সংস্করণ তৈরি হলে শুধু “এখনই আপডেট করুন”
+/* =============== আপডেট সিস্টেম (অনলাইন, বাটন-চাপেই কেবল) ===============
+   অ্যাপটি অনলাইনে চলে — অফলাইন ক্যাশ/সার্ভিস ওয়ার্কার নেই। আপডেটের নিয়ম
+   আগের ভালো চলা অবস্থার মতোই সহজ:
+   • অটো-চেক চালু (ডিফল্ট): লাইভ ঠিকানা থেকে ছোট্ট version.js ফাইলটি এনে
+     সংস্করণ মিলিয়ে দেখা হয়। নতুন সংস্করণ থাকলে শুধু “এখনই আপডেট করুন”
      বাটন দেখায় — অ্যাপ কখনো নিজে থেকে রিলোড/নেভিগেট করে না। ব্যবহারকারী
-     বাটনে চাপ দিলেই কেবল আপডেট প্রয়োগ হয়। (আগে নিজে থেকে আপডেট নিতে
-     গিয়ে ধীর নেটে সাদা হয়ে অ্যাপ থেকে বেরিয়ে যেত — সেই পথ বন্ধ।)
+     বাটনে চাপ দিলেই কেবল আপডেট প্রয়োগ হয়।
    • হাতে আপডেট: উপরের বারের বা সেটিংসের “আপডেট চেক করুন” বোতামে চাপ দিলে
      সাথে সাথে নতুন সংস্করণ খোঁজা হয়; পাওয়া গেলে “এখনই আপডেট করুন” বোতামে
      এক চাপেই প্রয়োগ হয়।
-   • APK অটো-আপডেট (ডিফল্ট চালু): APK-এর ভিতরে সার্ভিস ওয়ার্কার চলে না, তাই
-     সেখানে অ্যাপটি লাইভ ঠিকানা থেকে ছোট্ট version.js ফাইলটি এনে সংস্করণ
-     মিলিয়ে দেখে। নতুন সংস্করণ থাকলে শুধু “এখনই আপডেট করুন” বাটন দেখায়;
-     চাপ দিলেই কেবল লাইভ সংস্করণে যাওয়া হয় — বুকমার্ক, শেষ পড়া ও সেটিংস
-     ঠিকানার সাথে পাঠিয়ে দেওয়া হয়, তাই কিছুই হারায় না। লাইভ সংস্করণে
-     যাওয়ার পর সার্ভিস ওয়ার্কার চালু হয়ে যায়, ফলে এরপরের সব আপডেট
-     সরাসরি সেখানেই আসে এবং অ্যাপ আগের মতোই অফলাইনে চলে। অফলাইনে থাকলে
-     বা যাচাই করা না গেলে APK-এর ভিতরের কপিটাই চলতে থাকে।
-   আপডেটে শুধু অ্যাপের খোলস (পেজ ও ডেটা ফাইল) বদলায় — অডিও ডাউনলোডের ক্যাশ
-   (quran-surah-audio-v1) ও সংরক্ষিত তথ্য অপরিবর্তিত থাকে। */
+   • APK-এর ভিতরেও একই নিয়ম: নতুন সংস্করণ থাকলে বাটন দেখায়; চাপ দিলেই
+     কেবল লাইভ সংস্করণে যাওয়া হয় — বুকমার্ক, শেষ পড়া ও সেটিংস ঠিকানার
+     সাথে পাঠিয়ে দেওয়া হয়, তাই কিছুই হারায় না। ইন্টারনেট না থাকলে
+     কোথাও যাওয়া হয় না, অ্যাপের ভিতরেই থেকে যাওয়া হয়।
+   আপডেটে ডাউনলোড করা অডিওর ক্যাশ (quran-surah-audio-v1) ও সংরক্ষিত তথ্য
+   অপরিবর্তিত থাকে। */
 var upd={auto:true,apkAuto:true,checking:false,available:false,applying:false,lastCheck:null,reloaded:false,liveVersion:null,liveShell:null,liveBase:null};
 /* =============== আপডেট লুপ-রোধ (অ্যাপ থেকে বেরিয়ে যাওয়া বন্ধ) ===============
    আগে আপডেট প্রয়োগের কোনো সীমা ছিল না: লাইভ সংস্করণের তথ্য আর চলতি পেজের
@@ -6260,8 +6172,6 @@ function checkApkUpdate(manual){
   probeLiveVersion(function(live){
     upd.checking=false;upd.lastCheck=new Date();
     if(!live){
-      /* লাইভ সংস্করণ জানা যায়নি — সার্ভিস ওয়ার্কার থাকলে সেই পথেই শেষ চেষ্টা */
-      if("serviceWorker" in navigator){checkSwUpdate(manual);return}
       setUpdUI("error","লাইভ সংস্করণ যাচাই করা যায়নি — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন");
       if(manual)toast("আপডেট চেক করা যায়নি — আবার চেষ্টা করুন");
       return;
@@ -6294,62 +6204,30 @@ function markUpdateAvailable(msg){
   setUpdUI("available",msg||"🎉 নতুন আপডেট পাওয়া গেছে! “এখনই আপডেট করুন” চাপলেই নতুন ফিচার যোগ হয়ে যাবে — আবার ডাউনলোড লাগবে না");
   toast("🎉 নতুন আপডেট তৈরি — “এখনই আপডেট করুন” বাটনে চাপ দিলেই আপডেট হবে");
 }
-/* নতুন সার্ভিস ওয়ার্কার তৈরি হলে হেডের রেজিস্ট্রেশন এখানে খবর দেয় */
-window.__onSwUpdateReady=function(){markUpdateAvailable()};
 function applyUpdate(){
   if(upd.applying)return;
   if(window.__embeddedPreview){upd.applying=true;setUpdUI("applying","⬆️ নতুন সংস্করণ লোড হচ্ছে — এক মুহূর্ত অপেক্ষা করুন…");setTimeout(function(){location.reload()},400);return}
-  /* APK পথে পাওয়া আপডেট — লাইভ সংস্করণে গিয়ে প্রয়োগ হয় */
-  if(upd.liveVersion&&isApkShell()){applyLiveUpdate();return}
-  var w=window.__updWaiting||(window.__updReg&&window.__updReg.waiting);
-  /* অপেক্ষমাণ ওয়ার্কার নেই আর ইন্টারনেটও নেই — ক্যাশ মুছে রিলোড করলে
-     অফলাইন অ্যাপটাই ভেঙে এরর পেজ আসত; অ্যাপের ভিতরেই থেকে যাওয়া হয় */
-  if(!w&&navigator.onLine===false){
+  /* নতুন সংস্করণ জানা থাকলে লাইভ সংস্করণে গিয়ে প্রয়োগ হয় (APK ও ব্রাউজার দুটোতেই) */
+  if(upd.liveVersion){applyLiveUpdate();return}
+  /* ইন্টারনেট না থাকলে কোথাও যাওয়া হয় না — অ্যাপের ভিতরেই থেকে যাওয়া হয় */
+  if(navigator.onLine===false){
     upd.applying=false;
     setUpdUI("available","📴 এখন ইন্টারনেট নেই — ইন্টারনেট চালু করে “এখনই আপডেট করুন” চাপুন, অ্যাপ এখানেই চলবে");
     toast("এখন অফলাইন — আপডেট পরে হবে, অ্যাপ চলতে থাকবে");
     return;
   }
+  /* সংস্করণ জানা না থাকলে ক্যাশ-পাশ-কাটানো ঠিকানায় নতুন করে লোড — সার্ভারের
+     সবচেয়ে নতুন পেজটাই অনলাইন থেকে আসে */
   upd.applying=true;upd.available=true;
   updGuardRecord();
   setUpdUI("applying","⬆️ নতুন সংস্করণ প্রয়োগ হচ্ছে — অ্যাপটি একবার নতুন করে চালু হবে…");
-  if(w){
-    try{w.postMessage({type:"SKIP_WAITING"})}catch(e){}
-    /* SKIP_WAITING না চললে (পুরনো ওয়ার্কার) নির্দিষ্ট সময় পর সরাসরি রিলোড */
-    setTimeout(function(){if(!upd.reloaded){upd.reloaded=true;updMarkSessionReload();location.reload()}},3500);
-  }else{
-    /* অপেক্ষমাণ ওয়ার্কার নেই, কিন্তু সার্ভারে নতুন সংস্করণ আছে — পুরনো
-       খোলসের ক্যাশ মুছে ক্যাশ-পাশ-কাটানো ঠিকানায় নতুন করে লোড করা হয়।
-       সার্ভিস ওয়ার্কার পেজটি নিয়ন্ত্রণ না করলেও (assets স্কোপে আটকে
-       থাকলে) এতে আপডেট সত্যিই পৌঁছায় — শুধু সাধারণ রিলোডে আগে এখানেই
-       আপডেট আটকে যেত */
-    setTimeout(function(){
-      if(upd.reloaded)return;upd.reloaded=true;updMarkSessionReload();
-      var go=function(){
-        try{
-          var q=location.search?(location.search+"&"):"?";
-          location.replace(location.pathname+q+"upd_t="+Date.now()+location.hash);
-        }catch(e){location.reload()}
-      };
-      if("caches" in window){
-        caches.keys().then(function(ks){
-          return Promise.all(ks.map(function(k){if(k.indexOf("quran-app-shell-")===0)return caches.delete(k)}));
-        }).then(go).catch(go);
-      }else go();
-    },600);
-  }
-}
-/* নতুন ওয়ার্কার নিয়ন্ত্রণ নিলেই একবার রিলোড — এতেই নতুন ফিচার চালু হয় */
-if("serviceWorker" in navigator){
-  navigator.serviceWorker.addEventListener("controllerchange",function(){
-    if(!window.__updHadController)return; /* প্রথম ইনস্টলে রিলোড নয় */
-    if(upd.reloaded)return;
-    /* একই সেশনে আপডেটের রিলোড একবারই — বারবার রিলোড হয়ে অ্যাপ থেকে
-       বেরিয়ে যাওয়া বন্ধ; লুপ-রোধ আটকে থাকলেও নিজে থেকে রিলোড নয় */
-    if(updSessionReloaded())return;
-    /* শুধু ব্যবহারকারী আপডেট বাটনে চাপ দেওয়ার পরই রিলোড — নিজে থেকে কখনো নয় */
-    if(upd.applying){upd.reloaded=true;updMarkSessionReload();location.reload()}
-  });
+  setTimeout(function(){
+    if(upd.reloaded)return;upd.reloaded=true;updMarkSessionReload();
+    try{
+      var q=location.search?(location.search+"&"):"?";
+      location.replace(location.pathname+q+"upd_t="+Date.now()+location.hash);
+    }catch(e){location.reload()}
+  },500);
 }
 function onUpdateBarBtn(){
   if(upd.available)applyUpdate();else checkForUpdate(true);
@@ -6357,15 +6235,11 @@ function onUpdateBarBtn(){
 function checkForUpdate(manual){
   /* আপডেট প্রয়োগ চলাকালে আবার চেক নয় — চেক থেকে আবার প্রয়োগের লুপ হতো */
   if(upd.applying)return;
-  /* APK-এর খোলসে চললে লাইভ-সংস্করণ যাচাইয়ের পথে চেক হয়, নইলে সার্ভিস
-     ওয়ার্কারের পথে — দুই পথই একই বার ও কার্ডে ফল দেখায় */
+  /* APK-এর খোলসে হোক বা ব্রাউজারে — দুটোতেই লাইভ version.js মিলিয়ে চেক হয়।
+     চেকে শুধু ছোট্ট ফাইলটি আসে, ভারী কিছু টানা হয় না — ধীর নেটেও পেজ আটকায় না।
+     নতুন সংস্করণ থাকলে বাটন দেখায়; চাপ দিলেই কেবল আপডেট হয়। */
   if(isApkShell()){checkApkUpdate(manual);return}
-  /* নিজে থেকে হওয়া চেকে শুধু ছোট্ট version.js মিলিয়ে দেখা হয় — সার্ভিস
-     ওয়ার্কার ডাউনলোড/ক্যাশ টানা হয় না, তাই ধীর নেটে পেজ আটকায় না।
-     নতুন সংস্করণ থাকলে বাটন দেখায়; বাটনে চাপ দিলে (বা হাতে চেক করলে)
-     তখনই পুরো আপডেটের পথ চলে। */
-  if(!manual){fallbackVersionCheck(false);return}
-  checkSwUpdate(manual);
+  fallbackVersionCheck(manual);
 }
 /* অ্যাপে ফিরে এলে / অনলাইনে ফিরলে অটো-চেক — ঘন ঘন নয়, আর আপডেট
    ইতিমধ্যে তৈরি থাকলে বা প্রয়োগ চললে আবার চেক করে লুপ বানানো হয় না */
@@ -6383,6 +6257,12 @@ function autoRecheckUpdate(){
    না গেলে স্বয়ংক্রিয় চেকে বারটি আগের শান্ত অবস্থাতেই থাকে — ভুল
    “এরর” দেখিয়ে ব্যবহারকারীকে বিভ্রান্ত করা হয় না। */
 function fallbackVersionCheck(manual){
+  if(upd.checking)return;
+  if(navigator.onLine===false){
+    upd.lastCheck=new Date();
+    if(manual){setUpdUI("offline","📴 এখন ইন্টারনেট নেই — ইন্টারনেট চালু করে আবার “আপডেট চেক করুন” চাপুন");toast("এখন অফলাইন — ইন্টারনেট চালু করে আপডেট চেক করুন")}
+    return;
+  }
   upd.checking=true;
   probeLiveVersion(function(live){
     upd.checking=false;upd.lastCheck=new Date();
@@ -6405,66 +6285,17 @@ function fallbackVersionCheck(manual){
     }
   });
 }
-function checkSwUpdate(manual){
-  if(upd.checking)return;
-  upd.liveVersion=null;
-  var done=function(state,msg){upd.checking=false;upd.lastCheck=new Date();setUpdUI(state,msg)};
-  if(navigator.onLine===false){
-    done("offline","📴 এখন ইন্টারনেট নেই — ইন্টারনেট চালু করে আবার “আপডেট চেক করুন” চাপুন");
-    if(manual)toast("এখন অফলাইন — ইন্টারনেট চালু করে আপডেট চেক করুন");
-    return;
-  }
-  upd.checking=true;setUpdUI("checking","🔄 নতুন আপডেট খোঁজা হচ্ছে…");
-  /* সার্ভিস ওয়ার্কার না থাকলে সংস্করণ-ফাইল মিলিয়ে যাচাইয়ের পথে যাওয়া হয় */
-  if(!("serviceWorker" in navigator)){fallbackVersionCheck(manual);return}
-  var finish=function(){
-    var reg=window.__updReg;
-    if(window.__updWaiting||(reg&&reg.waiting)){upd.checking=false;upd.lastCheck=new Date();markUpdateAvailable();return}
-    if(reg&&reg.installing){
-      var nw=reg.installing;
-      var iv=setInterval(function(){
-        if(nw.state==="installed"){clearInterval(iv);upd.checking=false;upd.lastCheck=new Date();markUpdateAvailable()}
-        else if(nw.state==="activated"||nw.state==="redundant"){clearInterval(iv);done("ok","✅ আপনার অ্যাপটি সর্বশেষ সংস্করণেই আছে (সংস্করণ "+(window.APP_VERSION_BN||"")+")")}
-      },300);
-      setTimeout(function(){clearInterval(iv);if(upd.checking)done("ok","✅ আপনার অ্যাপটি সর্বশেষ সংস্করণেই আছে (সংস্করণ "+(window.APP_VERSION_BN||"")+")")},6000);
-      return;
-    }
-    /* ওয়ার্কারে বদল না পেলে sw.js-এর সংস্করণ-নাম সরাসরি মিলিয়ে দেখা হয় */
-    fetch("assets/sw.js",{cache:"no-store"}).then(function(r){return r.text()}).then(function(txt){
-      var m=/quran-app-shell-[A-Za-z0-9-]+/.exec(txt);
-      if(m&&window.APP_SHELL_VER&&m[0]!==window.APP_SHELL_VER){
-        upd.checking=false;upd.lastCheck=new Date();
-        markUpdateAvailable("🎉 সার্ভারে নতুন সংস্করণ পাওয়া গেছে — “এখনই আপডেট করুন” চাপুন");
-        if(!upd.auto){/* হাতে প্রয়োগের জন্য ওয়ার্কারটি আবার টানা হয় */}
-        if(window.__updReg)window.__updReg.update().catch(function(){});
-      }else{
-        done("ok","✅ আপনার অ্যাপটি সর্বশেষ সংস্করণেই আছে (সংস্করণ "+(window.APP_VERSION_BN||"")+") — নতুন ফিচার এলে এখানেই আপডেট পাবেন");
-        if(manual)toast("✅ অ্যাপটি সর্বশেষ সংস্করণেই আছে");
-      }
-    }).catch(function(){
-      done("error","আপডেট চেক করা যায়নি — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন");
-    });
-  };
-  var regP=window.__updReg?Promise.resolve(window.__updReg):navigator.serviceWorker.getRegistration();
-  regP.then(function(reg){
-    window.__updReg=reg||window.__updReg;
-    if(!reg){fallbackVersionCheck(manual);return}
-    if(reg.waiting&&window.__updHadController){window.__updWaiting=reg.waiting;upd.checking=false;upd.lastCheck=new Date();markUpdateAvailable();return}
-    var updP;try{updP=reg.update()}catch(e){updP=null}
-    Promise.resolve(updP).catch(function(){}).then(function(){setTimeout(finish,700)});
-  }).catch(function(){setTimeout(finish,700)});
-}
 /* অটো-আপডেট: অ্যাপ খুললেই, অনলাইনে ফিরলেই, অ্যাপে ফিরে এলেই ও প্রতি ৩০ মিনিটে চেক */
 window.addEventListener("load",function(){
   /* APK অটো-আপডেটের সংরক্ষিত পছন্দ বসানো ও বর্তমান মাধ্যম জানিয়ে দেওয়া */
   try{var ap=localStorage.getItem("quranAppApkAutoV1");if(ap!==null)upd.apkAuto=(ap==="1")}catch(e){}
   var ac=document.getElementById("updApkAutoSettings");if(ac)ac.checked=upd.apkAuto;
   var ml=document.getElementById("updModeLine");
-  if(ml)ml.textContent="বর্তমান মাধ্যম: "+(isApkShell()?"📦 APK অ্যাপ":("serviceWorker" in navigator?"📱 ইনস্টল করা অ্যাপ / ব্রাউজার":"🌐 ব্রাউজার"));
+  if(ml)ml.textContent="বর্তমান মাধ্যম: "+(isApkShell()?"📦 APK অ্যাপ":"🌐 অনলাইন (ব্রাউজার / ইনস্টল করা অ্যাপ)");
   /* আপডেট হয়ে এসে থাকলে সাথে আসা বুকমার্ক/সেটিংস বসানো */
   importStateBridge();
   setUpdUI("idle","নতুন সংস্করণ এলে বাটন দেখাবে, চাপ দিলেই আপডেট হবে · সংস্করণ "+(window.APP_VERSION_BN||""));
-  if(!window.__embeddedPreview)setTimeout(function(){if(window.__updWaiting)markUpdateAvailable();else checkForUpdate(false)},2500);
+  if(!window.__embeddedPreview)setTimeout(function(){checkForUpdate(false)},2500);
   setInterval(function(){if(navigator.onLine!==false)autoRecheckUpdate()},30*60*1000);
 });
 window.addEventListener("online",function(){setTimeout(autoRecheckUpdate,1200)});
@@ -6540,7 +6371,7 @@ function qaRenderList(){
     if(qb&&!qb.innerHTML)qb.innerHTML='<div class="qa-empty">প্রশ্ন-উত্তরের তালিকা লোড হচ্ছে…</div>';
     ensureQaData(function(ok){
       if(ok)qaRenderList();
-      else if(qb)qb.innerHTML='<div class="qa-empty">তালিকাটি এখন লোড করা যায়নি — ইন্টারনেট চালু করে আবার এই পেজে আসুন। একবার লোড হলে এরপর অফলাইনেও চলবে।</div>';
+      else if(qb)qb.innerHTML='<div class="qa-empty">তালিকাটি এখন লোড করা যায়নি — ইন্টারনেট চালু করে আবার এই পেজে আসুন।</div>';
     });
     return;
   }
@@ -6652,7 +6483,7 @@ function renderNames(reset){
     if(!list.innerHTML)list.innerHTML='<p class="note" style="text-align:center;padding:18px 6px">নামের তালিকা লোড হচ্ছে…</p>';
     ensureNameData(function(ok){
       if(ok)renderNames(true);
-      else list.innerHTML='<p class="note" style="text-align:center;padding:18px 6px">নামের তালিকা এখন লোড করা যায়নি — ইন্টারনেট চালু করে আবার এই পেজে আসুন। একবার লোড হলে এরপর অফলাইনেও চলবে।</p>';
+      else list.innerHTML='<p class="note" style="text-align:center;padding:18px 6px">নামের তালিকা এখন লোড করা যায়নি — ইন্টারনেট চালু করে আবার এই পেজে আসুন।</p>';
     });
     return;
   }
@@ -6793,18 +6624,9 @@ function qaCalc(expr){
   }
   if(window.requestIdleCallback)requestIdleCallback(initExtras,{timeout:1200});
   else setTimeout(initExtras,60);
-  /* কুরআনের লেখা ব্যাকগ্রাউন্ডে আগেভাগে লোড করে রাখা — সূরা খুললে সাথে সাথে আসবে।
-     চ্যাটের ট্রাই প্রিভিউতে পেছনে কোনো ভারী ফাইল টানা হয় না: ধীর নেটে ওই
-     ডাউনলোডগুলোই পেজ খোলার পথে বাধা হয়ে "Something went wrong" দেখাত।
-     প্রিভিউতে দোয়া/প্রশ্ন-উত্তর/নামের তালিকা সংশ্লিষ্ট পেজে গেলেই লোড হয়
-     (ensureDuaData/ensureQaData/ensureNameData), তাই কিছুই হারায় না।
-     ডেটা-সাশ্রয়ী মোডেও পেছনে টানা হয় না। */
-  var __saveData=false;try{var __conn=navigator.connection;__saveData=!!(__conn&&(__conn.saveData||/2g|3g/.test(__conn.effectiveType||"")))}catch(e){}
-  if(!__saveData&&!window.__embeddedPreview)setTimeout(function(){
-    ensureDuaData(function(){ensureQaData(function(){ensureNameData(function(){
-      loadDataFile("assets/quran-hafizi.js","HAFIZI_LINES",function(){});loadQuranFile("ar",function(){loadQuranFile("bn",function(){})});
-    })})});
-  },12000);
+  /* ডেটা ফাইল পেছনে আগেভাগে টানা হয় না — সংশ্লিষ্ট পেজে গেলেই অনলাইন থেকে
+     লোড হয় (ensureDuaData/ensureQaData/ensureNameData/loadQuranFile),
+     তাই ধীর নেটেও হোম পেজ আটকে থাকে না আর কিছুই হারায় না। */
 })();
 </script>
 <script>
