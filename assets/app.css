@@ -1186,7 +1186,7 @@ body.mushaf-fs .hf-body{flex:none;gap:4px}
    flex:none দিলে ফ্রেম লেখার আসল চওড়া নিয়ে পৃষ্ঠা ছাড়িয়ে যায়।
    flex:1 থাকলেই ফ্রেম পৃষ্ঠার ভিতরের জায়গা অনুযায়ী আঁটে। */
 body.mushaf-fs .hf-frame{padding:10px;flex:1 1 auto;min-width:0}
-body.mushaf-fs .hf-sheet{padding:2px;flex:none}
+body.mushaf-fs .hf-sheet{padding:1.5px;flex:none}
 body.mushaf-fs .hf-lines{flex:none}
 body.mushaf-fs .hf-margin{width:24px}
 body.mushaf-fs .hf-lines .hf-line,body.mushaf-fs .hf-lines .hf-bismillah{line-height:1.62;min-height:1.62em;padding:0 4px}
@@ -1289,6 +1289,47 @@ body.mushaf-fs .hf-manzil{margin-top:4px}
 .hf-lines.hf-short .hf-banner{line-height:2.55;min-height:2.55em}
 body.mushaf-fs .hf-lines .hf-line,body.mushaf-fs .hf-lines .hf-bismillah{line-height:2.02;min-height:2.02em}
 body.mushaf-fs .hf-lines .hf-banner{line-height:2.02;min-height:2.02em}
+
+/* ---------- নমুনা ছাপা পৃষ্ঠার মাপা অনুপাত — ফ্রেমের ভিতর হুবহু নমুনার মতো ----------
+   বসের দেওয়া ছাপা নমুনা (৭২০px চওড়া ছবি) মেপে পাওয়া: ফ্রেমের ভিতরের
+   অংশ প্রস্থে প্রায় ৫৮১px (স্ক্রিনের প্রস্থের ৮০.৭%), উচ্চতায় প্রায়
+   ১১৮৫px — অর্থাৎ উচ্চতা প্রস্থের ২.০৪ গুণ, আর ১৫ লাইনের প্রতিটি
+   লাইন প্রায় ৭৯px, ভিতরের প্রস্থের ১৩.৬%। অ্যাপে ছিল প্রস্থে প্রায়
+   ৫৪৮px (৭৬.১%) আর উচ্চতা প্রস্থের ২.০৮ গুণ — ভিতরটা সরু ছিল, লেখা
+   লাইনের মাঝখানে ছোট হয়ে থাকত (কালির উচ্চতা লাইনের মাত্র ~৬৬%,
+   নমুনায় ~৯১%)।
+   এখন পৃষ্ঠার মাপ ভিতরের অংশ থেকেই হিসাব হয়: ভিতরের প্রস্থ স্ক্রিনের
+   ৮০.৭%, উচ্চতা তার ঠিক ২.০৪ গুণ (aspect-ratio), ১৫ লাইন সেই উচ্চতা
+   সমান ভাগে ভাগ করে নেয় (প্রতি লাইন = ভিতরের উচ্চতা ÷ ১৫)। স্ক্রিন
+   খাটো হলে (অ্যাপের খোলসের ভিতরে) প্রস্থ উচ্চতা অনুযায়ী কমে, কিন্তু
+   ২.০৪ অনুপাত আর লাইনের ভাগ একই থাকে — উপর-নিচে চ্যাপ্টা হয় না,
+   মাথার লেখা/মানজিল কেটেও যায় না। হরফের মাপ fitMushafPage() ভিতরের
+   প্রস্থের অনুপাতে বসায়, যাতে কালি লাইনের প্রায় পুরো উচ্চতা ভরে। */
+body.mushaf-fs .hf-page{--hf-inner-w:min(80.7vw,calc((100dvh - 96px)/2.04),430px);width:calc(var(--hf-inner-w) + 60px);max-width:calc(var(--hf-inner-w) + 60px);min-height:0;padding:3px 4px 3px}
+body.mushaf-fs .hf-head{margin-bottom:2px;padding:0 2px 0}
+body.mushaf-fs .hf-head .hf-side{font-size:15px}
+body.mushaf-fs .hf-head .hf-pagenum{font-size:20px}
+body.mushaf-fs .hf-parapage{font-size:10.5px}
+body.mushaf-fs .hf-parapage .hf-pp-num{font-size:13.5px}
+body.mushaf-fs .hf-body{gap:2px}
+body.mushaf-fs .hf-margin{width:15px}
+body.mushaf-fs .hf-side-note{font-size:13px}
+body.mushaf-fs .hf-frame{padding:9px 11px}
+body.mushaf-fs .hf-sheet{padding:1.5px;flex:none}
+body.mushaf-fs .hf-lines{flex:none;width:100%;aspect-ratio:100/204}
+body.mushaf-fs .hf-lines .hf-line,body.mushaf-fs .hf-lines .hf-bismillah{flex:1 1 0;min-height:0;line-height:1.3;padding:0 4px}
+body.mushaf-fs .hf-lines .hf-banner{flex:1 1 0;min-height:0;line-height:1.3;padding:0 6px}
+body.mushaf-fs .hf-banner .arch{padding:2px 10px 1px;line-height:1.25}
+body.mushaf-fs .hf-banner .arch span{font-size:.62em;padding:1px 12px 2px}
+body.mushaf-fs .hf-lines.hf-short .hf-line,body.mushaf-fs .hf-lines.hf-short .hf-bismillah{flex:0 0 auto;line-height:2.2;min-height:2.2em}
+body.mushaf-fs .hf-lines.hf-short .hf-banner{flex:0 0 auto;line-height:2.2;min-height:2.2em}
+body.mushaf-fs .hf-lines.hf-short .hf-banner .arch span{font-size:.8em}
+body.mushaf-fs .hf-ayah-no{font-size:.42em}
+body.mushaf-fs .hf-seg-tick{font-size:.42em}
+body.mushaf-fs .hf-manzil{font-size:15px;margin-top:2px}
+/* ছাপার কালি — বড় হরফে অতিরিক্ত মোটা/কালো নয়, নমুনার মতো গাঢ় ধূসর-কালো */
+body.mushaf-fs .hf-lines .hf-line,body.mushaf-fs .hf-lines .hf-bismillah{color:#232323;-webkit-text-stroke:0}
+body.mushaf-fs .hf-lines .hf-line.juz-start{-webkit-text-stroke:.3px #232323}
 
 /* ---------- FORMS / SETTINGS ---------- */
 .field{margin-bottom:14px}

@@ -930,19 +930,19 @@ function fitMushafPage(){
   var pageEls=document.querySelectorAll("#mushafPageHost .hf-page");
   if(!pageEls.length)pageEls=document.querySelectorAll(".hf-page");
   if(!pageEls.length)return;
-  var host=document.getElementById("mushafPageHost");
-  var availH=host&&host.clientHeight?host.clientHeight-8:0;
-  if(window.innerHeight)availH=availH?Math.min(availH,window.innerHeight-8):window.innerHeight-8;
   var firstLines=pageEls[0].querySelector(".hf-lines");
   if(!firstLines)return;
   var lineW=firstLines.clientWidth||300;
   var userScale=(state.reading.mushafSize||30)/30;
-  /* ছাপা নমুনার মতো বড় হরফ: আগের মাপে (lineW*0.0565) হরফ লাইনের
-     উচ্চতার তুলনায় ছোট থেকে যেত, লাইনের ভিতরে ফাঁকা জায়গা পড়ত।
-     এখন হরফ প্রায় এক-পঞ্চমাংশ বড় থেকে শুরু হয়; লাইন ধার থেকে ধারে
-     মেলাতে আড়াআড়ি চাপ (scaleX) ছাপা ইন্দো-পাক লিপির মতোই একটু
+  /* ছাপা নমুনার মাপা অনুপাতে হরফ: নমুনায় প্রতি লাইনের উচ্চতা ভিতরের
+     প্রস্থের ১৩.৬% আর কালি সেই উচ্চতার প্রায় ৯১% ভরে থাকে। এই ফন্টে
+     কালির উচ্চতা হরফ-মাপের প্রায় ১.১৮ গুণ, তাই হরফ ভিতরের প্রস্থের
+     প্রায় ১০.২% হলেই কালি লাইনের উচ্চতা ভরে (আগে ছিল ৭.২%, কালি
+     লাইনের মাত্র ~৬৬% ভরত — লেখা ছোট-পাতলা লাগত)। লাইন ধার থেকে
+     ধারে মেলাতে আড়াআড়ি চাপ (scaleX) ছাপা ইন্দো-পাক লিপির মতোই
      বেশি পড়ে, তাতে হরফ লম্বা-ঘন দেখায়, লাইন ভরা থাকে। */
-  var size=Math.max(10,Math.min(24,lineW*0.072*userScale));
+  var maxSize=Math.min(46,lineW*0.108*Math.max(1,userScale));
+  var size=Math.max(12,Math.min(maxSize,lineW*0.102*userScale));
   function apply(){
     for(var k=0;k<pageEls.length;k++){
       var le=pageEls[k].querySelector(".hf-lines");if(le)le.style.fontSize=size+"px";
@@ -957,15 +957,21 @@ function fitMushafPage(){
       for(var i=0;i<rows.length;i++){
         var row=rows[i].parentNode;
         var natural=rows[i].offsetWidth;
-        if(natural>0)out.push((row.clientWidth-10)/natural);
+        if(natural>0)out.push((row.clientWidth-8)/natural);
       }
     }
     return out;
   }
-  function pageTooTall(){
-    if(!availH)return false;
+  /* লেখা ফ্রেমের ভিতরের উচ্চতা ছাড়িয়ে গেছে কি না — পৃষ্ঠার উচ্চতা এখন
+     নমুনার অনুপাতে (প্রস্থের ২.০৪ গুণ) বাঁধা, হরফ ছোট করলে পৃষ্ঠা
+     ছোট হয় না; তাই "পৃষ্ঠা স্ক্রিনের চেয়ে লম্বা" দেখে হরফ ছোট করা
+     যাবে না (খোলসের ভিতরে সামান্য লম্বা হলেই লুপ থামত না, লেখা
+     ছোট হয়ে যেত)। হরফ ছোট হয় শুধু লেখা নিজে ফ্রেম ছাড়ালে —
+     কম লাইনের পৃষ্ঠায় (ফাতিহা/বাকারার শুরু) সেটা হতে পারে। */
+  function contentOverflow(){
     for(var k=0;k<pageEls.length;k++){
-      if(Math.max(pageEls[k].offsetHeight,pageEls[k].scrollHeight)>availH)return true;
+      var le=pageEls[k].querySelector(".hf-lines");
+      if(le&&le.classList.contains("hf-short")&&le.scrollHeight>le.clientHeight+2)return true;
     }
     return false;
   }
@@ -973,14 +979,17 @@ function fitMushafPage(){
   var guard=0;
   while(guard<40){
     var sc=scales();
-    if(!sc.length)break;
+    if(!sc.length){
+      if(contentOverflow()&&size>9){size-=0.5;apply();guard++;continue}
+      break;
+    }
     var sorted=sc.slice().sort(function(a,b){return a-b});
     var minScale=sorted[0],medianScale=sorted[Math.floor(sorted.length/2)];
-    /* কোনো লাইনকে অতিরিক্ত চাপতে হলে (হরফ বিকৃত হবে) বা পৃষ্ঠা স্ক্রিন
+    /* কোনো লাইনকে অতিরিক্ত চাপতে হলে (হরফ বিকৃত হবে) বা লেখা ফ্রেম
        ছাড়ালে হরফ একটু ছোট হয়; লাইনগুলো ধার পর্যন্ত না পৌঁছালে
        (টানতে হচ্ছে) হরফ একটু বড় হয় — মাঝামাঝি মাপেই থামে */
-    if((minScale<0.52||pageTooTall())&&size>9){size-=0.5;apply();guard++;continue}
-    if(medianScale>0.80&&size<24.5&&!pageTooTall()){size+=0.5;apply();guard++;continue}
+    if((minScale<0.50||contentOverflow())&&size>9){size-=0.5;apply();guard++;continue}
+    if(medianScale>0.74&&size<maxSize&&!contentOverflow()){size+=0.5;apply();guard++;continue}
     break;
   }
   /* প্রতিটি লাইন ধার থেকে ধারে মেলানো — মাঝখানে বসা ছোট লাইন (ফাতিহা,
@@ -991,12 +1000,12 @@ function fitMushafPage(){
       var row=inners[i].parentNode;
       var natural=inners[i].offsetWidth;
       if(!natural){inners[i].style.transform="";continue}
-      var target=row.clientWidth-10;
+      var target=row.clientWidth-8;
       var scale=target/natural;
       if(row.classList.contains("ctr")||row.classList.contains("hf-bismillah")){
         scale=Math.min(1,scale);
       }else{
-        scale=Math.max(0.54,Math.min(1.05,scale));
+        scale=Math.max(0.50,Math.min(1.05,scale));
       }
       inners[i].style.transform=scale===1?"":"scaleX("+scale.toFixed(4)+")";
     }
